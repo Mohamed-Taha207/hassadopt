@@ -41,11 +41,24 @@ git add -A; git commit -m "feat: ..."; git push -u origin b/<feature>
 - Merge day: the website is added to Docker Compose; nginx proxies `/api` to the FastAPI server.
 
 ## Build order (Person B)
-1. Setup  <- done when `setup.ps1` passes
-2. Scenario generator (`sim/scenario.py`)
-3. Readiness model (`engine/readiness.py`)
-4. Combine allocator + FCFS baseline + KPIs (`engine/allocator.py`, `sim/baseline.py`, `engine/kpis.py`)
+1. Setup  <- done
+2. Scenario generator (`sim/scenario.py`)  <- done
+3. Readiness model / guesser (`engine/readiness.py`)  <- done
+4. Combine allocator + FCFS baseline + KPIs (`engine/allocator.py`, `engine/baseline.py`, `engine/planning.py`)  <- done
 5. FastAPI backend (`api/`)
 6. Export `contract/openapi.yaml` + fixtures for Person A
 7. Docker Compose (`infra/`)
 8. Truck dispatcher, simulation, loss hunter
+
+## How to run
+```powershell
+.\.venv\Scripts\python.exe -m engine.calibrate            # 1x, needs internet: real Setif weather -> targets + climate normals
+.\.venv\Scripts\python.exe -m sim.scenario --seed 42       # demo data (5 crops, weather following real Setif normals)
+.\.venv\Scripts\python.exe -m engine.readiness             # list: farmers + expected ripe day -> data/predictions/*.csv
+.\.venv\Scripts\python.exe -m engine.readiness --as-of 2026-05-15   # a guess made on 15 May
+.\.venv\Scripts\python.exe -m engine.plan                  # combine plan: FCFS vs optimizer -> data/plans/*.json
+.\.venv\Scripts\python.exe -m pytest -q                    # unit tests
+```
+Inputs per field (given once): location, crop (durum, soft wheat, barley, triticale, oats), sowing date,
+area, irrigated. Everything else is automatic (weather). Output per field: ripe window, ripe day,
+harvestable days, expected yield and tonnes, confidence, and the drivers (rain, heat days, drought days).
