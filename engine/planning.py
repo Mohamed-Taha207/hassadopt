@@ -33,6 +33,7 @@ class Job:                    # one field to harvest
     small: bool
     submitted_at: str
     crop: str
+    guarantee: int | None = None   # promised max days between ripe and harvested (None = registered late)
 
 
 @dataclass
@@ -84,15 +85,19 @@ def build_problem(scenario: dict, preds: dict, settings: dict,
     d0 = date_from or min(ready.values())
     d1 = date_to or min(last_weather, max(date.fromisoformat(p["ready_to"]) for p in preds.values()) + timedelta(days=14))
     days = [d0 + timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    mm, dd = map(int, s["registration_deadline_mmdd"].split("-"))
+    deadline = date(d0.year, mm, dd)
     jobs = []
     for f in scenario["fields"]:
         p = preds[f["id"]]
+        small = f["area_ha"] <= s["small_farm_ha"]
+        on_time = date.fromisoformat(f.get("registered_at", deadline.isoformat())) <= deadline
         jobs.append(Job(
             id=f["id"], commune=f["commune"], area_u=int(round(f["area_ha"] * UNIT)),
             yield_t_ha=p["expected_yield_t_ha"], loss_rate=p["loss_rate_per_day"], ready=ready[f["id"]],
             ok_days={d for d in days if d >= ready[f["id"]] and d in dry},
-            small=f["area_ha"] <= s["small_farm_ha"],
-            submitted_at=requests.get(f["id"], {}).get("submitted_at", ""), crop=f["crop"]))
+            small=small, submitted_at=requests.get(f["id"], {}).get("submitted_at", ""), crop=f["crop"],
+            guarantee=(s["guarantee_days_small"] if small else s["guarantee_days"]) if on_time else None))
     down: dict[str, set] = {}
     for e in scenario.get("events", []):
         if e["type"] == "combine_breakdown":
@@ -167,7 +172,7 @@ def kpis(prob: Problem, res: Result) -> dict:
         harvested[j.id] += r["u"]
         last_day[j.id] = max(last_day.get(j.id, r["date"]), r["date"])
     end = prob.days[-1]
-    unharvested_t, waits, small_waits = 0.0, [], []
+    unharvested_t, waits, small_waits, over = 0.0, [], [], []
     for j in prob.jobs:
         left = j.area_u - harvested[j.id]
         if left > 0:
@@ -180,6 +185,8 @@ def kpis(prob: Problem, res: Result) -> dict:
         waits.append((wait, j.area_u))
         if j.small:
             small_waits.append(wait)
+        if j.guarantee is not None:
+            over.append((max(0, wait - j.guarantee), j.small))
     waits_sorted = sorted(w for w, _ in waits)
     transfers, km = 0, 0.0
     for m in prob.machines:
@@ -203,6 +210,12 @@ def kpis(prob: Problem, res: Result) -> dict:
         "fields_scheduled": sum(1 for j in prob.jobs if harvested[j.id] >= j.area_u),
         "fields_unscheduled": sum(1 for j in prob.jobs if harvested[j.id] < j.area_u),
         "unharvested_t": round(unharvested_t, 1),
+        "guarantee_days_small": s["guarantee_days_small"], "guarantee_days": s["guarantee_days"],
+        "fields_over_guarantee": sum(1 for o, _ in over if o > 0),
+        "small_fields_over_guarantee": sum(1 for o, sm in over if o > 0 and sm),
+        "days_over_guarantee_total": sum(o for o, _ in over),
+        "max_days_over_guarantee": max((o for o, _ in over), default=0),
+        "late_registrations": sum(1 for j in prob.jobs if j.guarantee is None),
         "combine_transfers": transfers,
         "combine_transfer_km": round(km),
         # filled by later steps (truck dispatcher, simulator):

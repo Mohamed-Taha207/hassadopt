@@ -83,17 +83,22 @@ def main() -> None:
     cap = sum(c.cap_u for c in prob.machines) / UNIT
     print(f"Harvest plan - {a.scenario}: {len(prob.jobs)} fields, {area:,.0f} ha, {len(prob.machines)} combines "
           f"({cap:,.0f} ha/day together), horizon {prob.days[0]} -> {prob.days[-1]} ({len(prob.days)} days)")
-    keys = ["expected_loss_t", "expected_loss_usd", "loss_share_pct", "avg_delay_per_tonne_days",
-            "avg_days_late", "p95_days_late",
-            "avg_wait_small_farm_days", "max_wait_small_farm_days", "fields_unscheduled", "unharvested_t",
-            "combine_transfers", "combine_transfer_km"]
+    keys = ["fields_over_guarantee", "small_fields_over_guarantee", "days_over_guarantee_total",   # goal 1
+            "max_days_over_guarantee", "avg_wait_small_farm_days", "max_wait_small_farm_days",
+            "expected_loss_t", "expected_loss_usd", "loss_share_pct", "avg_delay_per_tonne_days",  # goal 2
+            "avg_days_late", "p95_days_late", "fields_unscheduled", "unharvested_t",
+            "combine_transfers", "combine_transfer_km"]                                           # goal 3
     print(f"{'KPI':<28}" + "".join(f"{m:>14}" for m in plans))
     for k in keys:
         print(f"{k:<28}" + "".join(f"{plans[m]['kpis'][k]:>14,}" for m in plans))
     if "optimized" in plans:
         sv = plans["optimized"]["solver"]
-        print(f"solver: {sv['name']} - {sv['windows']} windows of {sv['window_days']} days "
-              f"({sv['optimal_windows']} solved to optimality, worst gap {100 * sv['worst_gap']:.1f}%), {sv['time_s']} s")
+        k = plans["optimized"]["kpis"]
+        print(f"promise: small farms within {k['guarantee_days_small']} days of ripe, others within "
+              f"{k['guarantee_days']} ({k['late_registrations']} late registrations have no promise)")
+        print(f"solver: {sv['name']} - {sv['windows']} windows of {sv['window_days']} days, goals in order "
+              + ", ".join(f"{g} ({sv['optimal_windows'][g]} proven best)" for g in sv["goals_in_order"])
+              + f", {sv['time_s']} s")
         if "baseline" in plans:
             b, o = plans["baseline"]["kpis"], plans["optimized"]["kpis"]
             saved = b["expected_loss_t"] - o["expected_loss_t"]

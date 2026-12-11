@@ -59,6 +59,10 @@ git add -A; git commit -m "feat: ..."; git push -u origin b/<feature>
 .\.venv\Scripts\python.exe -m engine.plan                  # combine plan: FCFS vs optimizer -> data/plans/*.json
 .\.venv\Scripts\python.exe -m pytest -q                    # unit tests
 ```
+Combine plan, goals in strict priority order (each one locked before the next):
+1. keep the promise: small farms (<= 10 ha) harvested within 5 days of ripe, others within 10
+   (fields registered after 31 March have no promise), 2. lose the least grain, 3. drive the fewest km.
+
 Inputs per field (given once): location, crop (durum, soft wheat, barley, triticale, oats), sowing date,
 area, irrigated. Everything else is automatic (weather). Output per field: ripe window, ripe day,
 harvestable days, expected yield and tonnes, confidence, and the drivers (rain, heat days, drought days).

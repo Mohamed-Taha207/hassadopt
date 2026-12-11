@@ -46,14 +46,13 @@ DEFAULT_SETTINGS = {
     "transfer_capacity_loss": 0.3,     # share of a day's capacity lost when a combine changes commune
     "road_factor": 1.3,                # road km = straight-line km x this
     "road_speed_kmh": 40.0,            # combine moving by road / on a lowbed
-    "transfer_cost_t_per_km": 0.01,    # alpha: cost of moving a combine, in tonnes of grain per km
     "small_farm_ha": 10.0,
-    "small_farm_weight": 1.5,          # beta: a day of delay counts 1.5x for small farms (fairness)
-    "fair_after_days": 10,             # fairness: beyond this many days late ...
-    "overdue_factor": 3.0,             # ... each extra day costs 3x (nobody is left behind for weeks)
-    "field_day_cost_kg": 0.0,          # optional cost per field-day worked (0 = off; >0 finishes fields in one go)
-    "unharvested_penalty_days": 7,     # grain still standing at the horizon end: charged this many extra days
-    "solver_time_limit_s": 60,
+    # the promise to farmers: harvested within N days of the field being ripe
+    "guarantee_days_small": 5,         # small farms (<= small_farm_ha)
+    "guarantee_days": 10,              # every other field
+    "registration_deadline_mmdd": "03-31",   # registered later = still harvested, but without the promise
+    "unharvested_penalty_days": 7,     # grain still standing at the window end: charged this many extra days
+    "solver_time_limit_s": 100,        # whole season; split over the rolling windows
 }
 
 

@@ -29,7 +29,19 @@ def test_optimizer_is_feasible_and_not_worse_than_baseline():
     assert check_feasibility(prob, res) == []
     opt = kpis(prob, res)
     assert opt["fields_unscheduled"] == 0
-    assert opt["expected_loss_t"] <= base["expected_loss_t"] + 0.5
+    assert opt["days_over_guarantee_total"] <= base["days_over_guarantee_total"]   # goal 1 first
+    assert opt["expected_loss_t"] <= base["expected_loss_t"] + 0.5                 # then goal 2
+
+
+def test_promise_depends_on_size_and_registration_date():
+    prob = small_problem()
+    s = prob.settings
+    for j in prob.jobs:
+        f = next(f for f in SC["fields"] if f["id"] == j.id)
+        if f["registered_at"] > "2026-" + s["registration_deadline_mmdd"]:
+            assert j.guarantee is None
+        else:
+            assert j.guarantee == (s["guarantee_days_small"] if j.small else s["guarantee_days"])
 
 
 def test_no_harvest_on_storm_days():

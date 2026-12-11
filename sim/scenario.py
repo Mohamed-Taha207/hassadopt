@@ -24,6 +24,8 @@ OUT_DIR = Path(__file__).resolve().parents[1] / "data" / "scenarios"
 SEASON_START, SEASON_END = date(2025, 11, 1), date(2026, 7, 31)
 SOWING_FROM, SOWING_TO = date(2025, 11, 15), date(2026, 1, 10)
 REQUESTS_FROM, REQUESTS_TO = datetime(2026, 5, 20, 8, 0), datetime(2026, 6, 15, 18, 0)
+REGISTRATION_DEADLINE = date(2026, 3, 31)   # fields registered later get no harvest-date promise
+LATE_REGISTRATION_SHARE = 0.05
 STORM_DATES = [date(2026, 6, 20)]
 BREAKDOWN = {"combine_id": "cmb_007", "date": "2026-06-15", "repair_days": 2}
 
@@ -148,6 +150,18 @@ def assign_owners(rng: random.Random, fields: list[dict], users: _Users,
         f["owner_id"] = owner["id"]
         by_commune.setdefault(f["commune"], []).append(owner)
     return farmers
+
+
+def add_registration_dates(rng: random.Random, fields: list[dict]) -> None:
+    """When each field was registered on the platform (after sowing). Most farmers register
+    before the deadline; a few register late and lose the harvest-date promise."""
+    for f in fields:
+        sow = date.fromisoformat(f["sowing_date"])
+        if rng.random() < LATE_REGISTRATION_SHARE:
+            reg = REGISTRATION_DEADLINE + timedelta(days=rng.randint(1, 45))
+        else:
+            reg = sow + timedelta(days=rng.randint(0, (REGISTRATION_DEADLINE - sow).days))
+        f["registered_at"] = reg.isoformat()
 
 
 def make_requests(rng: random.Random, fields: list[dict]) -> list[dict]:
@@ -285,6 +299,7 @@ def build_scenario(name: str = "setif_2026_demo", seed: int = 42) -> dict:
     users.add("admin", name="Dispatcher Setif")
     communes = make_communes()
     fields = make_fields(_sub_rng(seed, "fields"), communes)
+    add_registration_dates(_sub_rng(seed, "registration"), fields)
     assign_owners(_sub_rng(seed, "owners"), fields, users)
     requests = make_requests(_sub_rng(seed, "requests"), fields)
     centres = make_centres(_sub_rng(seed, "centres"), communes)

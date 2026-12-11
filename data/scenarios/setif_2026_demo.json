@@ -1790,7 +1790,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-15",
       "irrigated": false,
-      "yield_t_per_ha": 2.47
+      "yield_t_per_ha": 2.47,
+      "registered_at": "2025-12-26"
     },
     {
       "id": "fld_0002",
@@ -1805,7 +1806,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-08",
       "irrigated": false,
-      "yield_t_per_ha": 1.89
+      "yield_t_per_ha": 1.89,
+      "registered_at": "2026-01-01"
     },
     {
       "id": "fld_0003",
@@ -1820,7 +1822,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2026-01-03",
       "irrigated": false,
-      "yield_t_per_ha": 1.84
+      "yield_t_per_ha": 1.84,
+      "registered_at": "2026-01-13"
     },
     {
       "id": "fld_0004",
@@ -1835,7 +1838,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-01",
       "irrigated": false,
-      "yield_t_per_ha": 1.75
+      "yield_t_per_ha": 1.75,
+      "registered_at": "2025-12-28"
     },
     {
       "id": "fld_0005",
@@ -1850,7 +1854,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-22",
       "irrigated": false,
-      "yield_t_per_ha": 2.48
+      "yield_t_per_ha": 2.48,
+      "registered_at": "2026-03-26"
     },
     {
       "id": "fld_0006",
@@ -1865,7 +1870,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-24",
       "irrigated": false,
-      "yield_t_per_ha": 2.83
+      "yield_t_per_ha": 2.83,
+      "registered_at": "2025-12-20"
     },
     {
       "id": "fld_0007",
@@ -1880,7 +1886,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-15",
       "irrigated": false,
-      "yield_t_per_ha": 1.75
+      "yield_t_per_ha": 1.75,
+      "registered_at": "2025-12-29"
     },
     {
       "id": "fld_0008",
@@ -1895,7 +1902,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-26",
       "irrigated": false,
-      "yield_t_per_ha": 2.41
+      "yield_t_per_ha": 2.41,
+      "registered_at": "2026-02-02"
     },
     {
       "id": "fld_0009",
@@ -1910,7 +1918,8 @@
       "variety": null,
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.38
+      "yield_t_per_ha": 2.38,
+      "registered_at": "2025-12-09"
     },
     {
       "id": "fld_0010",
@@ -1925,7 +1934,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-05",
       "irrigated": false,
-      "yield_t_per_ha": 1.94
+      "yield_t_per_ha": 1.94,
+      "registered_at": "2026-03-14"
     },
     {
       "id": "fld_0011",
@@ -1940,7 +1950,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-11-18",
       "irrigated": false,
-      "yield_t_per_ha": 2.67
+      "yield_t_per_ha": 2.67,
+      "registered_at": "2026-01-28"
     },
     {
       "id": "fld_0012",
@@ -1955,7 +1966,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-16",
       "irrigated": false,
-      "yield_t_per_ha": 2.96
+      "yield_t_per_ha": 2.96,
+      "registered_at": "2026-01-03"
     },
     {
       "id": "fld_0013",
@@ -1970,7 +1982,8 @@
       "variety": "Boussellem",
       "sowing_date": "2026-01-01",
       "irrigated": false,
-      "yield_t_per_ha": 2.92
+      "yield_t_per_ha": 2.92,
+      "registered_at": "2026-01-11"
     },
     {
       "id": "fld_0014",
@@ -1985,7 +1998,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.06
+      "yield_t_per_ha": 2.06,
+      "registered_at": "2026-03-10"
     },
     {
       "id": "fld_0015",
@@ -2000,7 +2014,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.93
+      "yield_t_per_ha": 2.93,
+      "registered_at": "2026-03-03"
     },
     {
       "id": "fld_0016",
@@ -2015,7 +2030,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-09",
       "irrigated": false,
-      "yield_t_per_ha": 2.63
+      "yield_t_per_ha": 2.63,
+      "registered_at": "2026-02-02"
     },
     {
       "id": "fld_0017",
@@ -2030,7 +2046,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-24",
       "irrigated": false,
-      "yield_t_per_ha": 2.99
+      "yield_t_per_ha": 2.99,
+      "registered_at": "2026-02-17"
     },
     {
       "id": "fld_0018",
@@ -2045,7 +2062,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-05",
       "irrigated": false,
-      "yield_t_per_ha": 1.82
+      "yield_t_per_ha": 1.82,
+      "registered_at": "2026-01-18"
     },
     {
       "id": "fld_0019",
@@ -2060,7 +2078,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-29",
       "irrigated": false,
-      "yield_t_per_ha": 2.47
+      "yield_t_per_ha": 2.47,
+      "registered_at": "2026-03-24"
     },
     {
       "id": "fld_0020",
@@ -2075,7 +2094,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-31",
       "irrigated": false,
-      "yield_t_per_ha": 2.12
+      "yield_t_per_ha": 2.12,
+      "registered_at": "2026-01-30"
     },
     {
       "id": "fld_0021",
@@ -2090,7 +2110,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-26",
       "irrigated": false,
-      "yield_t_per_ha": 2.06
+      "yield_t_per_ha": 2.06,
+      "registered_at": "2026-01-18"
     },
     {
       "id": "fld_0022",
@@ -2105,7 +2126,8 @@
       "variety": null,
       "sowing_date": "2025-12-23",
       "irrigated": false,
-      "yield_t_per_ha": 2.12
+      "yield_t_per_ha": 2.12,
+      "registered_at": "2026-05-06"
     },
     {
       "id": "fld_0023",
@@ -2120,7 +2142,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-11-16",
       "irrigated": false,
-      "yield_t_per_ha": 2.75
+      "yield_t_per_ha": 2.75,
+      "registered_at": "2025-12-31"
     },
     {
       "id": "fld_0024",
@@ -2135,7 +2158,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-29",
       "irrigated": false,
-      "yield_t_per_ha": 2.34
+      "yield_t_per_ha": 2.34,
+      "registered_at": "2026-02-12"
     },
     {
       "id": "fld_0025",
@@ -2150,7 +2174,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2026-01-09",
       "irrigated": false,
-      "yield_t_per_ha": 2.32
+      "yield_t_per_ha": 2.32,
+      "registered_at": "2026-02-08"
     },
     {
       "id": "fld_0026",
@@ -2165,7 +2190,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-16",
       "irrigated": false,
-      "yield_t_per_ha": 2.37
+      "yield_t_per_ha": 2.37,
+      "registered_at": "2026-03-08"
     },
     {
       "id": "fld_0027",
@@ -2180,7 +2206,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.17
+      "yield_t_per_ha": 2.17,
+      "registered_at": "2025-12-10"
     },
     {
       "id": "fld_0028",
@@ -2195,7 +2222,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-28",
       "irrigated": false,
-      "yield_t_per_ha": 2.09
+      "yield_t_per_ha": 2.09,
+      "registered_at": "2026-03-10"
     },
     {
       "id": "fld_0029",
@@ -2210,7 +2238,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-06",
       "irrigated": false,
-      "yield_t_per_ha": 2.49
+      "yield_t_per_ha": 2.49,
+      "registered_at": "2026-01-24"
     },
     {
       "id": "fld_0030",
@@ -2225,7 +2254,8 @@
       "variety": null,
       "sowing_date": "2026-01-08",
       "irrigated": false,
-      "yield_t_per_ha": 1.51
+      "yield_t_per_ha": 1.51,
+      "registered_at": "2026-01-28"
     },
     {
       "id": "fld_0031",
@@ -2240,7 +2270,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-12",
       "irrigated": false,
-      "yield_t_per_ha": 2.16
+      "yield_t_per_ha": 2.16,
+      "registered_at": "2026-02-16"
     },
     {
       "id": "fld_0032",
@@ -2255,7 +2286,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-19",
       "irrigated": true,
-      "yield_t_per_ha": 4.97
+      "yield_t_per_ha": 4.97,
+      "registered_at": "2026-02-01"
     },
     {
       "id": "fld_0033",
@@ -2270,7 +2302,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-06",
       "irrigated": false,
-      "yield_t_per_ha": 2.57
+      "yield_t_per_ha": 2.57,
+      "registered_at": "2026-03-24"
     },
     {
       "id": "fld_0034",
@@ -2285,7 +2318,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-05",
       "irrigated": false,
-      "yield_t_per_ha": 2.35
+      "yield_t_per_ha": 2.35,
+      "registered_at": "2025-12-27"
     },
     {
       "id": "fld_0035",
@@ -2300,7 +2334,8 @@
       "variety": "Saida 183",
       "sowing_date": "2026-01-09",
       "irrigated": false,
-      "yield_t_per_ha": 1.89
+      "yield_t_per_ha": 1.89,
+      "registered_at": "2026-02-11"
     },
     {
       "id": "fld_0036",
@@ -2315,7 +2350,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-16",
       "irrigated": false,
-      "yield_t_per_ha": 1.86
+      "yield_t_per_ha": 1.86,
+      "registered_at": "2026-03-09"
     },
     {
       "id": "fld_0037",
@@ -2330,7 +2366,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-18",
       "irrigated": false,
-      "yield_t_per_ha": 2.45
+      "yield_t_per_ha": 2.45,
+      "registered_at": "2026-02-11"
     },
     {
       "id": "fld_0038",
@@ -2345,7 +2382,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.21
+      "yield_t_per_ha": 2.21,
+      "registered_at": "2026-02-09"
     },
     {
       "id": "fld_0039",
@@ -2360,7 +2398,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-25",
       "irrigated": false,
-      "yield_t_per_ha": 2.79
+      "yield_t_per_ha": 2.79,
+      "registered_at": "2025-12-26"
     },
     {
       "id": "fld_0040",
@@ -2375,7 +2414,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-20",
       "irrigated": false,
-      "yield_t_per_ha": 1.8
+      "yield_t_per_ha": 1.8,
+      "registered_at": "2026-02-01"
     },
     {
       "id": "fld_0041",
@@ -2390,7 +2430,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 1.74
+      "yield_t_per_ha": 1.74,
+      "registered_at": "2026-03-27"
     },
     {
       "id": "fld_0042",
@@ -2405,7 +2446,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-26",
       "irrigated": true,
-      "yield_t_per_ha": 2.87
+      "yield_t_per_ha": 2.87,
+      "registered_at": "2026-02-28"
     },
     {
       "id": "fld_0043",
@@ -2420,7 +2462,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-09",
       "irrigated": false,
-      "yield_t_per_ha": 1.97
+      "yield_t_per_ha": 1.97,
+      "registered_at": "2026-01-22"
     },
     {
       "id": "fld_0044",
@@ -2435,7 +2478,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-25",
       "irrigated": false,
-      "yield_t_per_ha": 2.27
+      "yield_t_per_ha": 2.27,
+      "registered_at": "2025-12-30"
     },
     {
       "id": "fld_0045",
@@ -2450,7 +2494,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-03",
       "irrigated": false,
-      "yield_t_per_ha": 1.61
+      "yield_t_per_ha": 1.61,
+      "registered_at": "2026-01-26"
     },
     {
       "id": "fld_0046",
@@ -2465,7 +2510,8 @@
       "variety": "Vitron",
       "sowing_date": "2026-01-09",
       "irrigated": false,
-      "yield_t_per_ha": 1.86
+      "yield_t_per_ha": 1.86,
+      "registered_at": "2026-03-15"
     },
     {
       "id": "fld_0047",
@@ -2480,7 +2526,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-11-17",
       "irrigated": false,
-      "yield_t_per_ha": 2.04
+      "yield_t_per_ha": 2.04,
+      "registered_at": "2025-11-17"
     },
     {
       "id": "fld_0048",
@@ -2495,7 +2542,8 @@
       "variety": "Vitron",
       "sowing_date": "2026-01-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.97
+      "yield_t_per_ha": 2.97,
+      "registered_at": "2026-03-27"
     },
     {
       "id": "fld_0049",
@@ -2510,7 +2558,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-16",
       "irrigated": false,
-      "yield_t_per_ha": 1.87
+      "yield_t_per_ha": 1.87,
+      "registered_at": "2026-01-04"
     },
     {
       "id": "fld_0050",
@@ -2525,7 +2574,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-22",
       "irrigated": false,
-      "yield_t_per_ha": 2.77
+      "yield_t_per_ha": 2.77,
+      "registered_at": "2026-03-24"
     },
     {
       "id": "fld_0051",
@@ -2540,7 +2590,8 @@
       "variety": null,
       "sowing_date": "2025-12-13",
       "irrigated": false,
-      "yield_t_per_ha": 2.07
+      "yield_t_per_ha": 2.07,
+      "registered_at": "2026-03-17"
     },
     {
       "id": "fld_0052",
@@ -2555,7 +2606,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-19",
       "irrigated": false,
-      "yield_t_per_ha": 1.88
+      "yield_t_per_ha": 1.88,
+      "registered_at": "2025-12-12"
     },
     {
       "id": "fld_0053",
@@ -2570,7 +2622,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-29",
       "irrigated": false,
-      "yield_t_per_ha": 2.6
+      "yield_t_per_ha": 2.6,
+      "registered_at": "2026-01-22"
     },
     {
       "id": "fld_0054",
@@ -2585,7 +2638,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-25",
       "irrigated": false,
-      "yield_t_per_ha": 2.14
+      "yield_t_per_ha": 2.14,
+      "registered_at": "2025-12-05"
     },
     {
       "id": "fld_0055",
@@ -2600,7 +2654,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-29",
       "irrigated": true,
-      "yield_t_per_ha": 2.77
+      "yield_t_per_ha": 2.77,
+      "registered_at": "2025-12-31"
     },
     {
       "id": "fld_0056",
@@ -2615,7 +2670,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-21",
       "irrigated": false,
-      "yield_t_per_ha": 2.87
+      "yield_t_per_ha": 2.87,
+      "registered_at": "2025-11-27"
     },
     {
       "id": "fld_0057",
@@ -2630,7 +2686,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-11-17",
       "irrigated": true,
-      "yield_t_per_ha": 3.8
+      "yield_t_per_ha": 3.8,
+      "registered_at": "2026-03-14"
     },
     {
       "id": "fld_0058",
@@ -2645,7 +2702,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-30",
       "irrigated": false,
-      "yield_t_per_ha": 2.47
+      "yield_t_per_ha": 2.47,
+      "registered_at": "2026-03-25"
     },
     {
       "id": "fld_0059",
@@ -2660,7 +2718,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-31",
       "irrigated": false,
-      "yield_t_per_ha": 2.49
+      "yield_t_per_ha": 2.49,
+      "registered_at": "2026-01-01"
     },
     {
       "id": "fld_0060",
@@ -2675,7 +2734,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-23",
       "irrigated": false,
-      "yield_t_per_ha": 2.72
+      "yield_t_per_ha": 2.72,
+      "registered_at": "2026-03-27"
     },
     {
       "id": "fld_0061",
@@ -2690,7 +2750,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-23",
       "irrigated": false,
-      "yield_t_per_ha": 2.91
+      "yield_t_per_ha": 2.91,
+      "registered_at": "2026-03-21"
     },
     {
       "id": "fld_0062",
@@ -2705,7 +2766,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-30",
       "irrigated": false,
-      "yield_t_per_ha": 1.81
+      "yield_t_per_ha": 1.81,
+      "registered_at": "2026-01-11"
     },
     {
       "id": "fld_0063",
@@ -2720,7 +2782,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-11-20",
       "irrigated": false,
-      "yield_t_per_ha": 2.31
+      "yield_t_per_ha": 2.31,
+      "registered_at": "2026-01-20"
     },
     {
       "id": "fld_0064",
@@ -2735,7 +2798,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-01",
       "irrigated": false,
-      "yield_t_per_ha": 1.63
+      "yield_t_per_ha": 1.63,
+      "registered_at": "2026-03-13"
     },
     {
       "id": "fld_0065",
@@ -2750,7 +2814,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-17",
       "irrigated": true,
-      "yield_t_per_ha": 3.42
+      "yield_t_per_ha": 3.42,
+      "registered_at": "2025-12-03"
     },
     {
       "id": "fld_0066",
@@ -2765,7 +2830,8 @@
       "variety": null,
       "sowing_date": "2026-01-10",
       "irrigated": false,
-      "yield_t_per_ha": 1.92
+      "yield_t_per_ha": 1.92,
+      "registered_at": "2026-03-22"
     },
     {
       "id": "fld_0067",
@@ -2780,7 +2846,8 @@
       "variety": null,
       "sowing_date": "2025-12-03",
       "irrigated": false,
-      "yield_t_per_ha": 2.19
+      "yield_t_per_ha": 2.19,
+      "registered_at": "2026-02-11"
     },
     {
       "id": "fld_0068",
@@ -2795,7 +2862,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.72
+      "yield_t_per_ha": 2.72,
+      "registered_at": "2026-02-20"
     },
     {
       "id": "fld_0069",
@@ -2810,7 +2878,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2026-01-03",
       "irrigated": false,
-      "yield_t_per_ha": 1.89
+      "yield_t_per_ha": 1.89,
+      "registered_at": "2026-03-12"
     },
     {
       "id": "fld_0070",
@@ -2825,7 +2894,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-05",
       "irrigated": false,
-      "yield_t_per_ha": 1.91
+      "yield_t_per_ha": 1.91,
+      "registered_at": "2026-02-20"
     },
     {
       "id": "fld_0071",
@@ -2840,7 +2910,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-26",
       "irrigated": false,
-      "yield_t_per_ha": 2.21
+      "yield_t_per_ha": 2.21,
+      "registered_at": "2026-04-17"
     },
     {
       "id": "fld_0072",
@@ -2855,7 +2926,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-20",
       "irrigated": false,
-      "yield_t_per_ha": 1.51
+      "yield_t_per_ha": 1.51,
+      "registered_at": "2026-01-23"
     },
     {
       "id": "fld_0073",
@@ -2870,7 +2942,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.05
+      "yield_t_per_ha": 2.05,
+      "registered_at": "2026-01-10"
     },
     {
       "id": "fld_0074",
@@ -2885,7 +2958,8 @@
       "variety": null,
       "sowing_date": "2026-01-06",
       "irrigated": false,
-      "yield_t_per_ha": 3.05
+      "yield_t_per_ha": 3.05,
+      "registered_at": "2026-01-23"
     },
     {
       "id": "fld_0075",
@@ -2900,7 +2974,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-30",
       "irrigated": false,
-      "yield_t_per_ha": 2.58
+      "yield_t_per_ha": 2.58,
+      "registered_at": "2025-12-25"
     },
     {
       "id": "fld_0076",
@@ -2915,7 +2990,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-16",
       "irrigated": false,
-      "yield_t_per_ha": 2.9
+      "yield_t_per_ha": 2.9,
+      "registered_at": "2026-03-03"
     },
     {
       "id": "fld_0077",
@@ -2930,7 +3006,8 @@
       "variety": "Vitron",
       "sowing_date": "2026-01-08",
       "irrigated": false,
-      "yield_t_per_ha": 2.0
+      "yield_t_per_ha": 2.0,
+      "registered_at": "2026-03-12"
     },
     {
       "id": "fld_0078",
@@ -2945,7 +3022,8 @@
       "variety": null,
       "sowing_date": "2025-11-22",
       "irrigated": false,
-      "yield_t_per_ha": 1.44
+      "yield_t_per_ha": 1.44,
+      "registered_at": "2026-04-24"
     },
     {
       "id": "fld_0079",
@@ -2960,7 +3038,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-21",
       "irrigated": false,
-      "yield_t_per_ha": 2.72
+      "yield_t_per_ha": 2.72,
+      "registered_at": "2026-01-29"
     },
     {
       "id": "fld_0080",
@@ -2975,7 +3054,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2026-01-01",
       "irrigated": false,
-      "yield_t_per_ha": 2.09
+      "yield_t_per_ha": 2.09,
+      "registered_at": "2026-01-30"
     },
     {
       "id": "fld_0081",
@@ -2990,7 +3070,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-20",
       "irrigated": false,
-      "yield_t_per_ha": 1.65
+      "yield_t_per_ha": 1.65,
+      "registered_at": "2026-02-09"
     },
     {
       "id": "fld_0082",
@@ -3005,7 +3086,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-05",
       "irrigated": false,
-      "yield_t_per_ha": 2.73
+      "yield_t_per_ha": 2.73,
+      "registered_at": "2026-03-11"
     },
     {
       "id": "fld_0083",
@@ -3020,7 +3102,8 @@
       "variety": "Saida 183",
       "sowing_date": "2026-01-03",
       "irrigated": false,
-      "yield_t_per_ha": 2.48
+      "yield_t_per_ha": 2.48,
+      "registered_at": "2026-01-27"
     },
     {
       "id": "fld_0084",
@@ -3035,7 +3118,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-13",
       "irrigated": true,
-      "yield_t_per_ha": 3.9
+      "yield_t_per_ha": 3.9,
+      "registered_at": "2026-03-11"
     },
     {
       "id": "fld_0085",
@@ -3050,7 +3134,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-29",
       "irrigated": false,
-      "yield_t_per_ha": 2.41
+      "yield_t_per_ha": 2.41,
+      "registered_at": "2026-03-02"
     },
     {
       "id": "fld_0086",
@@ -3065,7 +3150,8 @@
       "variety": null,
       "sowing_date": "2026-01-07",
       "irrigated": false,
-      "yield_t_per_ha": 1.84
+      "yield_t_per_ha": 1.84,
+      "registered_at": "2026-02-20"
     },
     {
       "id": "fld_0087",
@@ -3080,7 +3166,8 @@
       "variety": null,
       "sowing_date": "2026-01-08",
       "irrigated": false,
-      "yield_t_per_ha": 2.88
+      "yield_t_per_ha": 2.88,
+      "registered_at": "2026-03-22"
     },
     {
       "id": "fld_0088",
@@ -3095,7 +3182,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-15",
       "irrigated": false,
-      "yield_t_per_ha": 2.16
+      "yield_t_per_ha": 2.16,
+      "registered_at": "2026-01-17"
     },
     {
       "id": "fld_0089",
@@ -3110,7 +3198,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-31",
       "irrigated": false,
-      "yield_t_per_ha": 2.97
+      "yield_t_per_ha": 2.97,
+      "registered_at": "2026-03-16"
     },
     {
       "id": "fld_0090",
@@ -3125,7 +3214,8 @@
       "variety": "Vitron",
       "sowing_date": "2026-01-09",
       "irrigated": false,
-      "yield_t_per_ha": 2.62
+      "yield_t_per_ha": 2.62,
+      "registered_at": "2026-03-25"
     },
     {
       "id": "fld_0091",
@@ -3140,7 +3230,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-28",
       "irrigated": false,
-      "yield_t_per_ha": 2.66
+      "yield_t_per_ha": 2.66,
+      "registered_at": "2026-03-08"
     },
     {
       "id": "fld_0092",
@@ -3155,7 +3246,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-06",
       "irrigated": false,
-      "yield_t_per_ha": 2.06
+      "yield_t_per_ha": 2.06,
+      "registered_at": "2026-01-25"
     },
     {
       "id": "fld_0093",
@@ -3170,7 +3262,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-11-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.7
+      "yield_t_per_ha": 2.7,
+      "registered_at": "2026-01-10"
     },
     {
       "id": "fld_0094",
@@ -3185,7 +3278,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-22",
       "irrigated": false,
-      "yield_t_per_ha": 2.38
+      "yield_t_per_ha": 2.38,
+      "registered_at": "2025-12-19"
     },
     {
       "id": "fld_0095",
@@ -3200,7 +3294,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-24",
       "irrigated": false,
-      "yield_t_per_ha": 2.49
+      "yield_t_per_ha": 2.49,
+      "registered_at": "2026-05-07"
     },
     {
       "id": "fld_0096",
@@ -3215,7 +3310,8 @@
       "variety": null,
       "sowing_date": "2025-11-18",
       "irrigated": false,
-      "yield_t_per_ha": 1.83
+      "yield_t_per_ha": 1.83,
+      "registered_at": "2025-11-25"
     },
     {
       "id": "fld_0097",
@@ -3230,7 +3326,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-06",
       "irrigated": false,
-      "yield_t_per_ha": 2.59
+      "yield_t_per_ha": 2.59,
+      "registered_at": "2026-01-07"
     },
     {
       "id": "fld_0098",
@@ -3245,7 +3342,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.48
+      "yield_t_per_ha": 2.48,
+      "registered_at": "2025-12-15"
     },
     {
       "id": "fld_0099",
@@ -3260,7 +3358,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2026-01-01",
       "irrigated": false,
-      "yield_t_per_ha": 2.18
+      "yield_t_per_ha": 2.18,
+      "registered_at": "2026-02-12"
     },
     {
       "id": "fld_0100",
@@ -3275,7 +3374,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-21",
       "irrigated": false,
-      "yield_t_per_ha": 2.28
+      "yield_t_per_ha": 2.28,
+      "registered_at": "2025-12-03"
     },
     {
       "id": "fld_0101",
@@ -3290,7 +3390,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.45
+      "yield_t_per_ha": 2.45,
+      "registered_at": "2026-02-08"
     },
     {
       "id": "fld_0102",
@@ -3305,7 +3406,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-18",
       "irrigated": false,
-      "yield_t_per_ha": 1.64
+      "yield_t_per_ha": 1.64,
+      "registered_at": "2025-12-21"
     },
     {
       "id": "fld_0103",
@@ -3320,7 +3422,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-05",
       "irrigated": false,
-      "yield_t_per_ha": 2.87
+      "yield_t_per_ha": 2.87,
+      "registered_at": "2026-01-31"
     },
     {
       "id": "fld_0104",
@@ -3335,7 +3438,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-10",
       "irrigated": false,
-      "yield_t_per_ha": 2.22
+      "yield_t_per_ha": 2.22,
+      "registered_at": "2025-12-15"
     },
     {
       "id": "fld_0105",
@@ -3350,7 +3454,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-05",
       "irrigated": false,
-      "yield_t_per_ha": 2.35
+      "yield_t_per_ha": 2.35,
+      "registered_at": "2025-12-20"
     },
     {
       "id": "fld_0106",
@@ -3365,7 +3470,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-06",
       "irrigated": true,
-      "yield_t_per_ha": 3.92
+      "yield_t_per_ha": 3.92,
+      "registered_at": "2026-01-13"
     },
     {
       "id": "fld_0107",
@@ -3380,7 +3486,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-29",
       "irrigated": false,
-      "yield_t_per_ha": 1.96
+      "yield_t_per_ha": 1.96,
+      "registered_at": "2026-01-09"
     },
     {
       "id": "fld_0108",
@@ -3395,7 +3502,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.44
+      "yield_t_per_ha": 2.44,
+      "registered_at": "2026-02-20"
     },
     {
       "id": "fld_0109",
@@ -3410,7 +3518,8 @@
       "variety": null,
       "sowing_date": "2025-12-18",
       "irrigated": true,
-      "yield_t_per_ha": 2.24
+      "yield_t_per_ha": 2.24,
+      "registered_at": "2026-01-18"
     },
     {
       "id": "fld_0110",
@@ -3425,7 +3534,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.47
+      "yield_t_per_ha": 2.47,
+      "registered_at": "2026-02-22"
     },
     {
       "id": "fld_0111",
@@ -3440,7 +3550,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-25",
       "irrigated": false,
-      "yield_t_per_ha": 2.41
+      "yield_t_per_ha": 2.41,
+      "registered_at": "2026-01-03"
     },
     {
       "id": "fld_0112",
@@ -3455,7 +3566,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.1
+      "yield_t_per_ha": 2.1,
+      "registered_at": "2026-05-09"
     },
     {
       "id": "fld_0113",
@@ -3470,7 +3582,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-30",
       "irrigated": false,
-      "yield_t_per_ha": 2.59
+      "yield_t_per_ha": 2.59,
+      "registered_at": "2026-01-25"
     },
     {
       "id": "fld_0114",
@@ -3485,7 +3598,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-11-25",
       "irrigated": false,
-      "yield_t_per_ha": 1.9
+      "yield_t_per_ha": 1.9,
+      "registered_at": "2025-12-21"
     },
     {
       "id": "fld_0115",
@@ -3500,7 +3614,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-23",
       "irrigated": false,
-      "yield_t_per_ha": 2.59
+      "yield_t_per_ha": 2.59,
+      "registered_at": "2026-02-27"
     },
     {
       "id": "fld_0116",
@@ -3515,7 +3630,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-02",
       "irrigated": false,
-      "yield_t_per_ha": 2.16
+      "yield_t_per_ha": 2.16,
+      "registered_at": "2025-12-16"
     },
     {
       "id": "fld_0117",
@@ -3530,7 +3646,8 @@
       "variety": "HD1220",
       "sowing_date": "2026-01-09",
       "irrigated": false,
-      "yield_t_per_ha": 2.11
+      "yield_t_per_ha": 2.11,
+      "registered_at": "2026-02-18"
     },
     {
       "id": "fld_0118",
@@ -3545,7 +3662,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-15",
       "irrigated": false,
-      "yield_t_per_ha": 2.76
+      "yield_t_per_ha": 2.76,
+      "registered_at": "2025-12-05"
     },
     {
       "id": "fld_0119",
@@ -3560,7 +3678,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-16",
       "irrigated": false,
-      "yield_t_per_ha": 2.11
+      "yield_t_per_ha": 2.11,
+      "registered_at": "2026-02-28"
     },
     {
       "id": "fld_0120",
@@ -3575,7 +3694,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-09",
       "irrigated": false,
-      "yield_t_per_ha": 2.09
+      "yield_t_per_ha": 2.09,
+      "registered_at": "2026-02-15"
     },
     {
       "id": "fld_0121",
@@ -3590,7 +3710,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-03",
       "irrigated": true,
-      "yield_t_per_ha": 4.67
+      "yield_t_per_ha": 4.67,
+      "registered_at": "2026-02-02"
     },
     {
       "id": "fld_0122",
@@ -3605,7 +3726,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-20",
       "irrigated": false,
-      "yield_t_per_ha": 2.6
+      "yield_t_per_ha": 2.6,
+      "registered_at": "2026-01-22"
     },
     {
       "id": "fld_0123",
@@ -3620,7 +3742,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-04",
       "irrigated": false,
-      "yield_t_per_ha": 2.28
+      "yield_t_per_ha": 2.28,
+      "registered_at": "2026-03-21"
     },
     {
       "id": "fld_0124",
@@ -3635,7 +3758,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-28",
       "irrigated": false,
-      "yield_t_per_ha": 2.88
+      "yield_t_per_ha": 2.88,
+      "registered_at": "2026-02-11"
     },
     {
       "id": "fld_0125",
@@ -3650,7 +3774,8 @@
       "variety": "Boussellem",
       "sowing_date": "2026-01-02",
       "irrigated": false,
-      "yield_t_per_ha": 2.95
+      "yield_t_per_ha": 2.95,
+      "registered_at": "2026-01-13"
     },
     {
       "id": "fld_0126",
@@ -3665,7 +3790,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2026-01-08",
       "irrigated": false,
-      "yield_t_per_ha": 2.27
+      "yield_t_per_ha": 2.27,
+      "registered_at": "2026-02-17"
     },
     {
       "id": "fld_0127",
@@ -3680,7 +3806,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-24",
       "irrigated": false,
-      "yield_t_per_ha": 2.48
+      "yield_t_per_ha": 2.48,
+      "registered_at": "2026-03-19"
     },
     {
       "id": "fld_0128",
@@ -3695,7 +3822,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-08",
       "irrigated": false,
-      "yield_t_per_ha": 1.97
+      "yield_t_per_ha": 1.97,
+      "registered_at": "2026-03-03"
     },
     {
       "id": "fld_0129",
@@ -3710,7 +3838,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-11-23",
       "irrigated": false,
-      "yield_t_per_ha": 2.0
+      "yield_t_per_ha": 2.0,
+      "registered_at": "2026-02-12"
     },
     {
       "id": "fld_0130",
@@ -3725,7 +3854,8 @@
       "variety": null,
       "sowing_date": "2026-01-04",
       "irrigated": false,
-      "yield_t_per_ha": 2.13
+      "yield_t_per_ha": 2.13,
+      "registered_at": "2026-01-04"
     },
     {
       "id": "fld_0131",
@@ -3740,7 +3870,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-18",
       "irrigated": false,
-      "yield_t_per_ha": 2.29
+      "yield_t_per_ha": 2.29,
+      "registered_at": "2026-02-20"
     },
     {
       "id": "fld_0132",
@@ -3755,7 +3886,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-01",
       "irrigated": false,
-      "yield_t_per_ha": 2.77
+      "yield_t_per_ha": 2.77,
+      "registered_at": "2026-01-22"
     },
     {
       "id": "fld_0133",
@@ -3770,7 +3902,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-21",
       "irrigated": false,
-      "yield_t_per_ha": 2.77
+      "yield_t_per_ha": 2.77,
+      "registered_at": "2025-12-25"
     },
     {
       "id": "fld_0134",
@@ -3785,7 +3918,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-19",
       "irrigated": true,
-      "yield_t_per_ha": 3.77
+      "yield_t_per_ha": 3.77,
+      "registered_at": "2026-01-13"
     },
     {
       "id": "fld_0135",
@@ -3800,7 +3934,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-23",
       "irrigated": false,
-      "yield_t_per_ha": 1.99
+      "yield_t_per_ha": 1.99,
+      "registered_at": "2026-03-11"
     },
     {
       "id": "fld_0136",
@@ -3815,7 +3950,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-20",
       "irrigated": false,
-      "yield_t_per_ha": 2.26
+      "yield_t_per_ha": 2.26,
+      "registered_at": "2025-12-17"
     },
     {
       "id": "fld_0137",
@@ -3830,7 +3966,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-08",
       "irrigated": false,
-      "yield_t_per_ha": 2.67
+      "yield_t_per_ha": 2.67,
+      "registered_at": "2026-02-17"
     },
     {
       "id": "fld_0138",
@@ -3845,7 +3982,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2026-01-06",
       "irrigated": false,
-      "yield_t_per_ha": 2.48
+      "yield_t_per_ha": 2.48,
+      "registered_at": "2026-04-12"
     },
     {
       "id": "fld_0139",
@@ -3860,7 +3998,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-03",
       "irrigated": false,
-      "yield_t_per_ha": 2.1
+      "yield_t_per_ha": 2.1,
+      "registered_at": "2026-02-05"
     },
     {
       "id": "fld_0140",
@@ -3875,7 +4014,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-15",
       "irrigated": false,
-      "yield_t_per_ha": 2.77
+      "yield_t_per_ha": 2.77,
+      "registered_at": "2026-01-01"
     },
     {
       "id": "fld_0141",
@@ -3890,7 +4030,8 @@
       "variety": "Vitron",
       "sowing_date": "2026-01-04",
       "irrigated": false,
-      "yield_t_per_ha": 2.87
+      "yield_t_per_ha": 2.87,
+      "registered_at": "2026-01-13"
     },
     {
       "id": "fld_0142",
@@ -3905,7 +4046,8 @@
       "variety": "Boussellem",
       "sowing_date": "2026-01-04",
       "irrigated": false,
-      "yield_t_per_ha": 2.04
+      "yield_t_per_ha": 2.04,
+      "registered_at": "2026-02-28"
     },
     {
       "id": "fld_0143",
@@ -3920,7 +4062,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-10",
       "irrigated": false,
-      "yield_t_per_ha": 2.56
+      "yield_t_per_ha": 2.56,
+      "registered_at": "2026-04-16"
     },
     {
       "id": "fld_0144",
@@ -3935,7 +4078,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.94
+      "yield_t_per_ha": 2.94,
+      "registered_at": "2026-03-17"
     },
     {
       "id": "fld_0145",
@@ -3950,7 +4094,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-10",
       "irrigated": true,
-      "yield_t_per_ha": 3.68
+      "yield_t_per_ha": 3.68,
+      "registered_at": "2026-03-09"
     },
     {
       "id": "fld_0146",
@@ -3965,7 +4110,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-29",
       "irrigated": false,
-      "yield_t_per_ha": 2.26
+      "yield_t_per_ha": 2.26,
+      "registered_at": "2026-01-17"
     },
     {
       "id": "fld_0147",
@@ -3980,7 +4126,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-19",
       "irrigated": false,
-      "yield_t_per_ha": 2.73
+      "yield_t_per_ha": 2.73,
+      "registered_at": "2026-01-12"
     },
     {
       "id": "fld_0148",
@@ -3995,7 +4142,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-12",
       "irrigated": false,
-      "yield_t_per_ha": 2.79
+      "yield_t_per_ha": 2.79,
+      "registered_at": "2026-02-22"
     },
     {
       "id": "fld_0149",
@@ -4010,7 +4158,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-14",
       "irrigated": false,
-      "yield_t_per_ha": 1.77
+      "yield_t_per_ha": 1.77,
+      "registered_at": "2025-12-16"
     },
     {
       "id": "fld_0150",
@@ -4025,7 +4174,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-25",
       "irrigated": false,
-      "yield_t_per_ha": 1.97
+      "yield_t_per_ha": 1.97,
+      "registered_at": "2026-03-12"
     },
     {
       "id": "fld_0151",
@@ -4040,7 +4190,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-06",
       "irrigated": false,
-      "yield_t_per_ha": 2.31
+      "yield_t_per_ha": 2.31,
+      "registered_at": "2025-12-18"
     },
     {
       "id": "fld_0152",
@@ -4055,7 +4206,8 @@
       "variety": "Boussellem",
       "sowing_date": "2026-01-10",
       "irrigated": false,
-      "yield_t_per_ha": 1.84
+      "yield_t_per_ha": 1.84,
+      "registered_at": "2026-03-21"
     },
     {
       "id": "fld_0153",
@@ -4070,7 +4222,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-22",
       "irrigated": false,
-      "yield_t_per_ha": 1.98
+      "yield_t_per_ha": 1.98,
+      "registered_at": "2025-12-23"
     },
     {
       "id": "fld_0154",
@@ -4085,7 +4238,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-11",
       "irrigated": true,
-      "yield_t_per_ha": 4.43
+      "yield_t_per_ha": 4.43,
+      "registered_at": "2026-01-30"
     },
     {
       "id": "fld_0155",
@@ -4100,7 +4254,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-10",
       "irrigated": false,
-      "yield_t_per_ha": 1.59
+      "yield_t_per_ha": 1.59,
+      "registered_at": "2026-01-30"
     },
     {
       "id": "fld_0156",
@@ -4115,7 +4270,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2026-01-06",
       "irrigated": false,
-      "yield_t_per_ha": 1.74
+      "yield_t_per_ha": 1.74,
+      "registered_at": "2026-01-10"
     },
     {
       "id": "fld_0157",
@@ -4130,7 +4286,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-24",
       "irrigated": false,
-      "yield_t_per_ha": 1.62
+      "yield_t_per_ha": 1.62,
+      "registered_at": "2026-03-12"
     },
     {
       "id": "fld_0158",
@@ -4145,7 +4302,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-11-29",
       "irrigated": false,
-      "yield_t_per_ha": 1.51
+      "yield_t_per_ha": 1.51,
+      "registered_at": "2026-01-31"
     },
     {
       "id": "fld_0159",
@@ -4160,7 +4318,8 @@
       "variety": "Waha",
       "sowing_date": "2025-11-27",
       "irrigated": false,
-      "yield_t_per_ha": 2.69
+      "yield_t_per_ha": 2.69,
+      "registered_at": "2026-02-25"
     },
     {
       "id": "fld_0160",
@@ -4175,7 +4334,8 @@
       "variety": "Saida 183",
       "sowing_date": "2026-01-04",
       "irrigated": true,
-      "yield_t_per_ha": 3.5
+      "yield_t_per_ha": 3.5,
+      "registered_at": "2026-01-30"
     },
     {
       "id": "fld_0161",
@@ -4190,7 +4350,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-21",
       "irrigated": false,
-      "yield_t_per_ha": 2.89
+      "yield_t_per_ha": 2.89,
+      "registered_at": "2026-03-16"
     },
     {
       "id": "fld_0162",
@@ -4205,7 +4366,8 @@
       "variety": "Boussellem",
       "sowing_date": "2026-01-06",
       "irrigated": false,
-      "yield_t_per_ha": 2.76
+      "yield_t_per_ha": 2.76,
+      "registered_at": "2026-02-14"
     },
     {
       "id": "fld_0163",
@@ -4220,7 +4382,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-24",
       "irrigated": false,
-      "yield_t_per_ha": 2.21
+      "yield_t_per_ha": 2.21,
+      "registered_at": "2025-12-19"
     },
     {
       "id": "fld_0164",
@@ -4235,7 +4398,8 @@
       "variety": "Saida 183",
       "sowing_date": "2026-01-01",
       "irrigated": false,
-      "yield_t_per_ha": 1.91
+      "yield_t_per_ha": 1.91,
+      "registered_at": "2026-03-07"
     },
     {
       "id": "fld_0165",
@@ -4250,7 +4414,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2026-01-08",
       "irrigated": false,
-      "yield_t_per_ha": 1.99
+      "yield_t_per_ha": 1.99,
+      "registered_at": "2026-03-12"
     },
     {
       "id": "fld_0166",
@@ -4265,7 +4430,8 @@
       "variety": "Saida 183",
       "sowing_date": "2026-01-10",
       "irrigated": false,
-      "yield_t_per_ha": 1.79
+      "yield_t_per_ha": 1.79,
+      "registered_at": "2026-01-20"
     },
     {
       "id": "fld_0167",
@@ -4280,7 +4446,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-25",
       "irrigated": false,
-      "yield_t_per_ha": 1.51
+      "yield_t_per_ha": 1.51,
+      "registered_at": "2026-01-08"
     },
     {
       "id": "fld_0168",
@@ -4295,7 +4462,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-09",
       "irrigated": true,
-      "yield_t_per_ha": 4.11
+      "yield_t_per_ha": 4.11,
+      "registered_at": "2026-02-07"
     },
     {
       "id": "fld_0169",
@@ -4310,7 +4478,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-15",
       "irrigated": false,
-      "yield_t_per_ha": 2.63
+      "yield_t_per_ha": 2.63,
+      "registered_at": "2026-02-21"
     },
     {
       "id": "fld_0170",
@@ -4325,7 +4494,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-11",
       "irrigated": false,
-      "yield_t_per_ha": 1.57
+      "yield_t_per_ha": 1.57,
+      "registered_at": "2026-01-30"
     },
     {
       "id": "fld_0171",
@@ -4340,7 +4510,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2025-12-14",
       "irrigated": false,
-      "yield_t_per_ha": 2.72
+      "yield_t_per_ha": 2.72,
+      "registered_at": "2026-01-23"
     },
     {
       "id": "fld_0172",
@@ -4355,7 +4526,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-24",
       "irrigated": false,
-      "yield_t_per_ha": 2.35
+      "yield_t_per_ha": 2.35,
+      "registered_at": "2026-03-04"
     },
     {
       "id": "fld_0173",
@@ -4370,7 +4542,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-16",
       "irrigated": false,
-      "yield_t_per_ha": 1.93
+      "yield_t_per_ha": 1.93,
+      "registered_at": "2026-03-10"
     },
     {
       "id": "fld_0174",
@@ -4385,7 +4558,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-03",
       "irrigated": false,
-      "yield_t_per_ha": 2.9
+      "yield_t_per_ha": 2.9,
+      "registered_at": "2026-01-01"
     },
     {
       "id": "fld_0175",
@@ -4400,7 +4574,8 @@
       "variety": null,
       "sowing_date": "2025-12-13",
       "irrigated": false,
-      "yield_t_per_ha": 2.18
+      "yield_t_per_ha": 2.18,
+      "registered_at": "2025-12-28"
     },
     {
       "id": "fld_0176",
@@ -4415,7 +4590,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-11-17",
       "irrigated": false,
-      "yield_t_per_ha": 2.05
+      "yield_t_per_ha": 2.05,
+      "registered_at": "2026-03-31"
     },
     {
       "id": "fld_0177",
@@ -4430,7 +4606,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-22",
       "irrigated": false,
-      "yield_t_per_ha": 1.84
+      "yield_t_per_ha": 1.84,
+      "registered_at": "2026-03-13"
     },
     {
       "id": "fld_0178",
@@ -4445,7 +4622,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-04",
       "irrigated": false,
-      "yield_t_per_ha": 2.9
+      "yield_t_per_ha": 2.9,
+      "registered_at": "2026-02-12"
     },
     {
       "id": "fld_0179",
@@ -4460,7 +4638,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-26",
       "irrigated": false,
-      "yield_t_per_ha": 2.5
+      "yield_t_per_ha": 2.5,
+      "registered_at": "2026-03-07"
     },
     {
       "id": "fld_0180",
@@ -4475,7 +4654,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-16",
       "irrigated": false,
-      "yield_t_per_ha": 2.76
+      "yield_t_per_ha": 2.76,
+      "registered_at": "2026-03-25"
     },
     {
       "id": "fld_0181",
@@ -4490,7 +4670,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-11-29",
       "irrigated": false,
-      "yield_t_per_ha": 2.52
+      "yield_t_per_ha": 2.52,
+      "registered_at": "2026-02-27"
     },
     {
       "id": "fld_0182",
@@ -4505,7 +4686,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-25",
       "irrigated": false,
-      "yield_t_per_ha": 2.21
+      "yield_t_per_ha": 2.21,
+      "registered_at": "2026-01-08"
     },
     {
       "id": "fld_0183",
@@ -4520,7 +4702,8 @@
       "variety": "Vitron",
       "sowing_date": "2026-01-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.22
+      "yield_t_per_ha": 2.22,
+      "registered_at": "2026-01-20"
     },
     {
       "id": "fld_0184",
@@ -4535,7 +4718,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-12-26",
       "irrigated": true,
-      "yield_t_per_ha": 4.33
+      "yield_t_per_ha": 4.33,
+      "registered_at": "2026-03-01"
     },
     {
       "id": "fld_0185",
@@ -4550,7 +4734,8 @@
       "variety": null,
       "sowing_date": "2025-12-07",
       "irrigated": false,
-      "yield_t_per_ha": 2.7
+      "yield_t_per_ha": 2.7,
+      "registered_at": "2026-01-06"
     },
     {
       "id": "fld_0186",
@@ -4565,7 +4750,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-22",
       "irrigated": false,
-      "yield_t_per_ha": 1.98
+      "yield_t_per_ha": 1.98,
+      "registered_at": "2026-02-27"
     },
     {
       "id": "fld_0187",
@@ -4580,7 +4766,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-15",
       "irrigated": false,
-      "yield_t_per_ha": 2.66
+      "yield_t_per_ha": 2.66,
+      "registered_at": "2026-02-04"
     },
     {
       "id": "fld_0188",
@@ -4595,7 +4782,8 @@
       "variety": "HD1220",
       "sowing_date": "2025-12-10",
       "irrigated": false,
-      "yield_t_per_ha": 2.46
+      "yield_t_per_ha": 2.46,
+      "registered_at": "2025-12-14"
     },
     {
       "id": "fld_0189",
@@ -4610,7 +4798,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-11-26",
       "irrigated": false,
-      "yield_t_per_ha": 2.13
+      "yield_t_per_ha": 2.13,
+      "registered_at": "2026-03-31"
     },
     {
       "id": "fld_0190",
@@ -4625,7 +4814,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-11-17",
       "irrigated": false,
-      "yield_t_per_ha": 2.21
+      "yield_t_per_ha": 2.21,
+      "registered_at": "2026-01-15"
     },
     {
       "id": "fld_0191",
@@ -4640,7 +4830,8 @@
       "variety": "Tichedrett",
       "sowing_date": "2025-12-23",
       "irrigated": true,
-      "yield_t_per_ha": 3.22
+      "yield_t_per_ha": 3.22,
+      "registered_at": "2026-02-28"
     },
     {
       "id": "fld_0192",
@@ -4655,7 +4846,8 @@
       "variety": "Saida 183",
       "sowing_date": "2025-11-22",
       "irrigated": false,
-      "yield_t_per_ha": 2.28
+      "yield_t_per_ha": 2.28,
+      "registered_at": "2025-12-02"
     },
     {
       "id": "fld_0193",
@@ -4670,7 +4862,8 @@
       "variety": "Boussellem",
       "sowing_date": "2025-12-16",
       "irrigated": false,
-      "yield_t_per_ha": 2.39
+      "yield_t_per_ha": 2.39,
+      "registered_at": "2026-02-01"
     },
     {
       "id": "fld_0194",
@@ -4685,7 +4878,8 @@
       "variety": "Waha",
       "sowing_date": "2025-12-27",
       "irrigated": true,
-      "yield_t_per_ha": 4.77
+      "yield_t_per_ha": 4.77,
+      "registered_at": "2026-03-07"
     },
     {
       "id": "fld_0195",
@@ -4700,7 +4894,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-15",
       "irrigated": false,
-      "yield_t_per_ha": 2.04
+      "yield_t_per_ha": 2.04,
+      "registered_at": "2026-03-21"
     },
     {
       "id": "fld_0196",
@@ -4715,7 +4910,8 @@
       "variety": "Ain Abid",
       "sowing_date": "2026-01-01",
       "irrigated": false,
-      "yield_t_per_ha": 2.57
+      "yield_t_per_ha": 2.57,
+      "registered_at": "2026-03-22"
     },
     {
       "id": "fld_0197",
@@ -4730,7 +4926,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-12",
       "irrigated": false,
-      "yield_t_per_ha": 2.59
+      "yield_t_per_ha": 2.59,
+      "registered_at": "2025-12-26"
     },
     {
       "id": "fld_0198",
@@ -4745,7 +4942,8 @@
       "variety": "HD1220",
       "sowing_date": "2026-01-10",
       "irrigated": false,
-      "yield_t_per_ha": 2.42
+      "yield_t_per_ha": 2.42,
+      "registered_at": "2026-01-23"
     },
     {
       "id": "fld_0199",
@@ -4760,7 +4958,8 @@
       "variety": "Vitron",
       "sowing_date": "2025-12-18",
       "irrigated": false,
-      "yield_t_per_ha": 1.83
+      "yield_t_per_ha": 1.83,
+      "registered_at": "2026-02-14"
     },
     {
       "id": "fld_0200",
@@ -4775,7 +4974,8 @@
       "variety": "Waha",
       "sowing_date": "2026-01-10",
       "irrigated": false,
-      "yield_t_per_ha": 2.48
+      "yield_t_per_ha": 2.48,
+      "registered_at": "2026-01-30"
     }
   ],
   "requests": [
