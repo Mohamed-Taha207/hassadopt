@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# local data / secrets
+*.db
+.env
+data/osrm/
+# web (Person A)
+node_modules/
+web/dist/
+# editors
+.vscode/*
+!.vscode/settings.json
+.idea/
