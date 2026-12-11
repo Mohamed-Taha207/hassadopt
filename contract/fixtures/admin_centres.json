@@ -1,0 +1,104 @@
+{
+  "request": "GET /api/admin/centres",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "ctr_01",
+        "name": "CCLS Setif - centre de proximite",
+        "wilaya_code": 19,
+        "commune": "Setif",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.40768,
+            36.20083
+          ]
+        },
+        "bays": 2,
+        "unload_minutes": 10,
+        "open_time": "07:00",
+        "close_time": "20:00",
+        "storage_capacity_t": 29000.0,
+        "current_queue": 0
+      },
+      {
+        "id": "ctr_02",
+        "name": "CCLS El Eulma - centre de proximite",
+        "wilaya_code": 19,
+        "commune": "El Eulma",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.68245,
+            36.15734
+          ]
+        },
+        "bays": 2,
+        "unload_minutes": 12,
+        "open_time": "07:00",
+        "close_time": "20:00",
+        "storage_capacity_t": 27000.0,
+        "current_queue": 0
+      },
+      {
+        "id": "ctr_03",
+        "name": "CCLS Ain Oulmene - centre de proximite",
+        "wilaya_code": 19,
+        "commune": "Ain Oulmene",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.31194,
+            35.93399
+          ]
+        },
+        "bays": 2,
+        "unload_minutes": 15,
+        "open_time": "07:00",
+        "close_time": "20:00",
+        "storage_capacity_t": 27000.0,
+        "current_queue": 0
+      },
+      {
+        "id": "ctr_04",
+        "name": "CCLS Ain Azel - centre de proximite",
+        "wilaya_code": 19,
+        "commune": "Ain Azel",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.50651,
+            35.83287
+          ]
+        },
+        "bays": 3,
+        "unload_minutes": 13,
+        "open_time": "07:00",
+        "close_time": "20:00",
+        "storage_capacity_t": 11000.0,
+        "current_queue": 0
+      },
+      {
+        "id": "ctr_05",
+        "name": "CCLS Bougaa - centre de proximite",
+        "wilaya_code": 19,
+        "commune": "Bougaa",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.09768,
+            36.32201
+          ]
+        },
+        "bays": 3,
+        "unload_minutes": 10,
+        "open_time": "07:00",
+        "close_time": "20:00",
+        "storage_capacity_t": 25000.0,
+        "current_queue": 0
+      }
+    ],
+    "total": 5
+  }
+}

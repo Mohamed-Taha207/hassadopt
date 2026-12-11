@@ -1,0 +1,76 @@
+{
+  "request": "POST /api/requests",
+  "status": 201,
+  "body": {
+    "id": "req_0201",
+    "field_id": "fld_0201",
+    "field_name": "Parcelle test",
+    "crop": "durum_wheat",
+    "farmer_id": "usr_0002",
+    "submitted_at": "2026-06-10T19:20:08+01:00",
+    "status": "predicted",
+    "notes": "Accès par la piste nord",
+    "prediction": {
+      "ready_from": "2026-07-03",
+      "ready_to": "2026-07-09",
+      "maturity_date": "2026-07-06",
+      "harvestable_days": [
+        "2026-07-03",
+        "2026-07-04",
+        "2026-07-05",
+        "2026-07-06",
+        "2026-07-07",
+        "2026-07-08",
+        "2026-07-09",
+        "2026-07-10",
+        "2026-07-11",
+        "2026-07-12",
+        "2026-07-13",
+        "2026-07-14",
+        "2026-07-15",
+        "2026-07-16",
+        "2026-07-17",
+        "2026-07-18",
+        "2026-07-19",
+        "2026-07-20",
+        "2026-07-21",
+        "2026-07-22",
+        "2026-07-23",
+        "2026-07-24",
+        "2026-07-25",
+        "2026-07-26",
+        "2026-07-27",
+        "2026-07-28",
+        "2026-07-29",
+        "2026-07-30",
+        "2026-07-31",
+        "2026-08-01",
+        "2026-08-02"
+      ],
+      "expected_yield_t_ha": 2.37,
+      "expected_tonnes": 17.79,
+      "loss_rate_per_day": 0.003,
+      "confidence": 0.83,
+      "drivers": {
+        "sowing_date": "2025-12-05",
+        "gdd_target": 2692,
+        "season_rain_mm": 229,
+        "heat_stress_days": 13,
+        "drought_days": 0,
+        "guessed_weather_days": 26
+      }
+    },
+    "assignment": null,
+    "delivery": null,
+    "timeline": [
+      {
+        "status": "submitted",
+        "at": "2026-06-10T19:20:08+01:00"
+      },
+      {
+        "status": "predicted",
+        "at": "2026-06-10T19:20:08+01:00"
+      }
+    ]
+  }
+}

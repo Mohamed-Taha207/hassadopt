@@ -1,0 +1,237 @@
+{
+  "request": "GET /api/admin/combines",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "cmb_001",
+        "label": "John Deere W540 #01",
+        "owner_type": "oaic",
+        "owner_name": "OAIC",
+        "home_wilaya_code": 19,
+        "home_commune": "Bougaa",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.06256,
+            36.31259
+          ]
+        },
+        "capacity_ha_per_day": 12.0,
+        "grain_tank_t": 6.0,
+        "status": "available",
+        "operator_user_id": "usr_0152"
+      },
+      {
+        "id": "cmb_002",
+        "label": "John Deere W540 #02",
+        "owner_type": "oaic",
+        "owner_name": "OAIC",
+        "home_wilaya_code": 19,
+        "home_commune": "El Eulma",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.66024,
+            36.13485
+          ]
+        },
+        "capacity_ha_per_day": 20.0,
+        "grain_tank_t": 6.0,
+        "status": "available",
+        "operator_user_id": "usr_0153"
+      },
+      {
+        "id": "cmb_003",
+        "label": "Claas Lexion #03",
+        "owner_type": "oaic",
+        "owner_name": "OAIC",
+        "home_wilaya_code": 19,
+        "home_commune": "Ain Azel",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.51121,
+            35.81689
+          ]
+        },
+        "capacity_ha_per_day": 18.0,
+        "grain_tank_t": 6.0,
+        "status": "available",
+        "operator_user_id": "usr_0154"
+      },
+      {
+        "id": "cmb_004",
+        "label": "New Holland TC5 #04",
+        "owner_type": "oaic",
+        "owner_name": "OAIC",
+        "home_wilaya_code": 19,
+        "home_commune": "Salah Bey",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.31095,
+            35.86487
+          ]
+        },
+        "capacity_ha_per_day": 13.0,
+        "grain_tank_t": 5.0,
+        "status": "available",
+        "operator_user_id": "usr_0155"
+      },
+      {
+        "id": "cmb_005",
+        "label": "Claas Lexion #05",
+        "owner_type": "agrodrive",
+        "owner_name": "AgroDrive",
+        "home_wilaya_code": 19,
+        "home_commune": "Salah Bey",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.2741,
+            35.88004
+          ]
+        },
+        "capacity_ha_per_day": 12.0,
+        "grain_tank_t": 6.0,
+        "status": "available",
+        "operator_user_id": "usr_0156"
+      },
+      {
+        "id": "cmb_006",
+        "label": "New Holland TC5 #06",
+        "owner_type": "agrodrive",
+        "owner_name": "AgroDrive",
+        "home_wilaya_code": 19,
+        "home_commune": "Ain Oulmene",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.28355,
+            35.90272
+          ]
+        },
+        "capacity_ha_per_day": 12.0,
+        "grain_tank_t": 4.0,
+        "status": "available",
+        "operator_user_id": "usr_0157"
+      },
+      {
+        "id": "cmb_007",
+        "label": "Claas Lexion #07",
+        "owner_type": "agrodrive",
+        "owner_name": "AgroDrive",
+        "home_wilaya_code": 19,
+        "home_commune": "Ain Arnat",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.28646,
+            36.16945
+          ]
+        },
+        "capacity_ha_per_day": 10.0,
+        "grain_tank_t": 5.0,
+        "status": "available",
+        "operator_user_id": "usr_0158"
+      },
+      {
+        "id": "cmb_008",
+        "label": "New Holland TC5 #08",
+        "owner_type": "ccls",
+        "owner_name": "CCLS",
+        "home_wilaya_code": 19,
+        "home_commune": "Ain Azel",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.4988,
+            35.83017
+          ]
+        },
+        "capacity_ha_per_day": 12.0,
+        "grain_tank_t": 4.0,
+        "status": "available",
+        "operator_user_id": "usr_0159"
+      },
+      {
+        "id": "cmb_009",
+        "label": "Claas Lexion #09",
+        "owner_type": "ccls",
+        "owner_name": "CCLS",
+        "home_wilaya_code": 19,
+        "home_commune": "Ain Azel",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.51313,
+            35.8535
+          ]
+        },
+        "capacity_ha_per_day": 11.0,
+        "grain_tank_t": 5.5,
+        "status": "available",
+        "operator_user_id": "usr_0160"
+      },
+      {
+        "id": "cmb_010",
+        "label": "Claas Lexion #10",
+        "owner_type": "ccls",
+        "owner_name": "CCLS",
+        "home_wilaya_code": 19,
+        "home_commune": "Salah Bey",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.31273,
+            35.83698
+          ]
+        },
+        "capacity_ha_per_day": 12.0,
+        "grain_tank_t": 5.5,
+        "status": "available",
+        "operator_user_id": "usr_0161"
+      },
+      {
+        "id": "cmb_011",
+        "label": "John Deere W540 #11",
+        "owner_type": "private",
+        "owner_name": "Private owner",
+        "home_wilaya_code": 19,
+        "home_commune": "Ain Azel",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.47976,
+            35.86632
+          ]
+        },
+        "capacity_ha_per_day": 14.0,
+        "grain_tank_t": 4.0,
+        "status": "available",
+        "operator_user_id": "usr_0162"
+      },
+      {
+        "id": "cmb_012",
+        "label": "John Deere W540 #12",
+        "owner_type": "private",
+        "owner_name": "Private owner",
+        "home_wilaya_code": 19,
+        "home_commune": "Ain Azel",
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.5162,
+            35.85917
+          ]
+        },
+        "capacity_ha_per_day": 8.0,
+        "grain_tank_t": 6.0,
+        "status": "available",
+        "operator_user_id": "usr_0163"
+      }
+    ],
+    "total": 12
+  }
+}

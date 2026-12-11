@@ -1,0 +1,921 @@
+{
+  "request": "GET /api/admin/live",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.06256,
+            36.31259
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_001",
+          "label": "John Deere W540 #01",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.66024,
+            36.13485
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_002",
+          "label": "John Deere W540 #02",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.51121,
+            35.81689
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_003",
+          "label": "Claas Lexion #03",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31095,
+            35.86487
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_004",
+          "label": "New Holland TC5 #04",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.2741,
+            35.88004
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_005",
+          "label": "Claas Lexion #05",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.28355,
+            35.90272
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_006",
+          "label": "New Holland TC5 #06",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.28646,
+            36.16945
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_007",
+          "label": "Claas Lexion #07",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.4988,
+            35.83017
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_008",
+          "label": "New Holland TC5 #08",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.51313,
+            35.8535
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_009",
+          "label": "Claas Lexion #09",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31273,
+            35.83698
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_010",
+          "label": "Claas Lexion #10",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.47976,
+            35.86632
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_011",
+          "label": "John Deere W540 #11",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.5162,
+            35.85917
+          ]
+        },
+        "properties": {
+          "kind": "combine",
+          "id": "cmb_012",
+          "label": "John Deere W540 #12",
+          "status": "available"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.41218,
+            36.20458
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_001",
+          "label": "56124-136-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.68204,
+            36.1549
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_002",
+          "label": "32949-105-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31483,
+            35.93607
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_003",
+          "label": "61944-166-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.51324,
+            35.83248
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_004",
+          "label": "70540-143-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.09287,
+            36.31443
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_005",
+          "label": "58856-123-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.4124,
+            36.20685
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_006",
+          "label": "58037-189-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.67937,
+            36.16527
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_007",
+          "label": "53845-173-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.30866,
+            35.92946
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_008",
+          "label": "18136-129-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.51052,
+            35.83191
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_009",
+          "label": "65097-108-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.08959,
+            36.32437
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_010",
+          "label": "90589-152-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.40796,
+            36.2023
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_011",
+          "label": "80510-111-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.67663,
+            36.15466
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_012",
+          "label": "55694-167-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31165,
+            35.9378
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_013",
+          "label": "31388-135-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.51082,
+            35.83358
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_014",
+          "label": "90782-179-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.09949,
+            36.33137
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_015",
+          "label": "95442-174-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.39327,
+            36.20475
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_016",
+          "label": "85145-179-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.67601,
+            36.15231
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_017",
+          "label": "45833-182-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.3107,
+            35.93336
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_018",
+          "label": "12277-100-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.50961,
+            35.83229
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_019",
+          "label": "11048-166-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.09502,
+            36.32001
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_020",
+          "label": "51047-157-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.40846,
+            36.20915
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_021",
+          "label": "83769-199-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.68098,
+            36.15388
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_022",
+          "label": "56328-109-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31792,
+            35.93437
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_023",
+          "label": "60776-123-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.50587,
+            35.83475
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_024",
+          "label": "84204-178-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.0938,
+            36.33244
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_025",
+          "label": "59580-128-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.40281,
+            36.20093
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_026",
+          "label": "67037-174-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.68357,
+            36.16061
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_027",
+          "label": "73686-128-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.30712,
+            35.93734
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_028",
+          "label": "87997-144-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.51519,
+            35.83869
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_029",
+          "label": "13105-164-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.10245,
+            36.31997
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_030",
+          "label": "55498-136-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.40972,
+            36.20276
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_031",
+          "label": "56540-108-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.67553,
+            36.15333
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_032",
+          "label": "80278-104-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31501,
+            35.93408
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_033",
+          "label": "15922-170-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.5077,
+            35.83604
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_034",
+          "label": "89692-196-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.1045,
+            36.31742
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_035",
+          "label": "13331-152-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.40823,
+            36.20185
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_036",
+          "label": "84266-198-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.67551,
+            36.15458
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_037",
+          "label": "71192-114-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31747,
+            35.92515
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_038",
+          "label": "96432-168-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.51166,
+            35.82725
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_039",
+          "label": "73754-118-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.09847,
+            36.31348
+          ]
+        },
+        "properties": {
+          "kind": "truck",
+          "id": "trk_040",
+          "label": "84669-123-19",
+          "status": "idle"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.40768,
+            36.20083
+          ]
+        },
+        "properties": {
+          "kind": "centre",
+          "id": "ctr_01",
+          "label": "CCLS Setif - centre de proximite",
+          "queue": 0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.68245,
+            36.15734
+          ]
+        },
+        "properties": {
+          "kind": "centre",
+          "id": "ctr_02",
+          "label": "CCLS El Eulma - centre de proximite",
+          "queue": 0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.31194,
+            35.93399
+          ]
+        },
+        "properties": {
+          "kind": "centre",
+          "id": "ctr_03",
+          "label": "CCLS Ain Oulmene - centre de proximite",
+          "queue": 0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.50651,
+            35.83287
+          ]
+        },
+        "properties": {
+          "kind": "centre",
+          "id": "ctr_04",
+          "label": "CCLS Ain Azel - centre de proximite",
+          "queue": 0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.09768,
+            36.32201
+          ]
+        },
+        "properties": {
+          "kind": "centre",
+          "id": "ctr_05",
+          "label": "CCLS Bougaa - centre de proximite",
+          "queue": 0
+        }
+      }
+    ]
+  }
+}

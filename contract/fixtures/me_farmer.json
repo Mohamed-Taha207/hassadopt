@@ -1,0 +1,12 @@
+{
+  "request": "GET /api/me",
+  "status": 200,
+  "body": {
+    "id": "usr_0002",
+    "name": "Bilal Saadi",
+    "phone": "+213000000002",
+    "role": "farmer",
+    "wilaya_code": 19,
+    "lang": "fr"
+  }
+}

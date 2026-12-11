@@ -1,0 +1,15 @@
+{
+  "request": "POST /api/auth/login",
+  "status": 200,
+  "body": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDAwMSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc5NzYxODAwOH0.WrZxVQdSsV8SYalJtn4PF42CO2fwTft5LbidFG3iMwo",
+    "user": {
+      "id": "usr_0001",
+      "name": "Dispatcher Setif",
+      "phone": "+213000000001",
+      "role": "admin",
+      "wilaya_code": 19,
+      "lang": "ar"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "request": "GET /api/admin/users?page_size=5",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "usr_0001",
+        "name": "Dispatcher Setif",
+        "phone": "+213000000001",
+        "role": "admin",
+        "wilaya_code": 19,
+        "lang": "ar"
+      },
+      {
+        "id": "usr_0002",
+        "name": "Bilal Saadi",
+        "phone": "+213000000002",
+        "role": "farmer",
+        "wilaya_code": 19,
+        "lang": "fr"
+      },
+      {
+        "id": "usr_0003",
+        "name": "Fatima Boudiaf",
+        "phone": "+213000000003",
+        "role": "farmer",
+        "wilaya_code": 19,
+        "lang": "fr"
+      },
+      {
+        "id": "usr_0004",
+        "name": "Djamel Cherif",
+        "phone": "+213000000004",
+        "role": "farmer",
+        "wilaya_code": 19,
+        "lang": "fr"
+      },
+      {
+        "id": "usr_0005",
+        "name": "Sofiane Saadi",
+        "phone": "+213000000005",
+        "role": "farmer",
+        "wilaya_code": 19,
+        "lang": "fr"
+      }
+    ],
+    "total": 206
+  }
+}

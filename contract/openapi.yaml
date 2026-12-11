@@ -1,0 +1,3254 @@
+openapi: 3.1.0
+info:
+  title: HassadOpt API
+  description: 'Harvest decision engine for hassad.dz: field readiness, combine allocation
+    (promise, loss, road), plans and notifications. Contract: HassadOpt_project_context.md
+    section 7 + contract/CHANGES.md. Endpoints answering 501 NOT_IMPLEMENTED_YET arrive
+    in a later step (the error says which).'
+  version: 0.4.0
+paths:
+  /api/health:
+    get:
+      tags:
+      - meta
+      summary: Health
+      operationId: health_api_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/auth/register:
+    post:
+      tags:
+      - auth
+      summary: Register
+      description: Farmers create their own account (role = farmer).
+      operationId: register_api_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterIn'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/auth/login:
+    post:
+      tags:
+      - auth
+      summary: Login
+      operationId: login_api_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginIn'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/me:
+    get:
+      tags:
+      - auth
+      summary: Me
+      operationId: me_api_me_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - auth
+      summary: Patch Me
+      operationId: patch_me_api_me_patch
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MePatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/fields:
+    get:
+      tags:
+      - farmer
+      summary: List Fields
+      operationId: list_fields_api_fields_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - farmer
+      summary: Create Field
+      description: Register a field. Rejected (422) without a valid sowing date, crop,
+        area, location in Algeria, irrigated yes/no.
+      operationId: create_field_api_fields_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FieldIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/fields/{field_id}:
+    get:
+      tags:
+      - farmer
+      summary: Get Field
+      operationId: get_field_api_fields__field_id__get
+      parameters:
+      - name: field_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Field Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - farmer
+      summary: Patch Field
+      operationId: patch_field_api_fields__field_id__patch
+      parameters:
+      - name: field_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Field Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FieldIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - farmer
+      summary: Delete Field
+      operationId: delete_field_api_fields__field_id__delete
+      parameters:
+      - name: field_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Field Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/fields/{field_id}/forecast:
+    get:
+      tags:
+      - farmer
+      summary: Forecast
+      description: The guesser's prediction (as of today) + the next 7 days of weather.
+      operationId: forecast_api_fields__field_id__forecast_get
+      parameters:
+      - name: field_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Field Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/requests:
+    post:
+      tags:
+      - farmer
+      summary: Create Request
+      operationId: create_request_api_requests_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - farmer
+      summary: List Requests
+      description: 'My requests (admin: all).'
+      operationId: list_requests_api_requests_get
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/requests/{request_id}:
+    get:
+      tags:
+      - farmer
+      summary: Get Request
+      operationId: get_request_api_requests__request_id__get
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Request Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/requests/{request_id}/cancel:
+    post:
+      tags:
+      - farmer
+      summary: Cancel Request
+      operationId: cancel_request_api_requests__request_id__cancel_post
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Request Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/notifications:
+    get:
+      tags:
+      - farmer
+      summary: Notifications
+      operationId: notifications_api_notifications_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/notifications/{notification_id}/read:
+    post:
+      tags:
+      - farmer
+      summary: Read Notification
+      operationId: read_notification_api_notifications__notification_id__read_post
+      parameters:
+      - name: notification_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Notification Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/my/jobs:
+    get:
+      tags:
+      - driver
+      summary: My Jobs
+      description: 'Ordered stops for my machine on a day (default: today). Truck
+        and technician stops arrive in steps 8 and 11.'
+      operationId: my_jobs_api_my_jobs_get
+      parameters:
+      - name: date
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Date
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/my/jobs/{stop_id}/status:
+    post:
+      tags:
+      - driver
+      summary: Stop Status
+      operationId: stop_status_api_my_jobs__stop_id__status_post
+      parameters:
+      - name: stop_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Stop Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StopStatusIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/my/breakdown:
+    post:
+      tags:
+      - driver
+      summary: Breakdown
+      description: 'My combine is broken: recorded as an event; the next plan run
+        takes it into account
+
+        (automatic re-planning arrives in step 10).'
+      operationId: breakdown_api_my_breakdown_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BreakdownIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/my/position:
+    post:
+      tags:
+      - driver
+      summary: Position
+      operationId: position_api_my_position_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PositionIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/combines:
+    get:
+      tags:
+      - admin
+      summary: List Combines
+      operationId: list_combines_api_admin_combines_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - admin
+      summary: Create Combines
+      operationId: create_combines_api_admin_combines_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CombineIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/combines/{item_id}:
+    get:
+      tags:
+      - admin
+      summary: Get Combines
+      operationId: get_combines_api_admin_combines__item_id__get
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - admin
+      summary: Patch Combines
+      operationId: patch_combines_api_admin_combines__item_id__patch
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CombinePatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - admin
+      summary: Delete Combines
+      operationId: delete_combines_api_admin_combines__item_id__delete
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/trucks:
+    get:
+      tags:
+      - admin
+      summary: List Trucks
+      operationId: list_trucks_api_admin_trucks_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - admin
+      summary: Create Trucks
+      operationId: create_trucks_api_admin_trucks_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TruckIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/trucks/{item_id}:
+    get:
+      tags:
+      - admin
+      summary: Get Trucks
+      operationId: get_trucks_api_admin_trucks__item_id__get
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - admin
+      summary: Patch Trucks
+      operationId: patch_trucks_api_admin_trucks__item_id__patch
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TruckPatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - admin
+      summary: Delete Trucks
+      operationId: delete_trucks_api_admin_trucks__item_id__delete
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/centres:
+    get:
+      tags:
+      - admin
+      summary: List Centres
+      operationId: list_centres_api_admin_centres_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - admin
+      summary: Create Centres
+      operationId: create_centres_api_admin_centres_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CentreIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/centres/{item_id}:
+    get:
+      tags:
+      - admin
+      summary: Get Centres
+      operationId: get_centres_api_admin_centres__item_id__get
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - admin
+      summary: Patch Centres
+      operationId: patch_centres_api_admin_centres__item_id__patch
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CentrePatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - admin
+      summary: Delete Centres
+      operationId: delete_centres_api_admin_centres__item_id__delete
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/technicians:
+    get:
+      tags:
+      - admin
+      summary: List Technicians
+      operationId: list_technicians_api_admin_technicians_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - admin
+      summary: Create Technicians
+      operationId: create_technicians_api_admin_technicians_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TechnicianIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/technicians/{item_id}:
+    get:
+      tags:
+      - admin
+      summary: Get Technicians
+      operationId: get_technicians_api_admin_technicians__item_id__get
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - admin
+      summary: Patch Technicians
+      operationId: patch_technicians_api_admin_technicians__item_id__patch
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TechnicianPatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - admin
+      summary: Delete Technicians
+      operationId: delete_technicians_api_admin_technicians__item_id__delete
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/users:
+    get:
+      tags:
+      - admin
+      summary: List Users
+      operationId: list_users_api_admin_users_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - admin
+      summary: Create Users
+      operationId: create_users_api_admin_users_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/users/{item_id}:
+    get:
+      tags:
+      - admin
+      summary: Get Users
+      operationId: get_users_api_admin_users__item_id__get
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - admin
+      summary: Patch Users
+      operationId: patch_users_api_admin_users__item_id__patch
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPatch'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - admin
+      summary: Delete Users
+      operationId: delete_users_api_admin_users__item_id__delete
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Item Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/requests:
+    get:
+      tags:
+      - admin
+      summary: Admin Requests
+      description: All requests, filtered. date_from/date_to filter on the submission
+        day.
+      operationId: admin_requests_api_admin_requests_get
+      parameters:
+      - name: wilaya_code
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Wilaya Code
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+      - name: crop
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Crop
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Date From
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Date To
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/import/requests:
+    post:
+      tags:
+      - admin
+      summary: Import Requests
+      description: 'Mock of a hassad.dz export: one row = one field + its harvest
+        request. Rows breaking the
+
+        registration rules (e.g. no sowing date) are rejected and listed; the others
+        are created.'
+      operationId: import_requests_api_admin_import_requests_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_import_requests_api_admin_import_requests_post'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/settings:
+    get:
+      tags:
+      - admin
+      summary: 'Get Settings '
+      description: Effective engine settings (defaults + calibration + changes made
+        here).
+      operationId: get_settings__api_admin_settings_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    put:
+      tags:
+      - admin
+      summary: Put Settings
+      operationId: put_settings_api_admin_settings_put
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              examples:
+              - price_usd_per_t: 320
+                guarantee_days_small: 4
+              title: Changes
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans:
+    post:
+      tags:
+      - admin
+      summary: Create Plan
+      description: 'Starts a plan in the background (about 1-2 min for the optimizer,
+        seconds for the baseline).
+
+        Poll GET /api/admin/plans/{id} until status is done or failed.'
+      operationId: create_plan_api_admin_plans_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanIn'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - admin
+      summary: List Plans
+      operationId: list_plans_api_admin_plans_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}:
+    get:
+      tags:
+      - admin
+      summary: Get Plan
+      operationId: get_plan_api_admin_plans__plan_id__get
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/combine-schedule:
+    get:
+      tags:
+      - admin
+      summary: Combine Schedule
+      description: 'Gantt data: each combine''s jobs with clock times.'
+      operationId: combine_schedule_api_admin_plans__plan_id__combine_schedule_get
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/field-assignments:
+    get:
+      tags:
+      - admin
+      summary: Field Assignments
+      description: 'Per field: which combine(s), which day(s), how many ha.'
+      operationId: field_assignments_api_admin_plans__plan_id__field_assignments_get
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/combine-locations:
+    get:
+      tags:
+      - admin
+      summary: Combine Locations
+      description: 'Per combine: the commune it works in, each day (for the map).'
+      operationId: combine_locations_api_admin_plans__plan_id__combine_locations_get
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/publish:
+    post:
+      tags:
+      - admin
+      summary: Publish Plan
+      description: 'Makes the plan official: requests become ''scheduled'', farmers
+        and operators get a notification.'
+      operationId: publish_plan_api_admin_plans__plan_id__publish_post
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/truck-routes:
+    get:
+      tags:
+      - admin
+      summary: Truck Routes
+      operationId: truck_routes_api_admin_plans__plan_id__truck_routes_get
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/centre-slots:
+    get:
+      tags:
+      - admin
+      summary: Centre Slots
+      operationId: centre_slots_api_admin_plans__plan_id__centre_slots_get
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/diff:
+    get:
+      tags:
+      - admin
+      summary: Plan Diff
+      operationId: plan_diff_api_admin_plans__plan_id__diff_get
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: against
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Against
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/plans/{plan_id}/override:
+    post:
+      tags:
+      - admin
+      summary: Plan Override
+      operationId: plan_override_api_admin_plans__plan_id__override_post
+      parameters:
+      - name: plan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Plan Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              title: Body
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/events:
+    post:
+      tags:
+      - admin
+      summary: Create Event
+      description: 'Recorded and used by the next plan run (a storm makes its day
+        too wet to harvest; a breakdown
+
+        removes the combine for `repair_days`). Automatic re-planning (replan_id)
+        arrives in step 10.'
+      operationId: create_event_api_admin_events_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - admin
+      summary: List Events
+      operationId: list_events_api_admin_events_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/live:
+    get:
+      tags:
+      - admin
+      summary: Live
+      description: GeoJSON FeatureCollection of combines, trucks and centres (poll
+        every 10 s).
+      operationId: live_api_admin_live_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/loss-alerts:
+    get:
+      tags:
+      - admin
+      summary: Loss Alerts
+      operationId: loss_alerts_api_admin_loss_alerts_get
+      parameters:
+      - name: date
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Date
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/loss-alerts/{alert_id}:
+    patch:
+      tags:
+      - admin
+      summary: Patch Loss Alert
+      operationId: patch_loss_alert_api_admin_loss_alerts__alert_id__patch
+      parameters:
+      - name: alert_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Alert Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              title: Body
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/technician-tours:
+    get:
+      tags:
+      - admin
+      summary: Technician Tours
+      operationId: technician_tours_api_admin_technician_tours_get
+      parameters:
+      - name: date
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Date
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/scenarios:
+    get:
+      tags:
+      - admin
+      summary: Scenarios
+      operationId: scenarios_api_admin_scenarios_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/simulations:
+    post:
+      tags:
+      - admin
+      summary: Create Simulation
+      operationId: create_simulation_api_admin_simulations_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              title: Body
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/simulations/{sim_id}:
+    get:
+      tags:
+      - admin
+      summary: Get Simulation
+      operationId: get_simulation_api_admin_simulations__sim_id__get
+      parameters:
+      - name: sim_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Sim Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/simulations/{sim_id}/timeline:
+    get:
+      tags:
+      - admin
+      summary: Simulation Timeline
+      operationId: simulation_timeline_api_admin_simulations__sim_id__timeline_get
+      parameters:
+      - name: sim_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Sim Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/compare:
+    get:
+      tags:
+      - admin
+      summary: Compare
+      operationId: compare_api_admin_compare_get
+      parameters:
+      - name: sim_a
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Sim A
+      - name: sim_b
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Sim B
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    Body_import_requests_api_admin_import_requests_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+          description: 'CSV with columns: farmer_phone, farmer_name, field_name, lon,
+            lat, area_ha, crop, variety, sowing_date, irrigated, submitted_at'
+      type: object
+      required:
+      - file
+      title: Body_import_requests_api_admin_import_requests_post
+    BreakdownIn:
+      properties:
+        expected_repair_hours:
+          anyOf:
+          - type: number
+            exclusiveMinimum: 0.0
+          - type: 'null'
+          title: Expected Repair Hours
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+      type: object
+      title: BreakdownIn
+    CentreIn:
+      properties:
+        name:
+          type: string
+          title: Name
+        wilaya_code:
+          type: integer
+          title: Wilaya Code
+          default: 19
+        commune:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Commune
+        position:
+          additionalProperties: true
+          type: object
+          title: Position
+        bays:
+          type: integer
+          minimum: 1.0
+          title: Bays
+          default: 2
+        unload_minutes:
+          type: integer
+          minimum: 1.0
+          title: Unload Minutes
+          default: 10
+        open_time:
+          type: string
+          pattern: ^\d\d:\d\d$
+          title: Open Time
+          default: 07:00
+        close_time:
+          type: string
+          pattern: ^\d\d:\d\d$
+          title: Close Time
+          default: '20:00'
+        storage_capacity_t:
+          type: number
+          minimum: 0.0
+          title: Storage Capacity T
+          default: 20000
+      type: object
+      required:
+      - name
+      - position
+      title: CentreIn
+    CentrePatch:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        wilaya_code:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Wilaya Code
+        commune:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Commune
+        position:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Position
+        bays:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Bays
+        unload_minutes:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Unload Minutes
+        open_time:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Open Time
+        close_time:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Close Time
+        storage_capacity_t:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Storage Capacity T
+      type: object
+      title: CentrePatch
+    CombineIn:
+      properties:
+        label:
+          type: string
+          title: Label
+        owner_type:
+          type: string
+          title: Owner Type
+          examples:
+          - oaic
+          - agrodrive
+          - ccls
+          - private
+        owner_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Owner Name
+        home_wilaya_code:
+          type: integer
+          title: Home Wilaya Code
+          default: 19
+        home_commune:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Home Commune
+        position:
+          additionalProperties: true
+          type: object
+          title: Position
+          examples:
+          - coordinates:
+            - 5.31
+            - 36.19
+            type: Point
+        capacity_ha_per_day:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Capacity Ha Per Day
+        grain_tank_t:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Grain Tank T
+          default: 5.0
+        status:
+          type: string
+          pattern: ^(available|travelling|harvesting|idle_waiting_truck|broken)$
+          title: Status
+          default: available
+        operator_user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Operator User Id
+      type: object
+      required:
+      - label
+      - owner_type
+      - position
+      - capacity_ha_per_day
+      title: CombineIn
+    CombinePatch:
+      properties:
+        label:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Label
+        owner_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Owner Type
+        owner_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Owner Name
+        home_wilaya_code:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Home Wilaya Code
+        home_commune:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Home Commune
+        position:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Position
+        capacity_ha_per_day:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Capacity Ha Per Day
+        grain_tank_t:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Grain Tank T
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+        operator_user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Operator User Id
+      type: object
+      title: CombinePatch
+    EventIn:
+      properties:
+        type:
+          type: string
+          pattern: ^(combine_breakdown|combine_repaired|storm_forecast|centre_closed|new_request|truck_unavailable)$
+          title: Type
+        payload:
+          additionalProperties: true
+          type: object
+          title: Payload
+          examples:
+          - date: '2026-06-13'
+            severity: high
+            wilaya_codes:
+            - 19
+      type: object
+      required:
+      - type
+      title: EventIn
+    FieldIn:
+      properties:
+        name:
+          anyOf:
+          - type: string
+            maxLength: 120
+          - type: 'null'
+          title: Name
+        crop:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Crop
+          examples:
+          - durum_wheat
+        variety:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Variety
+        sowing_date:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Sowing Date
+          examples:
+          - '2025-12-05'
+        irrigated:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Irrigated
+        area_ha:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Area Ha
+        geometry:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Geometry
+        centroid:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Centroid
+        lon:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Lon
+        lat:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Lat
+        commune:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Commune
+      type: object
+      title: FieldIn
+      description: 'Everything is checked by the platform''s registration rules (sowing
+        date is mandatory).
+
+        Location: give `geometry` (GeoJSON Polygon), or `centroid` (GeoJSON Point),
+        or `lon` + `lat`.'
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LoginIn:
+      properties:
+        phone:
+          type: string
+          title: Phone
+        password:
+          type: string
+          title: Password
+      type: object
+      required:
+      - phone
+      - password
+      title: LoginIn
+    MePatch:
+      properties:
+        name:
+          anyOf:
+          - type: string
+            maxLength: 120
+            minLength: 2
+          - type: 'null'
+          title: Name
+        lang:
+          anyOf:
+          - type: string
+            pattern: ^(ar|fr|en)$
+          - type: 'null'
+          title: Lang
+      type: object
+      title: MePatch
+    PlanIn:
+      properties:
+        date_from:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Date From
+        date_to:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Date To
+        wilaya_codes:
+          items:
+            type: integer
+          type: array
+          title: Wilaya Codes
+          default:
+          - 19
+        mode:
+          type: string
+          pattern: ^(optimized|baseline)$
+          title: Mode
+          default: optimized
+        time_limit_s:
+          anyOf:
+          - type: number
+            maximum: 600.0
+            exclusiveMinimum: 0.0
+          - type: 'null'
+          title: Time Limit S
+          description: whole season; default 100
+      type: object
+      title: PlanIn
+    PositionIn:
+      properties:
+        lon:
+          type: number
+          maximum: 180.0
+          minimum: -180.0
+          title: Lon
+        lat:
+          type: number
+          maximum: 90.0
+          minimum: -90.0
+          title: Lat
+      type: object
+      required:
+      - lon
+      - lat
+      title: PositionIn
+    RegisterIn:
+      properties:
+        name:
+          type: string
+          maxLength: 120
+          minLength: 2
+          title: Name
+        phone:
+          type: string
+          maxLength: 30
+          minLength: 6
+          title: Phone
+          examples:
+          - '+213555123456'
+        password:
+          type: string
+          maxLength: 128
+          minLength: 6
+          title: Password
+        wilaya_code:
+          type: integer
+          title: Wilaya Code
+          default: 19
+        lang:
+          type: string
+          pattern: ^(ar|fr|en)$
+          title: Lang
+          default: ar
+      type: object
+      required:
+      - name
+      - phone
+      - password
+      title: RegisterIn
+    RequestIn:
+      properties:
+        field_id:
+          type: string
+          title: Field Id
+        notes:
+          anyOf:
+          - type: string
+            maxLength: 500
+          - type: 'null'
+          title: Notes
+      type: object
+      required:
+      - field_id
+      title: RequestIn
+    StopStatusIn:
+      properties:
+        status:
+          type: string
+          pattern: ^(started|done|issue)$
+          title: Status
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+        tonnes:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Tonnes
+      type: object
+      required:
+      - status
+      title: StopStatusIn
+    TechnicianIn:
+      properties:
+        user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: User Id
+        base:
+          additionalProperties: true
+          type: object
+          title: Base
+        work_start:
+          type: string
+          pattern: ^\d\d:\d\d$
+          title: Work Start
+          default: 07:00
+        work_end:
+          type: string
+          pattern: ^\d\d:\d\d$
+          title: Work End
+          default: '18:00'
+      type: object
+      required:
+      - base
+      title: TechnicianIn
+    TechnicianPatch:
+      properties:
+        user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: User Id
+        base:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Base
+        work_start:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Work Start
+        work_end:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Work End
+      type: object
+      title: TechnicianPatch
+    TruckIn:
+      properties:
+        plate:
+          type: string
+          title: Plate
+        owner_type:
+          type: string
+          title: Owner Type
+        capacity_t:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Capacity T
+        position:
+          additionalProperties: true
+          type: object
+          title: Position
+        status:
+          type: string
+          pattern: ^(idle|to_pickup|loading|to_centre|queueing|unloading)$
+          title: Status
+          default: idle
+        driver_user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Driver User Id
+      type: object
+      required:
+      - plate
+      - owner_type
+      - capacity_t
+      - position
+      title: TruckIn
+    TruckPatch:
+      properties:
+        plate:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Plate
+        owner_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Owner Type
+        capacity_t:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Capacity T
+        position:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Position
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+        driver_user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Driver User Id
+      type: object
+      title: TruckPatch
+    UserIn:
+      properties:
+        name:
+          type: string
+          title: Name
+        phone:
+          type: string
+          title: Phone
+        password:
+          type: string
+          minLength: 6
+          title: Password
+        role:
+          type: string
+          pattern: ^(farmer|combine_operator|truck_driver|technician|dispatcher|admin)$
+          title: Role
+        wilaya_code:
+          type: integer
+          title: Wilaya Code
+          default: 19
+        lang:
+          type: string
+          pattern: ^(ar|fr|en)$
+          title: Lang
+          default: ar
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+      type: object
+      required:
+      - name
+      - phone
+      - password
+      - role
+      title: UserIn
+    UserPatch:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        phone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Phone
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Password
+        role:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Role
+        wilaya_code:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Wilaya Code
+        lang:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Lang
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+      type: object
+      title: UserPatch
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

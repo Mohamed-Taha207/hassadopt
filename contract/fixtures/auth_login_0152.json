@@ -1,0 +1,15 @@
+{
+  "request": "POST /api/auth/login",
+  "status": 200,
+  "body": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDE1MiIsInJvbGUiOiJjb21iaW5lX29wZXJhdG9yIiwiZXhwIjoxNzk3NjE4MTAxfQ.55OTGwVCPws7Z0k3TDagEJgsnoXeXZPrGoetJDo4d2U",
+    "user": {
+      "id": "usr_0152",
+      "name": "Ahmed Khelifi",
+      "phone": "+213000000152",
+      "role": "combine_operator",
+      "wilaya_code": 19,
+      "lang": "ar"
+    }
+  }
+}

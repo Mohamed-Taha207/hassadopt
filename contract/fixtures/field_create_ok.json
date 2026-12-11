@@ -1,0 +1,51 @@
+{
+  "request": "POST /api/fields",
+  "status": 201,
+  "body": {
+    "id": "fld_0201",
+    "owner_id": "usr_0002",
+    "name": "Parcelle test",
+    "wilaya_code": 19,
+    "commune": "Setif",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            5.4,
+            36.19
+          ],
+          [
+            5.41,
+            36.19
+          ],
+          [
+            5.41,
+            36.2
+          ],
+          [
+            5.4,
+            36.2
+          ],
+          [
+            5.4,
+            36.19
+          ]
+        ]
+      ]
+    },
+    "centroid": {
+      "type": "Point",
+      "coordinates": [
+        5.405,
+        36.195
+      ]
+    },
+    "area_ha": 7.5,
+    "crop": "durum_wheat",
+    "variety": "Vitron",
+    "sowing_date": "2025-12-05",
+    "irrigated": false,
+    "registered_at": "2026-06-10"
+  }
+}

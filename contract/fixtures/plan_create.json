@@ -1,0 +1,8 @@
+{
+  "request": "POST /api/admin/plans",
+  "status": 202,
+  "body": {
+    "plan_id": "pln_0001",
+    "status": "queued"
+  }
+}

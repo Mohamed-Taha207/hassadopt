@@ -147,7 +147,8 @@ def predict_field(field: dict, weather: dict, settings: dict | None = None,
         d += timedelta(days=1)
 
     # yield: rainfed fields are limited by season rain (French & Schultz)
-    potential = field["yield_t_per_ha"]
+    potential = field.get("yield_t_per_ha") or (s["potential_yield_t_ha"][field["crop"]]
+                                                * (s["irrigated_yield_factor"] if irrigated else 1.0))
     if irrigated:
         y = potential
     else:

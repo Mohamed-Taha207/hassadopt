@@ -1,0 +1,18 @@
+{
+  "request": "POST /api/fields",
+  "status": 422,
+  "body": {
+    "error": {
+      "code": "SOWING_DATE_REQUIRED",
+      "message": "the sowing date is mandatory",
+      "details": {
+        "errors": [
+          {
+            "code": "SOWING_DATE_REQUIRED",
+            "message": "the sowing date is mandatory"
+          }
+        ]
+      }
+    }
+  }
+}

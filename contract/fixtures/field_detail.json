@@ -1,0 +1,25 @@
+{
+  "request": "GET /api/fields/fld_0126",
+  "status": 200,
+  "body": {
+    "id": "fld_0126",
+    "owner_id": "usr_0002",
+    "name": "Ain Oulmene parcel 126",
+    "wilaya_code": 19,
+    "commune": "Ain Oulmene",
+    "geometry": null,
+    "centroid": {
+      "type": "Point",
+      "coordinates": [
+        5.2481,
+        35.86103
+      ]
+    },
+    "area_ha": 15.5,
+    "crop": "barley",
+    "variety": "Tichedrett",
+    "sowing_date": "2026-01-08",
+    "irrigated": false,
+    "registered_at": "2026-02-17"
+  }
+}

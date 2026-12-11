@@ -1,0 +1,60 @@
+{
+  "request": "GET /api/my/jobs?date=2026-06-14",
+  "status": 200,
+  "body": {
+    "date": "2026-06-14",
+    "plan_id": "pln_0001",
+    "vehicle": {
+      "type": "combine",
+      "id": "cmb_001",
+      "label": "John Deere W540 #01",
+      "capacity_ha_per_day": 12.0
+    },
+    "stops": [
+      {
+        "stop_id": "stp_pln_0001_cmb_001_2026-06-14_1",
+        "seq": 1,
+        "type": "harvest",
+        "field_id": "fld_0094",
+        "field_name": "Bougaa parcel 94",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            5.14522,
+            36.35266
+          ]
+        },
+        "date": "2026-06-14",
+        "eta": "2026-06-14T08:00:00+01:00",
+        "start": "2026-06-14T08:00:00+01:00",
+        "end": "2026-06-14T10:23:00+01:00",
+        "travel_in_minutes": 0,
+        "ha": 2.6,
+        "expected_tonnes": 6.2,
+        "status": "pending"
+      },
+      {
+        "stop_id": "stp_pln_0001_cmb_001_2026-06-14_2",
+        "seq": 2,
+        "type": "harvest",
+        "field_id": "fld_0163",
+        "field_name": "Bougaa parcel 163",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            5.15307,
+            36.29829
+          ]
+        },
+        "date": "2026-06-14",
+        "eta": "2026-06-14T10:38:00+01:00",
+        "start": "2026-06-14T10:38:00+01:00",
+        "end": "2026-06-14T18:31:00+01:00",
+        "travel_in_minutes": 0,
+        "ha": 8.6,
+        "expected_tonnes": 19.0,
+        "status": "pending"
+      }
+    ]
+  }
+}

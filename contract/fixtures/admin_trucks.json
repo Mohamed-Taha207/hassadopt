@@ -1,0 +1,84 @@
+{
+  "request": "GET /api/admin/trucks?page_size=5",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "trk_001",
+        "plate": "56124-136-19",
+        "owner_type": "oaic",
+        "capacity_t": 20.0,
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.41218,
+            36.20458
+          ]
+        },
+        "status": "idle",
+        "driver_user_id": "usr_0164"
+      },
+      {
+        "id": "trk_002",
+        "plate": "32949-105-19",
+        "owner_type": "oaic",
+        "capacity_t": 10.0,
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.68204,
+            36.1549
+          ]
+        },
+        "status": "idle",
+        "driver_user_id": "usr_0165"
+      },
+      {
+        "id": "trk_003",
+        "plate": "61944-166-19",
+        "owner_type": "oaic",
+        "capacity_t": 20.0,
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.31483,
+            35.93607
+          ]
+        },
+        "status": "idle",
+        "driver_user_id": "usr_0166"
+      },
+      {
+        "id": "trk_004",
+        "plate": "70540-143-19",
+        "owner_type": "ccls",
+        "capacity_t": 30.0,
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.51324,
+            35.83248
+          ]
+        },
+        "status": "idle",
+        "driver_user_id": "usr_0167"
+      },
+      {
+        "id": "trk_005",
+        "plate": "58856-123-19",
+        "owner_type": "oaic",
+        "capacity_t": 20.0,
+        "position": {
+          "type": "Point",
+          "coordinates": [
+            5.09287,
+            36.31443
+          ]
+        },
+        "status": "idle",
+        "driver_user_id": "usr_0168"
+      }
+    ],
+    "total": 40
+  }
+}

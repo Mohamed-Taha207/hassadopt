@@ -1,0 +1,35 @@
+{
+  "request": "GET /api/admin/events",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "evt_0001",
+        "type": "storm_forecast",
+        "at": "2026-06-20T06:00:00+01:00",
+        "payload": {
+          "date": "2026-06-20",
+          "wilaya_codes": [
+            19
+          ],
+          "severity": "high"
+        },
+        "created_by": "usr_0001",
+        "replan_id": null
+      },
+      {
+        "id": "evt_0002",
+        "type": "combine_breakdown",
+        "at": "2026-06-15T06:00:00+01:00",
+        "payload": {
+          "combine_id": "cmb_007",
+          "date": "2026-06-15",
+          "repair_days": 2
+        },
+        "created_by": "usr_0001",
+        "replan_id": null
+      }
+    ],
+    "total": 2
+  }
+}

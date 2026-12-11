@@ -1,0 +1,10 @@
+{
+  "request": "POST /api/admin/plans/pln_0001/publish",
+  "status": 200,
+  "body": {
+    "plan_id": "pln_0001",
+    "published": true,
+    "requests_scheduled": 201,
+    "farmers_notified": 201
+  }
+}

@@ -11,7 +11,7 @@ that are probably losing grain. Full spec: `HassadOpt_project_context.md`.
 | `engine/` | Person B | Readiness, allocator, dispatcher, slots, loss hunter, re-planner, KPIs |
 | `sim/` | Person B | Scenario generator, simulator, baseline policy |
 | `api/` | Person B | FastAPI backend implementing the contract |
-| `infra/` | Person B | Docker Compose, OSRM, nginx |
+| `Dockerfile`, `docker-compose.yml` | Person B | Backend in Docker (API + PostgreSQL) |
 | `tests/` | Person B | pytest |
 | `contract/` | **Shared** | `openapi.yaml`, `fixtures/*.json`, `CHANGES.md` |
 | `data/` | Person B | Generated demo scenarios |
@@ -40,17 +40,36 @@ git add -A; git commit -m "feat: ..."; git push -u origin b/<feature>
 - Person B exports real engine outputs to `contract/fixtures/` so Person A's mock data matches reality.
 - Merge day: the website is added to Docker Compose; nginx proxies `/api` to the FastAPI server.
 
-## Build order (Person B)
+## Roadmap
+Phase 1 - core system + first merge
 1. Setup  <- done
-2. Scenario generator (`sim/scenario.py`)  <- done
-3. Readiness model / guesser (`engine/readiness.py`)  <- done
-4. Combine allocator + FCFS baseline + KPIs (`engine/allocator.py`, `engine/baseline.py`, `engine/planning.py`)  <- done
-5. FastAPI backend (`api/`)
-6. Export `contract/openapi.yaml` + fixtures for Person A
-7. Docker Compose (`infra/`)
-8. Truck dispatcher, simulation, loss hunter
+2. Readiness guesser + demo data (`engine/readiness.py`, `sim/scenario.py`)  <- done
+3. Combine allocator + FCFS baseline + KPIs (`engine/allocator.py`, `engine/baseline.py`, `engine/planning.py`)  <- done
+4. API backend (`api/`)  <- done
+5. Contract for the website (`contract/openapi.yaml`, `contract/fixtures/`)  <- done
+6. Docker setup (`Dockerfile`, `docker-compose.yml`)  <- done
+7. First merge with the website: see `docs/MERGE.md`  <- ready, needs Person A
 
-## How to run
+Phase 2 - depth + demo
+8. Truck dispatcher + centre slots, 9. season simulator, 10. re-planner, 11. loss hunter,
+12. readiness v2 (satellite), 13. demo polish
+
+## Run the API
+Without Docker (SQLite file `data/hassadopt.db`):
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt     # once (new packages)
+.\.venv\Scripts\python.exe -m api.seed                            # load the demo data (wipes the database)
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload       # http://localhost:8000/docs
+```
+With Docker (PostgreSQL):
+```powershell
+copy .env.example .env        # once, then put a long random HASSAD_JWT_SECRET in .env
+docker compose up --build     # http://localhost:8000/docs
+```
+Demo logins (password `demo1234`): dispatcher `+213000000001`, farmer `+213000000002`.
+Refresh the contract for the website: `python -m api.export_contract` (about 2 min).
+
+## Run the engine alone
 ```powershell
 .\.venv\Scripts\python.exe -m engine.calibrate            # 1x, needs internet: real Setif weather -> targets + climate normals
 .\.venv\Scripts\python.exe -m sim.scenario --seed 42       # demo data (5 crops, weather following real Setif normals)

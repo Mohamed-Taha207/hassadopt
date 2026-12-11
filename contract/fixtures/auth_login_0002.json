@@ -1,0 +1,15 @@
+{
+  "request": "POST /api/auth/login",
+  "status": 200,
+  "body": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDAwMiIsInJvbGUiOiJmYXJtZXIiLCJleHAiOjE3OTc2MTgwMDh9.xQ53d5HT0W_frJuwGN1SerUcCq160pf13x2ff47CdGE",
+    "user": {
+      "id": "usr_0002",
+      "name": "Bilal Saadi",
+      "phone": "+213000000002",
+      "role": "farmer",
+      "wilaya_code": 19,
+      "lang": "fr"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "request": "GET /api/notifications",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "ntf_pln_0001_req_0126",
+        "at": "2026-06-10T19:21:41+01:00",
+        "type": "harvest_scheduled",
+        "title": "Harvest scheduled",
+        "body": "Ain Oulmene parcel 126: harvest on 2026-06-29 from 13:19 by Claas Lexion #03.",
+        "read": false
+      },
+      {
+        "id": "ntf_pln_0001_req_0201",
+        "at": "2026-06-10T19:21:41+01:00",
+        "type": "harvest_scheduled",
+        "title": "Harvest scheduled",
+        "body": "Parcelle test: harvest on 2026-07-07 from 13:27 by John Deere W540 #12.",
+        "read": false
+      }
+    ],
+    "total": 2
+  }
+}

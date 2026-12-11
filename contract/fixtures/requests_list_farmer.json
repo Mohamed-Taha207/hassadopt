@@ -1,0 +1,192 @@
+{
+  "request": "GET /api/requests",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "req_0126",
+        "field_id": "fld_0126",
+        "field_name": "Ain Oulmene parcel 126",
+        "crop": "barley",
+        "farmer_id": "usr_0002",
+        "submitted_at": "2026-06-05T15:41:00+01:00",
+        "status": "scheduled",
+        "notes": null,
+        "prediction": {
+          "ready_from": "2026-06-25",
+          "ready_to": "2026-06-30",
+          "maturity_date": "2026-06-27",
+          "harvestable_days": [
+            "2026-06-25",
+            "2026-06-26",
+            "2026-06-27",
+            "2026-06-28",
+            "2026-06-29",
+            "2026-06-30",
+            "2026-07-01",
+            "2026-07-02",
+            "2026-07-03",
+            "2026-07-04",
+            "2026-07-05",
+            "2026-07-06",
+            "2026-07-07",
+            "2026-07-08",
+            "2026-07-09",
+            "2026-07-10",
+            "2026-07-11",
+            "2026-07-12",
+            "2026-07-13",
+            "2026-07-14",
+            "2026-07-15",
+            "2026-07-16",
+            "2026-07-17",
+            "2026-07-18",
+            "2026-07-19",
+            "2026-07-20",
+            "2026-07-21",
+            "2026-07-22",
+            "2026-07-23",
+            "2026-07-24",
+            "2026-07-25"
+          ],
+          "expected_yield_t_ha": 2.02,
+          "expected_tonnes": 31.36,
+          "loss_rate_per_day": 0.005,
+          "confidence": 0.84,
+          "drivers": {
+            "sowing_date": "2026-01-08",
+            "gdd_target": 2208,
+            "season_rain_mm": 211,
+            "heat_stress_days": 4,
+            "drought_days": 0,
+            "guessed_weather_days": 17
+          }
+        },
+        "assignment": {
+          "plan_id": "pln_0001",
+          "combine_id": "cmb_003",
+          "combine_label": "Claas Lexion #03",
+          "combine_ids": [
+            "cmb_003",
+            "cmb_004",
+            "cmb_012"
+          ],
+          "date": "2026-06-29",
+          "start": "2026-06-29T13:19:40+01:00",
+          "end": "2026-07-03T15:13:15+01:00",
+          "centre_id": null,
+          "centre_name": null
+        },
+        "delivery": null,
+        "timeline": [
+          {
+            "status": "submitted",
+            "at": "2026-06-05T15:41:00+01:00"
+          },
+          {
+            "status": "predicted",
+            "at": "2026-06-05T15:41:00+01:00"
+          },
+          {
+            "status": "scheduled",
+            "at": "2026-06-10T19:21:41+01:00",
+            "plan_id": "pln_0001"
+          }
+        ]
+      },
+      {
+        "id": "req_0201",
+        "field_id": "fld_0201",
+        "field_name": "Parcelle test",
+        "crop": "durum_wheat",
+        "farmer_id": "usr_0002",
+        "submitted_at": "2026-06-10T19:20:08+01:00",
+        "status": "scheduled",
+        "notes": "Accès par la piste nord",
+        "prediction": {
+          "ready_from": "2026-07-03",
+          "ready_to": "2026-07-09",
+          "maturity_date": "2026-07-06",
+          "harvestable_days": [
+            "2026-07-03",
+            "2026-07-04",
+            "2026-07-05",
+            "2026-07-06",
+            "2026-07-07",
+            "2026-07-08",
+            "2026-07-09",
+            "2026-07-10",
+            "2026-07-11",
+            "2026-07-12",
+            "2026-07-13",
+            "2026-07-14",
+            "2026-07-15",
+            "2026-07-16",
+            "2026-07-17",
+            "2026-07-18",
+            "2026-07-19",
+            "2026-07-20",
+            "2026-07-21",
+            "2026-07-22",
+            "2026-07-23",
+            "2026-07-24",
+            "2026-07-25",
+            "2026-07-26",
+            "2026-07-27",
+            "2026-07-28",
+            "2026-07-29",
+            "2026-07-30",
+            "2026-07-31",
+            "2026-08-01",
+            "2026-08-02"
+          ],
+          "expected_yield_t_ha": 2.37,
+          "expected_tonnes": 17.79,
+          "loss_rate_per_day": 0.003,
+          "confidence": 0.83,
+          "drivers": {
+            "sowing_date": "2025-12-05",
+            "gdd_target": 2692,
+            "season_rain_mm": 229,
+            "heat_stress_days": 13,
+            "drought_days": 0,
+            "guessed_weather_days": 26
+          }
+        },
+        "assignment": {
+          "plan_id": "pln_0001",
+          "combine_id": "cmb_012",
+          "combine_label": "John Deere W540 #12",
+          "combine_ids": [
+            "cmb_004",
+            "cmb_009",
+            "cmb_011",
+            "cmb_012"
+          ],
+          "date": "2026-07-07",
+          "start": "2026-07-07T13:27:00+01:00",
+          "end": "2026-07-19T16:55:51.428571+01:00",
+          "centre_id": null,
+          "centre_name": null
+        },
+        "delivery": null,
+        "timeline": [
+          {
+            "status": "submitted",
+            "at": "2026-06-10T19:20:08+01:00"
+          },
+          {
+            "status": "predicted",
+            "at": "2026-06-10T19:20:08+01:00"
+          },
+          {
+            "status": "scheduled",
+            "at": "2026-06-10T19:21:41+01:00",
+            "plan_id": "pln_0001"
+          }
+        ]
+      }
+    ],
+    "total": 2
+  }
+}

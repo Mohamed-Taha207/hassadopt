@@ -1,0 +1,13 @@
+{
+  "request": "GET /api/admin/plans/pln_0001/truck-routes",
+  "status": 501,
+  "body": {
+    "error": {
+      "code": "NOT_IMPLEMENTED_YET",
+      "message": "This endpoint is part of the contract and arrives in step 8 (truck dispatcher).",
+      "details": {
+        "available_in": "step 8 (truck dispatcher)"
+      }
+    }
+  }
+}

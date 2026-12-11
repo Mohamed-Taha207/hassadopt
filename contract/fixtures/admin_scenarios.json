@@ -1,0 +1,17 @@
+{
+  "request": "GET /api/admin/scenarios",
+  "status": 200,
+  "body": [
+    {
+      "id": "setif_2026_demo",
+      "name": "setif_2026_demo (synthetic demo data)",
+      "params": {
+        "seed": 42,
+        "wilaya_code": 19,
+        "fields": 200,
+        "combines": 12,
+        "trucks": 40
+      }
+    }
+  ]
+}

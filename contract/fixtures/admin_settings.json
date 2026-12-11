@@ -1,0 +1,67 @@
+{
+  "request": "GET /api/admin/settings",
+  "status": 200,
+  "body": {
+    "settings": {
+      "gdd_base_c": 0.0,
+      "gdd_tmax_cap_c": 30.0,
+      "gdd_to_maturity": {
+        "barley": 2208.0,
+        "triticale": 2208.0,
+        "oats": 2355.0,
+        "soft_wheat": 2513.0,
+        "durum_wheat": 2692.0
+      },
+      "variety_gdd_factor": {},
+      "irrigated_gdd_factor": 0.97,
+      "gdd_uncertainty": 0.04,
+      "grain_filling_from": 0.65,
+      "heat_stress_tmax_c": 32.0,
+      "heat_stress_factor": 1.5,
+      "drought_window_days": 30,
+      "drought_rain_mm": 10.0,
+      "drought_factor": 1.15,
+      "rain_block_mm": 2.0,
+      "wue_kg_per_ha_mm": 20.0,
+      "wue_evaporation_mm": 110.0,
+      "yield_floor_t_ha": 0.5,
+      "potential_yield_t_ha": {
+        "durum_wheat": 2.4,
+        "soft_wheat": 2.3,
+        "barley": 2.0,
+        "triticale": 2.6,
+        "oats": 1.7
+      },
+      "irrigated_yield_factor": 1.8,
+      "loss_rate_per_day": {
+        "barley": 0.005,
+        "triticale": 0.004,
+        "oats": 0.005,
+        "soft_wheat": 0.003,
+        "durum_wheat": 0.003
+      },
+      "price_usd_per_t": 300.0,
+      "work_hours_per_day": 11.0,
+      "day_start_hour": 8,
+      "intra_commune_move_min": 15,
+      "transfer_capacity_loss": 0.3,
+      "road_factor": 1.3,
+      "road_speed_kmh": 40.0,
+      "small_farm_ha": 10.0,
+      "guarantee_days_small": 5,
+      "guarantee_days": 10,
+      "registration_deadline_mmdd": "03-31",
+      "unharvested_penalty_days": 7,
+      "solver_time_limit_s": 100,
+      "calibration_source": "back-calculated from Open-Meteo 2016-2025 at (36.19, 5.41)"
+    },
+    "changed": {},
+    "crops": [
+      "durum_wheat",
+      "soft_wheat",
+      "barley",
+      "triticale",
+      "oats"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "request": "GET /api/admin/technicians",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "tec_01",
+        "user_id": "usr_0204",
+        "base": {
+          "type": "Point",
+          "coordinates": [
+            5.40768,
+            36.20083
+          ]
+        },
+        "work_start": "07:00",
+        "work_end": "18:00"
+      },
+      {
+        "id": "tec_02",
+        "user_id": "usr_0205",
+        "base": {
+          "type": "Point",
+          "coordinates": [
+            5.68245,
+            36.15734
+          ]
+        },
+        "work_start": "07:00",
+        "work_end": "18:00"
+      },
+      {
+        "id": "tec_03",
+        "user_id": "usr_0206",
+        "base": {
+          "type": "Point",
+          "coordinates": [
+            5.31194,
+            35.93399
+          ]
+        },
+        "work_start": "07:00",
+        "work_end": "18:00"
+      }
+    ],
+    "total": 3
+  }
+}

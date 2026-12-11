@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field as dfield
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 UNIT = 10                    # capacities and areas in 0.1 ha (integers for the solver)
+ALGIERS = timezone(timedelta(hours=1))   # contract: datetimes carry the +01:00 offset
 KM_PER_DEG_LAT = 111.0
 
 
@@ -146,8 +147,8 @@ def combine_schedule(prob: Problem, res: Result) -> list[dict]:
                     ha = r["u"] / UNIT
                     end = t + timedelta(hours=ha / rate)
                     j = jobs[r["field_id"]]
-                    items.append({"field_id": j.id, "date": d.isoformat(), "start": t.isoformat(timespec="minutes"),
-                                  "end": end.isoformat(timespec="minutes"), "travel_in_minutes": travel if i == 0 else 0,
+                    items.append({"field_id": j.id, "date": d.isoformat(), "start": t.replace(tzinfo=ALGIERS).isoformat(),
+                                  "end": end.replace(tzinfo=ALGIERS).isoformat(), "travel_in_minutes": travel if i == 0 else 0,
                                   "ha": round(ha, 1), "expected_tonnes": round(ha * j.yield_t_ha, 1),
                                   "days_late": max(0, (d - j.ready).days)})
                     t = end

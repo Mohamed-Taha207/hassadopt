@@ -1,0 +1,225 @@
+{
+  "request": "GET /api/admin/requests?crop=barley&page_size=3",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "req_0003",
+        "field_id": "fld_0003",
+        "field_name": "Ain Azel parcel 3",
+        "crop": "barley",
+        "farmer_id": "usr_0025",
+        "submitted_at": "2026-05-25T09:57:00+01:00",
+        "status": "predicted",
+        "notes": null,
+        "prediction": {
+          "ready_from": "2026-06-24",
+          "ready_to": "2026-06-29",
+          "maturity_date": "2026-06-26",
+          "harvestable_days": [
+            "2026-06-24",
+            "2026-06-25",
+            "2026-06-26",
+            "2026-06-27",
+            "2026-06-28",
+            "2026-06-29",
+            "2026-06-30",
+            "2026-07-01",
+            "2026-07-02",
+            "2026-07-03",
+            "2026-07-04",
+            "2026-07-05",
+            "2026-07-06",
+            "2026-07-07",
+            "2026-07-08",
+            "2026-07-09",
+            "2026-07-10",
+            "2026-07-11",
+            "2026-07-12",
+            "2026-07-13",
+            "2026-07-14",
+            "2026-07-15",
+            "2026-07-16",
+            "2026-07-17",
+            "2026-07-18",
+            "2026-07-19",
+            "2026-07-20",
+            "2026-07-21",
+            "2026-07-22",
+            "2026-07-23",
+            "2026-07-24"
+          ],
+          "expected_yield_t_ha": 1.84,
+          "expected_tonnes": 90.9,
+          "loss_rate_per_day": 0.005,
+          "confidence": 0.84,
+          "drivers": {
+            "sowing_date": "2026-01-03",
+            "gdd_target": 2208,
+            "season_rain_mm": 214,
+            "heat_stress_days": 3,
+            "drought_days": 0,
+            "guessed_weather_days": 16
+          }
+        },
+        "assignment": null,
+        "delivery": null,
+        "timeline": [
+          {
+            "status": "submitted",
+            "at": "2026-05-25T09:57:00+01:00"
+          },
+          {
+            "status": "predicted",
+            "at": "2026-05-25T09:57:00+01:00"
+          }
+        ]
+      },
+      {
+        "id": "req_0004",
+        "field_id": "fld_0004",
+        "field_name": "Salah Bey parcel 4",
+        "crop": "barley",
+        "farmer_id": "usr_0018",
+        "submitted_at": "2026-06-06T08:55:00+01:00",
+        "status": "predicted",
+        "notes": null,
+        "prediction": {
+          "ready_from": "2026-06-18",
+          "ready_to": "2026-06-25",
+          "maturity_date": "2026-06-21",
+          "harvestable_days": [
+            "2026-06-18",
+            "2026-06-19",
+            "2026-06-20",
+            "2026-06-21",
+            "2026-06-22",
+            "2026-06-23",
+            "2026-06-24",
+            "2026-06-25",
+            "2026-06-26",
+            "2026-06-27",
+            "2026-06-28",
+            "2026-06-29",
+            "2026-06-30",
+            "2026-07-01",
+            "2026-07-02",
+            "2026-07-03",
+            "2026-07-04",
+            "2026-07-05",
+            "2026-07-06",
+            "2026-07-07",
+            "2026-07-08",
+            "2026-07-09",
+            "2026-07-10",
+            "2026-07-11",
+            "2026-07-12",
+            "2026-07-13",
+            "2026-07-14",
+            "2026-07-15",
+            "2026-07-16",
+            "2026-07-17",
+            "2026-07-18"
+          ],
+          "expected_yield_t_ha": 1.75,
+          "expected_tonnes": 11.55,
+          "loss_rate_per_day": 0.005,
+          "confidence": 0.87,
+          "drivers": {
+            "sowing_date": "2025-12-01",
+            "gdd_target": 2208,
+            "season_rain_mm": 236,
+            "heat_stress_days": 0,
+            "drought_days": 0,
+            "guessed_weather_days": 11
+          }
+        },
+        "assignment": null,
+        "delivery": null,
+        "timeline": [
+          {
+            "status": "submitted",
+            "at": "2026-06-06T08:55:00+01:00"
+          },
+          {
+            "status": "predicted",
+            "at": "2026-06-06T08:55:00+01:00"
+          }
+        ]
+      },
+      {
+        "id": "req_0007",
+        "field_id": "fld_0007",
+        "field_name": "Bougaa parcel 7",
+        "crop": "barley",
+        "farmer_id": "usr_0054",
+        "submitted_at": "2026-05-25T07:39:00+01:00",
+        "status": "predicted",
+        "notes": null,
+        "prediction": {
+          "ready_from": "2026-06-20",
+          "ready_to": "2026-06-26",
+          "maturity_date": "2026-06-23",
+          "harvestable_days": [
+            "2026-06-20",
+            "2026-06-21",
+            "2026-06-22",
+            "2026-06-23",
+            "2026-06-24",
+            "2026-06-25",
+            "2026-06-26",
+            "2026-06-27",
+            "2026-06-28",
+            "2026-06-29",
+            "2026-06-30",
+            "2026-07-01",
+            "2026-07-02",
+            "2026-07-03",
+            "2026-07-04",
+            "2026-07-05",
+            "2026-07-06",
+            "2026-07-07",
+            "2026-07-08",
+            "2026-07-09",
+            "2026-07-10",
+            "2026-07-11",
+            "2026-07-12",
+            "2026-07-13",
+            "2026-07-14",
+            "2026-07-15",
+            "2026-07-16",
+            "2026-07-17",
+            "2026-07-18",
+            "2026-07-19",
+            "2026-07-20"
+          ],
+          "expected_yield_t_ha": 1.75,
+          "expected_tonnes": 15.92,
+          "loss_rate_per_day": 0.005,
+          "confidence": 0.86,
+          "drivers": {
+            "sowing_date": "2025-12-15",
+            "gdd_target": 2208,
+            "season_rain_mm": 224,
+            "heat_stress_days": 0,
+            "drought_days": 0,
+            "guessed_weather_days": 13
+          }
+        },
+        "assignment": null,
+        "delivery": null,
+        "timeline": [
+          {
+            "status": "submitted",
+            "at": "2026-05-25T07:39:00+01:00"
+          },
+          {
+            "status": "predicted",
+            "at": "2026-05-25T07:39:00+01:00"
+          }
+        ]
+      }
+    ],
+    "total": 64
+  }
+}

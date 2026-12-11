@@ -33,6 +33,9 @@ DEFAULT_SETTINGS = {
     "wue_kg_per_ha_mm": 20.0,          # kg of grain per ha per mm of season rain ...
     "wue_evaporation_mm": 110.0,       # ... above this much rain lost to evaporation
     "yield_floor_t_ha": 0.5,
+    # potential yield when the field has no own figure (new registrations): Setif averages per crop
+    "potential_yield_t_ha": {"durum_wheat": 2.4, "soft_wheat": 2.3, "barley": 2.0, "triticale": 2.6, "oats": 1.7},
+    "irrigated_yield_factor": 1.8,
     # --- losses -------------------------------------------------------------------------
     # Share of standing grain lost per day of delay after ripeness.
     # Source: DPIRD Western Australia trials (wheat 0.2-0.5 %/day, barley ~0.5 %/day).
