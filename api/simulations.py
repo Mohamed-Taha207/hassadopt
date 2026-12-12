@@ -8,6 +8,7 @@ from engine.readiness import load_scenario
 from engine.simulator import simulate
 
 from . import db as dbm
+from . import impact
 from .bridge import settings
 from .models import Simulation
 from .planner import _lock
@@ -35,6 +36,10 @@ def run(sim_id: str) -> None:
             traceback.print_exc()
         finally:
             db.commit()
+            try:
+                impact.record(sim)              # kept across dataset switches (impact across wilayas)
+            except Exception:
+                traceback.print_exc()
             db.close()
 
 

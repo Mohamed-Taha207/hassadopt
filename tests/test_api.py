@@ -126,11 +126,7 @@ def test_events_settings_live_and_import(client):
     assert client.put("/api/admin/settings", headers=a, json={"price_usd_per_t": 320}).json()["settings"]["price_usd_per_t"] == 320
     feats = client.get("/api/admin/live", headers=a).json()["features"]
     assert {f["properties"]["kind"] for f in feats} == {"combine", "truck", "centre"}
-    csv_text = ("farmer_phone,farmer_name,field_name,lon,lat,area_ha,crop,variety,sowing_date,irrigated,submitted_at\n"
-                "+213777000001,Imported One,P1,5.41,36.19,4.0,durum_wheat,Vitron,2025-12-10,no,\n"
-                "+213777000002,Imported Two,P2,5.41,36.19,4.0,durum_wheat,Vitron,,no,\n")
-    r = client.post("/api/admin/import/requests", headers=a, files={"file": ("export.csv", csv_text, "text/csv")}).json()
-    assert r["created"]["requests"] == 1 and r["rejected"][0]["errors"][0].startswith("SOWING_DATE_REQUIRED")
+    assert client.post("/api/admin/import/requests", headers=a).status_code in (404, 405)   # farmers register themselves
 
 
 def wait_plan(c, a, pid):

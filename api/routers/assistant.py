@@ -92,14 +92,16 @@ SECTIONS
 - Simulator: replays the season against a hidden truth (true ripe days differ from the estimate). Policy optimized or
   baseline, real queue on/off, seed (same seed to compare). Replay animation and "Compare two simulations".
 - Requests: all harvest requests with filters (status, crop, submitted from/to) and pages.
-- Fleet: combines, trucks, centres, technicians, users: add (JSON), edit, delete. Centre contacts are edited here.
-- Import CSV: upload a hassad.dz export of harvest requests; rejected rows are listed with their errors; an example
-  CSV can be downloaded.
-- Events: record a storm (day too wet to harvest), breakdown (combine out for its repair days), repair, centre
-  closed. Each event starts a re-plan of the published plan automatically; review "What changed", then publish.
+- Fleet: combines, trucks, centres, users: "+ New" opens a short form (click on the small map to place it), Edit, Delete.
+  Centre contacts are edited here.
+- Registrations: every farmer's registration form (farmers register their fields themselves): farmer, phone, field,
+  crop, area, sowing date, location on a map, whether it has the harvest-date promise (registered before 31 March) and
+  the harvest request status. Search by name, phone, field or commune; filter by crop or promise; "View form".
+- Events: "What happened?" storm or heavy rain (day too wet to harvest), a combine broke down (out for its repair
+  days), a combine is repaired, a collection centre is closed. Each event starts a re-plan of the published plan automatically; review "What changed", then publish.
 - Live map: last reported positions of combines and centres. Refresh.
-- Settings: change engine settings with JSON (only listed keys change, unknown keys refused), e.g. guarantee days,
-  proof threshold, solver seconds per window. Current settings are listed.
+- Settings: demo datasets (one per wilaya, "Load") and plain questions grouped by topic: harvest promise days,
+  working day, proofs, re-planning, grain price and planning time. "Save changes".
 - Contacts: office contacts (editable here) and centres; shown to everyone, also on the landing page.
 - Notifications: proofs to review, visits requested.
 

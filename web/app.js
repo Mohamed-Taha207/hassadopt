@@ -98,7 +98,7 @@ const SCREENS = {
   farmer: [['My fields', farmerFields], ['My requests', farmerRequests], ['Notifications', notifications], ['Contacts', contacts], ['Profile', profile]],
   driver: [['My jobs', driverJobs], ['Report breakdown', breakdown], ['Notifications', notifications], ['Contacts', contacts], ['Profile', profile]],
   admin: [['Plans', adminPlans], ['Proofs', adminProofs], ['Simulator', adminSimulator], ['Requests', adminRequests], ['Fleet', adminFleet],
-          ['Import CSV', adminImport], ['Events', adminEvents], ['Live map', adminLive], ['Settings', adminSettings],
+          ['Registrations', adminRegistrations], ['Events', adminEvents], ['Live map', adminLive], ['Settings', adminSettings],
           ['Contacts', contacts], ['Notifications', notifications], ['Profile', profile]],
 };
 const group = () => (['admin', 'dispatcher'].includes(S.me.role) ? 'admin' : S.me.role === 'farmer' ? 'farmer' : 'driver');
@@ -696,47 +696,64 @@ async function adminFleet() {
   ];
 }
 
-// ---------- admin: import (guided) ----------
-const CSV_EXAMPLE = 'farmer_phone,farmer_name,field_name,lon,lat,area_ha,crop,variety,sowing_date,irrigated,submitted_at\n'
-  + '+213777000001,Imported Farmer One,Parcel A,5.41,36.19,4.0,durum_wheat,Vitron,2025-12-10,no,\n'
-  + '+213777000002,Imported Farmer Two,Parcel B,5.30,36.10,8.5,barley,Saida 183,2025-12-20,no,\n';
-const COLUMN_HELP = [['farmer_phone', "Farmer's phone (+213…)"], ['farmer_name', "Farmer's name"], ['field_name', 'Name of the field'],
-  ['lon / lat', 'Position of the field (longitude, latitude)'], ['area_ha', 'Area in hectares'],
-  ['crop', 'durum_wheat, soft_wheat, barley, triticale or oats'], ['variety', 'Variety (can be empty)'],
-  ['sowing_date', 'Sowing date, year-month-day (2025-12-10)'], ['irrigated', 'yes or no'], ['submitted_at', 'Date of the request (can be empty)']];
-const IMPORT_PROBLEMS = { SOWING_DATE_REQUIRED: 'The sowing date is missing.', SOWING_DATE_IN_FUTURE: 'The sowing date is in the future.',
-  SOWING_DATE_OUT_OF_SEASON: 'Cereals are sown between September and March.', SOWING_DATE_INVALID: 'The sowing date must look like 2025-12-10.',
-  CROP_INVALID: 'The crop is not one of: durum_wheat, soft_wheat, barley, triticale, oats.', AREA_INVALID: 'The area must be between 0 and 5000 ha.',
-  LOCATION_INVALID: 'The position is not in Algeria.', IRRIGATED_REQUIRED: 'Irrigated must be yes or no.',
-  VALIDATION_ERROR: 'A number is missing or wrong (position or area).' };
-async function adminImport() {
-  const out = el('div');
-  const file = el('input', { type: 'file', accept: '.csv,text/csv', class: 'hidden-file' });
-  const upload = (fl) => run(async () => {
-    if (!fl) return;
-    const fd = new FormData(); fd.append('file', fl);
-    out.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
-    const r = await api('POST', '/api/admin/import/requests', fd);
-    const big = (n, t, cls) => el('div', { class: `stat ${cls || ''}` }, el('strong', {}, String(n)), el('span', {}, t));
-    out.replaceChildren(el('div', { class: 'stats' }, big(r.created.requests, 'Requests added', 'good'), big(r.created.users, 'New farmers'),
-      big(r.created.fields, 'New fields'), big(r.rejected.length, 'Rows to fix', r.rejected.length ? 'bad' : '')),
-    ...(r.rejected.length ? [el('h3', {}, 'Rows to fix in your file'),
-      table(r.rejected, [['Row', (x) => x.row], ['Problem', (x) => x.errors.map((e) => I18N.tr(IMPORT_PROBLEMS[e.split(':')[0]] || e)).join(' ')]])] : []));
-  });
-  file.addEventListener('change', () => upload(file.files[0]));
-  const drop = el('div', { class: 'dropzone', onclick: () => file.click() },
-    el('strong', {}, 'Drop the file here or click to choose it'), el('span', {}, 'A .csv file exported from hassad.dz or saved from Excel'));
-  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
-  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); upload(e.dataTransfer.files[0]); });
-  const example = el('a', { class: 'btnlink', href: URL.createObjectURL(new Blob(['﻿' + CSV_EXAMPLE], { type: 'text/csv' })), download: 'sanabil_import_template.csv' }, 'Download the template');
-  return [el('h2', {}, 'Import harvest requests'),
-    el('p', { class: 'muted' }, 'Add many requests at once from the list exported by hassad.dz. Each row is one field. Farmers and fields that do not exist yet are created.'),
-    el('ol', { class: 'steps' }, el('li', {}, 'Export the list from hassad.dz, or fill the template in Excel.'),
-      el('li', {}, 'In Excel: File → Save as → CSV UTF-8.'), el('li', {}, 'Drop the file below.')),
-    el('div', { class: 'bar' }, example), drop, file, out,
-    el('details', { class: 'help' }, el('summary', {}, 'What each column means'),
-      table(COLUMN_HELP, [['Column', (x) => el('code', {}, x[0])], ['Meaning', (x) => x[1]]]))];
+// ---------- admin: registrations (farmers register themselves; the office reads their forms) ----------
+async function adminRegistrations() {
+  const [fields, users, reqs] = await Promise.all([api('GET', '/api/fields?page_size=1000'), api('GET', '/api/admin/users?page_size=1000'),
+    api('GET', '/api/admin/requests?page_size=1000').catch(() => ({ items: [] }))]);
+  const who = Object.fromEntries(users.items.map((u) => [u.id, u]));
+  const reqOf = Object.fromEntries(reqs.items.map((r) => [r.field_id, r]));
+  const deadline = `${(S.today || '2026').slice(0, 4)}-03-31`;
+  const rows = fields.items.map((f) => ({ f, u: who[f.owner_id] || {}, r: reqOf[f.id], promise: f.registered_at <= deadline }))
+    .sort((a, b) => (b.f.registered_at || '').localeCompare(a.f.registered_at || ''));
+  const st = S.reg || (S.reg = { q: '', crop: '', promise: '' });
+  const detail = el('div', { class: 'editor' });
+  const list = el('div');
+  const open = ({ f, u, r, promise }) => {
+    const small = f.area_ha <= 10;
+    const mapBox = el('div', { class: 'picker', dir: 'ltr', 'data-noi18n': '' });
+    detail.replaceChildren(
+      el('div', { class: 'formhead' }, el('h3', {}, f.name), btn('Close', () => detail.replaceChildren())),
+      el('div', { class: 'formgrid' },
+        el('div', {}, el('h4', {}, 'Farmer'), kvList([['Name', u.name], ['Phone', u.phone], ['Language', label(LANGS, u.lang)]])),
+        el('div', {}, el('h4', {}, 'Field'), kvList([['Commune', f.commune], ['Crop', I18N.tr(CROPS[f.crop] || f.crop)], ['Variety', f.variety],
+          ['Area (ha)', f.area_ha], ['Sowing date', f.sowing_date], ['Irrigated', I18N.tr(f.irrigated ? 'yes' : 'no')]])),
+        el('div', {}, el('h4', {}, 'Registration'), kvList([['Registered', f.registered_at],
+          ['Harvest-date promise', promise ? `${I18N.tr('yes')} · ${small ? 5 : 10} ${I18N.tr('days after ripe')}` : I18N.tr('no (registered after 31 March)')],
+          ['Harvest request', r ? statusWord(r.status) : I18N.tr('not yet')], ['Our estimate', r && r.prediction ? `${r.prediction.ready_from} → ${r.prediction.ready_to}` : '—'],
+          ["Farmer's date", r && r.claimed_date]]))),
+      el('h4', {}, 'Location'), mapBox);
+    setTimeout(() => {
+      if (!window.L) return;
+      const ll = [f.centroid.coordinates[1], f.centroid.coordinates[0]];
+      const m = L.map(mapBox).setView(ll, 13); baseLayers(m);
+      L.circleMarker(ll, { radius: 9, color: '#8a5c17', fillColor: '#d9a441', fillOpacity: 0.9 }).addTo(m);
+      setTimeout(() => m.invalidateSize(), 250);
+    }, 0);
+    detail.scrollIntoView({ behavior: 'smooth' });
+  };
+  const draw = () => {
+    const q = st.q.trim().toLowerCase();
+    const shown = rows.filter(({ f, u, promise }) => (!st.crop || f.crop === st.crop) && (!st.promise || String(promise) === st.promise)
+      && (!q || [u.name, u.phone, f.name, f.commune].some((x) => (x || '').toLowerCase().includes(q))));
+    list.replaceChildren(el('p', { class: 'muted' }, `${shown.length} / ${rows.length}`),
+      table(shown.slice(0, 300), [['Registered', ({ f }) => f.registered_at], ['Farmer', ({ u }) => el('span', {}, el('strong', {}, u.name || '—'), el('br'), el('small', { class: 'muted', dir: 'ltr' }, u.phone || ''))],
+        ['Field', ({ f }) => f.name], ['Commune', ({ f }) => f.commune], ['Crop', ({ f }) => I18N.tr(CROPS[f.crop] || f.crop)], ['Area (ha)', ({ f }) => f.area_ha],
+        ['Promise', ({ promise }) => el('span', { class: `delta ${promise ? 'good' : 'bad'}` }, I18N.tr(promise ? 'yes' : 'no'))],
+        ['Harvest request', ({ r }) => (r ? statusWord(r.status) : '—')], ['', (x) => btn('View form', () => open(x))]]));
+  };
+  const search = el('input', { type: 'search', placeholder: 'Search a farmer, phone, field or commune', value: st.q, oninput: (e) => { st.q = e.target.value; draw(); } });
+  const crop = el('select', { onchange: (e) => { st.crop = e.target.value; draw(); } }, [['', '(any)'], ...Object.entries(CROPS)].map(([v, l]) => { const o = el('option', { value: v }, l); if (v === st.crop) o.selected = true; return o; }));
+  const prom = el('select', { onchange: (e) => { st.promise = e.target.value; draw(); } }, [['', '(any)'], ['true', 'With promise'], ['false', 'Without promise']].map(([v, l]) => { const o = el('option', { value: v }, l); if (v === st.promise) o.selected = true; return o; }));
+  draw();
+  return [el('h2', {}, 'Registrations'),
+    el('p', { class: 'muted' }, 'Farmers register their fields themselves in the app. Here you can read every registration form. Fields registered before 31 March get the harvest-date promise.'),
+    el('div', { class: 'form' }, el('label', { class: 'grow' }, 'Search', search), el('label', {}, 'Crop', crop), el('label', {}, 'Harvest-date promise', prom)),
+    detail, list];
+}
+const STATUS_WORDS = { submitted: 'Submitted', predicted: 'Estimated', scheduled: 'Scheduled', in_progress: 'Being harvested', harvested: 'Harvested', cancelled: 'Cancelled' };
+const statusWord = (x) => I18N.tr(STATUS_WORDS[x] || x);
+function kvList(pairs) {
+  return el('dl', { class: 'kvl' }, ...pairs.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v === undefined || v === null || v === '' ? '—' : String(v))]));
 }
 
 // ---------- admin: events (plain form) ----------
@@ -900,6 +917,50 @@ function comparison(c) {
       ['B − A', ([k, , low]) => el('span', { class: `delta ${better(k, low)}` }, `${c.delta[k] > 0 ? '+' : ''}${c.delta[k]} ${pct(k)}`)]]),
     el('p', { class: 'muted' }, 'Green: B is better. Red: B is worse. Both runs are scored against the same hidden truth when they use the same seed.')];
 }
+// accumulated impact across every wilaya and season compared (kept when the dataset changes)
+async function impactPanel() {
+  const im = await api('GET', '/api/admin/impact');
+  const box = el('section', { class: 'impact' });
+  const fmt = (n, d = 0) => (n === null || n === undefined ? '—' : Number(n).toLocaleString(I18N.lang === 'ar' ? 'ar-DZ' : I18N.lang, { maximumFractionDigits: d }));
+  const sign = (n) => (n > 0 ? 'good' : n < 0 ? 'bad' : '');
+  const usd = (n) => `${n < 0 ? '-' : ''}$${fmt(Math.abs(n))}`;
+  if (!im.seasons) {
+    box.append(el('h2', {}, 'Impact across all wilayas'),
+      el('p', { class: 'muted' }, 'Run "First come first served vs Sanabil" on one or more wilayas (Settings → Demo datasets): every comparison is added here, even after you switch wilaya.'));
+    return box;
+  }
+  const big = (n, t, cls) => el('div', { class: `stat ${cls || ''}` }, el('strong', {}, n), el('span', {}, t));
+  const sv = im.saved;
+  const scaleIn = el('input', { type: 'number', value: S.scaleHa || 3000000, step: 10000, min: 0 });
+  const proj = el('div', { class: 'stats' });
+  const drawProj = () => {
+    const ha = Number(scaleIn.value || 0); S.scaleHa = ha;
+    const k = ha / 1000, r = im.saved_per_1000_ha;
+    proj.replaceChildren(big(fmt(r.expected_loss_t * k), 'Tonnes of grain saved', sign(r.expected_loss_t)),
+      big(usd(r.expected_loss_usd * k), 'Value saved (USD)', sign(r.expected_loss_usd)),
+      big(fmt(r.days_over_guarantee_total * k), 'Days late avoided', sign(r.days_over_guarantee_total)),
+      big(fmt(r.combine_transfer_km * k), 'Combine road km saved', sign(r.combine_transfer_km)));
+  };
+  scaleIn.addEventListener('input', drawProj); drawProj();
+  box.append(el('div', { class: 'formhead' }, el('h2', {}, 'Impact across all wilayas'),
+      btn('Clear history', () => run(async () => { if (!confirm(I18N.tr('Clear the impact history?'))) return; await api('DELETE', '/api/admin/impact'); await show(S.screen); }))),
+    el('p', { class: 'muted' }, `${im.seasons} ${I18N.tr('seasons compared')} · ${im.wilayas.join(', ')} · ${fmt(im.area_ha)} ha · ${fmt(im.fields)} ${I18N.tr('fields')}`),
+    el('div', { class: 'stats' }, big(fmt(sv.expected_loss_t, 1), 'Tonnes of grain saved', sign(sv.expected_loss_t)),
+      big(usd(sv.expected_loss_usd), 'Value saved (USD)', sign(sv.expected_loss_usd)),
+      big(fmt(sv.fields_over_guarantee), 'More fields harvested on time', sign(sv.fields_over_guarantee)),
+      big(fmt(sv.days_over_guarantee_total), 'Days late avoided', sign(sv.days_over_guarantee_total)),
+      big(fmt(sv.combine_transfer_km), 'Combine road km saved', sign(sv.combine_transfer_km))),
+    el('p', {}, el('strong', {}, `${fmt(im.saved_per_1000_ha.expected_loss_t, 2)} t`), ' ', I18N.tr('of grain saved per 1,000 ha harvested.')),
+    el('h3', {}, 'At a larger scale'),
+    el('div', { class: 'form' }, el('label', {}, 'Cereal area (ha)', scaleIn),
+      el('p', { class: 'muted' }, 'Same savings per hectare as measured above. Put the official cereal area of the region or country.')), proj,
+    el('details', { class: 'help' }, el('summary', {}, 'Every comparison'),
+      table(im.pairs, [['Wilaya', (x) => x.wilaya], ['Seed', (x) => x.seed], ['Area (ha)', (x) => fmt(x.area_ha)],
+        ['Grain lost, first come first served (t)', (x) => x.baseline_kpis.expected_loss_t], ['Grain lost, Sanabil (t)', (x) => x.optimized_kpis.expected_loss_t],
+        ['Saved (t)', (x) => el('span', { class: `delta ${sign(x.saved.expected_loss_t)}` }, x.saved.expected_loss_t)],
+        ['Missed promise', (x) => `${x.baseline_kpis.fields_over_guarantee} → ${x.optimized_kpis.fields_over_guarantee}`]])));
+  return box;
+}
 async function adminSimulator() {
   const list = await api('GET', '/api/admin/simulations?page_size=50');
   const busy = list.items.some((x) => x.status === 'queued' || x.status === 'running');
@@ -925,6 +986,7 @@ async function adminSimulator() {
     await show(S.screen); msg(`Simulations ${x.sim_id} and ${y.sim_id} queued`);
   });
   return [
+    await impactPanel(),
     el('h2', {}, 'Season simulator'),
     el('p', { class: 'muted' }, 'Replays the season against a hidden truth: each field\'s true ripe day differs from our estimate (it is an approximation). '
       + 'Baseline = first come first served (farmers know their own field). Optimized re-plans every 2 days with what it knows; the real queue adds farmers\' claims, proofs and replies. '

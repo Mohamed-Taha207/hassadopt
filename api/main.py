@@ -20,7 +20,7 @@ from .routers import admin, assistant, auth, contacts, driver, farmer, proofs
 app = FastAPI(
     title="Sanabil API",
     version="0.4.0",
-    description="Harvest decision engine for hassad.dz: field readiness, combine allocation (promise, loss, road), "
+    description="Sanabil harvest decision engine: field readiness, combine allocation (promise, loss, road), "
                 "plans and notifications. Contract: HassadOpt_project_context.md section 7 + contract/CHANGES.md. "
                 "Endpoints answering 501 NOT_IMPLEMENTED_YET arrive in a later step (the error says which).",
 )

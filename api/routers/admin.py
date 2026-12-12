@@ -15,7 +15,7 @@ from engine.config import DEFAULT_SETTINGS
 from engine.crops import CROP_CODES
 from engine.readiness import SCENARIO_DIR, validate_field
 
-from .. import planner, simulations
+from .. import impact, planner, simulations
 from ..bridge import combine_out, nearest_commune, settings
 from ..core import (ApiError, hash_password, next_id, not_found, not_yet, now_iso, paginate, point,
                     require_admin, today, user_out)
@@ -196,57 +196,6 @@ def admin_requests(wilaya_code: int | None = None, status: str | None = None, cr
     return {"items": [request_out(db, r, plan) for r in rows[start:start + page_size]], "total": total}
 
 
-IMPORT_COLUMNS = ["farmer_phone", "farmer_name", "field_name", "lon", "lat", "area_ha", "crop", "variety",
-                  "sowing_date", "irrigated", "submitted_at"]
-
-
-@router.post("/import/requests")
-def import_requests(file: UploadFile = File(..., description="CSV with columns: " + ", ".join(IMPORT_COLUMNS)),
-                    db: Session = Depends(get_db)):
-    """Mock of a hassad.dz export: one row = one field + its harvest request. Rows breaking the
-    registration rules (e.g. no sowing date) are rejected and listed; the others are created."""
-    text = file.file.read().decode("utf-8-sig")
-    created = {"users": 0, "fields": 0, "requests": 0}
-    rejected = []
-    for n, row in enumerate(csv.DictReader(io.StringIO(text)), start=2):
-        try:
-            cand = {"lon": float(row["lon"]), "lat": float(row["lat"]), "area_ha": float(row["area_ha"]),
-                    "crop": (row.get("crop") or "").strip(), "sowing_date": (row.get("sowing_date") or "").strip() or None,
-                    "irrigated": {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
-                    .get((row.get("irrigated") or "").strip().lower())}
-        except (KeyError, ValueError) as exc:
-            rejected.append({"row": n, "errors": [f"VALIDATION_ERROR: {exc}"]})
-            continue
-        errs = validate_field(cand, today())
-        if errs:
-            rejected.append({"row": n, "errors": errs})
-            continue
-        phone = (row.get("farmer_phone") or "").strip()
-        u = db.scalar(select(User).where(User.phone == phone))
-        if u is None:
-            u = User(id=next_id(db, User, "usr"), name=row.get("farmer_name") or phone, phone=phone,
-                     password_hash="!imported (sets a password at first login)", role="farmer")
-            db.add(u)
-            db.flush()
-            created["users"] += 1
-        f = Field(id=next_id(db, Field, "fld"), owner_id=u.id, name=row.get("field_name") or "", wilaya_code=u.wilaya_code,
-                  commune=nearest_commune(db, cand["lon"], cand["lat"]), lon=cand["lon"], lat=cand["lat"],
-                  area_ha=cand["area_ha"], crop=cand["crop"], variety=row.get("variety") or None,
-                  sowing_date=cand["sowing_date"], irrigated=cand["irrigated"], registered_at=today().isoformat(), extra={})
-        f.name = f.name or f"{f.commune} parcel"
-        db.add(f)
-        db.flush()
-        at = (row.get("submitted_at") or "").strip() or now_iso()
-        db.add(HarvestRequest(id=next_id(db, HarvestRequest, "req"), field_id=f.id, farmer_id=u.id, submitted_at=at,
-                              status="predicted", timeline=[{"status": "submitted", "at": at}, {"status": "predicted", "at": now_iso()}]))
-        db.flush()
-        created["fields"] += 1
-        created["requests"] += 1
-    db.commit()
-    return {"created": created, "rejected": rejected}
-
-
-# --- settings ---------------------------------------------------------------------------------------
 @router.get("/settings")
 def get_settings_(db: Session = Depends(get_db)):
     """Effective engine settings (defaults + calibration + changes made here)."""
@@ -476,6 +425,24 @@ def live(db: Session = Depends(get_db)):
         feats.append({"type": "Feature", "geometry": point(c.lon, c.lat),
                       "properties": {"kind": "centre", "id": c.id, "label": c.name, "queue": 0}})
     return {"type": "FeatureCollection", "features": feats}
+
+
+@router.get("/impact")
+def impact_summary(db: Session = Depends(get_db)):
+    """Accumulated impact across all wilayas and seasons simulated: for each dataset and seed, first come first
+    served vs Sanabil (optimized + real queue), and the totals saved. Survives dataset switches."""
+    skip = {r["key"] for r in impact._read()} | impact.ignored()
+    for x in db.scalars(select(Simulation).where(Simulation.status == "done")).all():
+        if f"{x.scenario_id}:{x.id}:{x.created_at}" not in skip:
+            impact.record(x)
+    return impact.summary()
+
+
+@router.delete("/impact", status_code=204)
+def impact_reset(db: Session = Depends(get_db)):
+    """Clear the impact history (for example before a fresh demo)."""
+    impact.reset([f"{x.scenario_id}:{x.id}:{x.created_at}" for x in db.scalars(select(Simulation)).all()])
+    return Response(status_code=204)
 
 
 @router.get("/scenarios")

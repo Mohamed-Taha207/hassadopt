@@ -27,7 +27,7 @@ Check: http://localhost:8000/api/health   Web app: http://localhost:8000   API d
 | Auth, profile | `/api/auth/*`, `/api/me` | ready |
 | Farmer | fields, forecast, requests, cancel, notifications | ready |
 | Driver | `/api/my/jobs` (combine operators), job status, breakdown, position | ready (trucks/technicians: empty stops until steps 8/11) |
-| Admin fleet | combines, trucks, centres, technicians, users (CRUD), requests + filters, CSV import, settings | ready |
+| Admin fleet | combines, trucks, centres, technicians, users (CRUD), requests + filters, registrations, settings | ready |
 | Planning | create (background, poll status), list, detail, combine-schedule, field-assignments, combine-locations, publish | ready |
 | Events, live map | `/api/admin/events`, `/api/admin/live` | ready (automatic re-plan: step 10) |
 | Truck routes, centre slots | `/plans/{id}/truck-routes`, `/centre-slots` | 501 until step 8 |
