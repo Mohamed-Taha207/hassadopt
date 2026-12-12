@@ -54,8 +54,32 @@ DEFAULT_SETTINGS = {
     "guarantee_days_small": 5,         # small farms (<= small_farm_ha)
     "guarantee_days": 10,              # every other field
     "registration_deadline_mmdd": "03-31",   # registered later = still harvested, but without the promise
-    "unharvested_penalty_days": 7,     # grain still standing at the window end: charged this many extra days
-    "solver_time_limit_s": 100,        # whole season; split over the rolling windows
+    "unharvested_penalty_days": 7,
+    # --- collection-centre slots (step 8; enough trucks assumed) ---------------------------
+    "truck_load_t": 10.0,              # grain per truckload (tractor-trailers and small trucks)
+    "truck_speed_kmh": 50.0,
+    "centre_check_minutes": 15,        # weighing + moisture/impurity sample, on top of unloading
+    "slot_seconds_per_day": 2.0,       # solver time per day of loads
+    # --- the real queue: a farmer's own date needs proof when it is much earlier than the guess ----
+    "proof_threshold_days": 3,         # claimed date more than this many days before the guessed ripe day
+    "proof_deadline_days": 3,          # days to send the proof, else the guess is kept
+    "proof_max_age_hours": 48,         # a video/photo must have been taken this recently
+    "proof_max_mb": 50,
+    "proof_min_gps_points": 3,
+    "proof_gps_inside_share": 0.8,     # share of GPS points that must fall on the field
+    "visit_after_rejections": 2,       # after this many rejected proofs, only a visit is accepted
+    "proof_spot_check_share": 0.1,     # accepted videos/photos also checked by a visit
+    # --- season simulator (step 9) ----------------------------------------------------------
+    "sim_truth_sigma_days": 3.0,       # true ripe day = guess + normal noise (the guesser is an approximation)
+    "sim_claim_probability": 0.7,      # share of farmers who claim their real date (real queue on)
+    "sim_proof_delay_days": 1,         # days between ripeness and an accepted proof
+    "sim_reply_probability": 0.9,      # farmers who answer "not ripe yet" to a "combine tomorrow" notice
+    # --- re-planner (step 10) ----------------------------------------------------------------
+    "replan_on_events": True,          # a storm, a breakdown or a repair starts a re-plan of the published plan
+    "replan_freeze_days": 1,           # tomorrow's jobs (already announced) stay unless an event makes them impossible
+    "replan_commit_far": 7,            # beyond the first week, re-plan in 7-day steps (faster)     # grain still standing at the window end: charged this many extra days
+    "solver_seconds_per_window": 6.0,  # each 7-day window; below ~5 s plans get clearly worse (25 windows = 2.5 min)
+    "solver_min_stage_s": 1.0,         # minimum time for each goal of a window
 }
 
 

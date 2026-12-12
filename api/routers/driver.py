@@ -11,6 +11,8 @@ from sqlalchemy.orm import Session
 from ..core import ApiError, next_id, not_found, now_iso, point, require_driver, today
 from ..db import get_db
 from ..models import Combine, Event, Field, HarvestRequest, JobStatus, Technician, Truck, User
+from .. import planner
+from ..bridge import settings
 from ..planner import published_plan
 
 router = APIRouter(prefix="/api/my", tags=["driver"])
@@ -118,7 +120,11 @@ def breakdown(body: BreakdownIn, user: User = Depends(require_driver), db: Sessi
     db.add(e)
     v.status = "broken"
     db.commit()
-    return {"event_id": e.id, "replan_id": None}
+    replan = planner.start_replan(db, f"{v.label} broken ({days} day(s))", user.id) if settings(db)["replan_on_events"] else None
+    if replan:
+        e.replan_id = replan.id
+        db.commit()
+    return {"event_id": e.id, "replan_id": replan.id if replan else None}
 
 
 class PositionIn(BaseModel):

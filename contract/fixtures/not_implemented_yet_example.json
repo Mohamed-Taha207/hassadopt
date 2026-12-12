@@ -3,10 +3,10 @@
   "status": 501,
   "body": {
     "error": {
-      "code": "NOT_IMPLEMENTED_YET",
-      "message": "This endpoint is part of the contract and arrives in step 8 (truck dispatcher).",
+      "code": "NOT_PLANNED",
+      "message": "Truck routing is not planned: enough trucks are assumed. Each truckload's centre and unloading time are in /centre-slots.",
       "details": {
-        "available_in": "step 8 (truck dispatcher)"
+        "see": "centre-slots"
       }
     }
   }

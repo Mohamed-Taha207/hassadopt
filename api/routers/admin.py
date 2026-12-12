@@ -15,12 +15,12 @@ from engine.config import DEFAULT_SETTINGS
 from engine.crops import CROP_CODES
 from engine.readiness import SCENARIO_DIR, validate_field
 
-from .. import planner
+from .. import planner, simulations
 from ..bridge import combine_out, nearest_commune, settings
 from ..core import (ApiError, hash_password, next_id, not_found, not_yet, now_iso, paginate, point,
                     require_admin, today, user_out)
 from ..db import get_db
-from ..models import Centre, Combine, Event, Field, HarvestRequest, Plan, Setting, Technician, Truck, User
+from ..models import Centre, Combine, Dataset, Event, Field, HarvestRequest, Plan, Setting, Simulation, Technician, Truck, User
 from .farmer import request_out
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_admin)])
@@ -61,6 +61,9 @@ class CentreIn(BaseModel):
     open_time: str = F(default="07:00", pattern=r"^\d\d:\d\d$")
     close_time: str = F(default="20:00", pattern=r"^\d\d:\d\d$")
     storage_capacity_t: float = F(default=20000, ge=0)
+    phone: str | None = None
+    email: str | None = None
+    address: str | None = None
 
 
 class TechnicianIn(BaseModel):
@@ -100,7 +103,8 @@ def truck_out(t: Truck) -> dict:
 def centre_out(c: Centre) -> dict:
     return {"id": c.id, "name": c.name, "wilaya_code": c.wilaya_code, "commune": c.commune, "position": point(c.lon, c.lat),
             "bays": c.bays, "unload_minutes": c.unload_minutes, "open_time": c.open_time, "close_time": c.close_time,
-            "storage_capacity_t": c.storage_capacity_t, "current_queue": 0}
+            "storage_capacity_t": c.storage_capacity_t, "current_queue": 0, "phone": c.phone, "email": c.email,
+            "address": c.address}
 
 
 def technician_out(t: Technician) -> dict:
@@ -276,7 +280,10 @@ class PlanIn(BaseModel):
     date_to: date | None = None
     wilaya_codes: list[int] = [19]
     mode: str = F(default="optimized", pattern="^(optimized|baseline)$")
-    time_limit_s: float | None = F(default=None, gt=0, le=600, description="whole season; default 100")
+    time_limit_s: float | None = F(default=None, gt=0, le=1800, description="whole season; default: 6 s per 7-day window")
+    replan: bool = F(default=False, description="re-plan the published plan from its current state (keeps what is "
+                                                "done, freezes tomorrow, few changes)")
+    reason: str | None = None
 
 
 def _plan(db: Session, plan_id: str, ready: bool = False) -> Plan:
@@ -292,6 +299,11 @@ def _plan(db: Session, plan_id: str, ready: bool = False) -> Plan:
 def create_plan(body: PlanIn, user: User = Depends(require_admin), db: Session = Depends(get_db)):
     """Starts a plan in the background (about 1-2 min for the optimizer, seconds for the baseline).
     Poll GET /api/admin/plans/{id} until status is done or failed."""
+    if body.replan:
+        p = planner.start_replan(db, body.reason or "manual re-plan", user.id)
+        if p is None:
+            raise ApiError(409, "NOTHING_TO_REPLAN", "Publish a plan first: a re-plan starts from the published plan")
+        return {"plan_id": p.id, "status": "queued", "parent_plan_id": p.parent_plan_id}
     p = Plan(id=next_id(db, Plan, "pln"), created_at=now_iso(), created_by=user.id, mode=body.mode,
              scope={"wilaya_codes": body.wilaya_codes}, status="queued",
              params=json.loads(body.model_dump_json()))
@@ -341,22 +353,53 @@ def publish_plan(plan_id: str, db: Session = Depends(get_db)):
 
 @router.get("/plans/{plan_id}/truck-routes")
 def truck_routes(plan_id: str):
-    raise not_yet("step 8 (truck dispatcher)")
+    raise ApiError(501, "NOT_PLANNED", "Truck routing is not planned: enough trucks are assumed. "
+                   "Each truckload's centre and unloading time are in /centre-slots.", {"see": "centre-slots"})
 
 
 @router.get("/plans/{plan_id}/centre-slots")
-def centre_slots(plan_id: str):
-    raise not_yet("step 8 (centre slots)")
+def centre_slots(plan_id: str, date: str | None = None, db: Session = Depends(get_db)):
+    """Slot board: per centre, each truckload's unloading appointment (bay, start, end), its field and wait.
+    `date=YYYY-MM-DD` keeps one day."""
+    p = _plan(db, plan_id, ready=True)
+    slots = [x for x in p.body.get("centre_slots", []) if not date or x["start"][:10] == date]
+    out = []
+    for c in db.scalars(select(Centre).order_by(Centre.id)).all():
+        mine = [x for x in slots if x["centre_id"] == c.id]
+        out.append({"centre_id": c.id, "name": c.name, "bays": c.bays, "loads": len(mine),
+                    "tonnes": round(sum(x["tonnes"] for x in mine), 1), "slots": mine})
+    return {"plan_id": p.id, "date": date, "centres": out}
 
 
 @router.get("/plans/{plan_id}/diff")
-def plan_diff(plan_id: str, against: str):
-    raise not_yet("step 10 (re-planner)")
+def plan_diff(plan_id: str, against: str | None = None, db: Session = Depends(get_db)):
+    """What changed for each field: earlier, later, other combine, other centre, added, removed.
+    `against` defaults to the plan this one was re-planned from."""
+    p = _plan(db, plan_id, ready=True)
+    other = against or p.parent_plan_id
+    if not other:
+        raise ApiError(422, "VALIDATION_ERROR", "Give ?against=<plan id> (this plan has no parent)")
+    return planner.diff(_plan(db, other, ready=True), p)
 
 
-@router.post("/plans/{plan_id}/override")
-def plan_override(plan_id: str, body: dict = Body(...)):
-    raise not_yet("step 10 (re-planner)")
+class Move(BaseModel):
+    field_id: str
+    combine_id: str
+    date: date
+
+
+class OverrideIn(BaseModel):
+    moves: list[Move] = F(min_length=1)
+    reason: str | None = None
+
+
+@router.post("/plans/{plan_id}/override", status_code=202)
+def plan_override(plan_id: str, body: OverrideIn, user: User = Depends(require_admin), db: Session = Depends(get_db)):
+    """Force jobs (this combine works this field that day), then re-solve the rest -> a new plan to review."""
+    parent = _plan(db, plan_id, ready=True)
+    moves = [{"field_id": m.field_id, "combine_id": m.combine_id, "date": m.date.isoformat()} for m in body.moves]
+    p = planner.start_replan(db, body.reason or "dispatcher override", user.id, moves=moves, parent=parent)
+    return {"plan_id": p.id, "status": "queued", "parent_plan_id": parent.id}
 
 
 # --- events -----------------------------------------------------------------------------------------
@@ -386,7 +429,29 @@ def create_event(body: EventIn, user: User = Depends(require_admin), db: Session
     e = Event(id=next_id(db, Event, "evt"), type=body.type, at=now_iso(), payload=p, created_by=user.id)
     db.add(e)
     db.commit()
-    return {"event_id": e.id, "replan_id": None}
+    replan = None
+    if settings(db)["replan_on_events"] and body.type in ("combine_breakdown", "combine_repaired", "storm_forecast",
+                                                          "centre_closed"):
+        replan = planner.start_replan(db, _reason(db, body.type, p), user.id)
+        if replan:
+            e.replan_id = replan.id
+            db.commit()
+    return {"event_id": e.id, "replan_id": replan.id if replan else None}
+
+
+def _reason(db: Session, kind: str, p: dict) -> str:
+    """The event in words, as farmers read it in their notification."""
+    if kind in ("combine_breakdown", "combine_repaired"):
+        c = db.get(Combine, p.get("combine_id", ""))
+        name = c.label if c else p.get("combine_id")
+        if kind == "combine_repaired":
+            return f"{name} is repaired"
+        return f"{name} broken down from {p.get('date')} for {p.get('repair_days', 1)} day(s)"
+    if kind == "storm_forecast":
+        return f"storm forecast on {p.get('date')}"
+    if kind == "centre_closed":
+        return f"collection centre {p.get('centre_id')} closed on {p.get('date')}"
+    return kind.replace("_", " ")
 
 
 @router.get("/events")
@@ -413,48 +478,102 @@ def live(db: Session = Depends(get_db)):
     return {"type": "FeatureCollection", "features": feats}
 
 
-# --- later steps ------------------------------------------------------------------------------------
-@router.get("/loss-alerts")
-def loss_alerts(date: str | None = None):
-    raise not_yet("step 11 (loss hunter)")
-
-
-@router.patch("/loss-alerts/{alert_id}")
-def patch_loss_alert(alert_id: str, body: dict = Body(...)):
-    raise not_yet("step 11 (loss hunter)")
-
-
-@router.get("/technician-tours")
-def technician_tours(date: str | None = None):
-    raise not_yet("step 11 (loss hunter)")
-
-
 @router.get("/scenarios")
-def scenarios():
+def scenarios(db: Session = Depends(get_db)):
+    """Demo datasets (one per wilaya). 'current' marks the one loaded in the database."""
+    meta = db.get(Dataset, "meta")
+    current = meta.value.get("id") if meta else None
     out = []
     for path in sorted(SCENARIO_DIR.glob("*.json")):
         sc = json.loads(path.read_text(encoding="utf-8"))
-        out.append({"id": sc["id"], "name": sc.get("name", sc["id"]),
+        out.append({"id": sc["id"], "name": sc.get("name", sc["id"]), "wilaya": sc.get("wilaya_name", "Setif"),
+                    "about": sc.get("about", "The original demo: 200 fields, 12 combines (2026-like shortage)."),
+                    "current": sc["id"] == current,
                     "params": {"seed": sc.get("seed"), "wilaya_code": sc.get("wilaya_code"), "fields": len(sc["fields"]),
-                               "combines": len(sc["combines"]), "trucks": len(sc["trucks"])}})
+                               "area_ha": round(sum(f["area_ha"] for f in sc["fields"])), "combines": len(sc["combines"]),
+                               "centres": len(sc["centres"]), "trucks": len(sc["trucks"])}})
     return out
 
 
-@router.post("/simulations")
-def create_simulation(body: dict = Body(...)):
-    raise not_yet("step 9 (season simulator)")
+@router.post("/scenarios/{scenario_id}/load")
+def load_dataset(scenario_id: str, db: Session = Depends(get_db)):
+    """Replace ALL data with this demo dataset (plans, requests, users... are wiped). Demo accounts keep the same
+    password; the dispatcher stays usr_0001. Refused while a plan or simulation is running."""
+    if not (SCENARIO_DIR / f"{scenario_id}.json").exists():
+        raise not_found("Scenario", scenario_id)
+    if planner._lock.locked():
+        raise ApiError(409, "SOLVER_BUSY", "A plan or simulation is running: try again when it is done")
+    db.close()                                   # release this request's transaction before the tables are dropped
+    from ..seed import seed
+    with planner._lock:
+        counts = seed(scenario_id)
+    return {"loaded": scenario_id, "counts": counts}
+
+
+class SimulationIn(BaseModel):
+    scenario_id: str | None = F(default=None, description="demo dataset; default: the one loaded in the database")
+    policy: str = F(default="optimized", pattern="^(optimized|baseline)$", description="baseline = first come first served")
+    seed: int = F(default=1, description="draws the hidden truth; use the same seed to compare policies")
+    real_queue: bool = F(default=True, description="farmers' claims, proofs and replies (optimized only)")
+    time_limit_s: float | None = F(default=None, gt=0, le=1800)
+
+
+def sim_out(x: Simulation) -> dict:
+    return {"id": x.id, "created_at": x.created_at, "scenario_id": x.scenario_id, "policy": x.policy, "seed": x.seed,
+            "real_queue": x.params.get("real_queue"), "status": x.status, "progress": x.progress, "kpis": x.kpis,
+            "time_s": x.params.get("time_s"), "error": x.error}
+
+
+@router.post("/simulations", status_code=202)
+def create_simulation(body: SimulationIn, db: Session = Depends(get_db)):
+    """Replays the season against a hidden truth (true ripe days differ from the guesses). Optimized takes
+    about 3 minutes, baseline seconds. Poll GET /simulations/{id}."""
+    if body.scenario_id is None:
+        meta = db.get(Dataset, "meta")
+        body.scenario_id = meta.value.get("id") if meta else "setif_2026_demo"
+    if not (SCENARIO_DIR / f"{body.scenario_id}.json").exists():
+        raise not_found("Scenario", body.scenario_id)
+    x = Simulation(id=next_id(db, Simulation, "sim"), created_at=now_iso(), scenario_id=body.scenario_id, policy=body.policy,
+                   seed=body.seed, params={"real_queue": body.real_queue, "time_limit_s": body.time_limit_s}, status="queued")
+    db.add(x)
+    db.commit()
+    simulations.start(x.id)
+    return {"sim_id": x.id, "status": "queued"}
+
+
+@router.get("/simulations")
+def list_simulations(page: int = 1, page_size: int = 50, db: Session = Depends(get_db)):
+    rows = db.scalars(select(Simulation).order_by(Simulation.created_at.desc(), Simulation.id.desc())).all()
+    return paginate([sim_out(x) for x in rows], page, page_size)
 
 
 @router.get("/simulations/{sim_id}")
-def get_simulation(sim_id: str):
-    raise not_yet("step 9 (season simulator)")
+def get_simulation(sim_id: str, db: Session = Depends(get_db)):
+    x = db.get(Simulation, sim_id)
+    if x is None:
+        raise not_found("Simulation", sim_id)
+    return sim_out(x)
 
 
 @router.get("/simulations/{sim_id}/timeline")
-def simulation_timeline(sim_id: str):
-    raise not_yet("step 9 (season simulator)")
+def simulation_timeline(sim_id: str, db: Session = Depends(get_db)):
+    """One frame per day: combines (commune, coordinates, status), fields (growing / ripe_waiting / harvesting /
+    harvested), centres (loads, waiting minutes), harvested tonnes so far."""
+    x = db.get(Simulation, sim_id)
+    if x is None:
+        raise not_found("Simulation", sim_id)
+    if x.status != "done":
+        raise ApiError(409, "SIMULATION_NOT_READY", f"Simulation {sim_id} is {x.status}")
+    return {"sim_id": x.id, "frames": x.frames}
 
 
 @router.get("/compare")
-def compare(sim_a: str, sim_b: str):
-    raise not_yet("step 9 (season simulator)")
+def compare(sim_a: str, sim_b: str, db: Session = Depends(get_db)):
+    """Side by side: KPIs of two simulations and b - a."""
+    a, b = db.get(Simulation, sim_a), db.get(Simulation, sim_b)
+    if a is None or b is None:
+        raise not_found("Simulation", sim_a if a is None else sim_b)
+    if a.status != "done" or b.status != "done":
+        raise ApiError(409, "SIMULATION_NOT_READY", "Both simulations must be done")
+    keys = [k for k in a.kpis if isinstance(a.kpis[k], (int, float)) and isinstance(b.kpis.get(k), (int, float))]
+    return {"a": sim_out(a), "b": sim_out(b), "delta": {k: round(b.kpis[k] - a.kpis[k], 2) for k in keys}}

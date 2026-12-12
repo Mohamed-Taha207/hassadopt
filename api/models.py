@@ -17,6 +17,7 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(30), index=True)
     wilaya_code: Mapped[int] = mapped_column(Integer, default=19)
     lang: Mapped[str] = mapped_column(String(5), default="ar")
+    proof_rejections: Mapped[int] = mapped_column(Integer, default=0)
 
 
 class Field(Base):
@@ -47,6 +48,12 @@ class HarvestRequest(Base):
     status: Mapped[str] = mapped_column(String(20), default="submitted", index=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     timeline: Mapped[list] = mapped_column(JSON, default=list)
+    last_slot: Mapped[dict | None] = mapped_column(JSON, nullable=True)     # what the farmer was last told
+    # the real queue: the farmer's own date, and whether it is proven
+    claimed_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    proof_status: Mapped[str] = mapped_column(String(20), default="none")   # none|auto_accepted|required|submitted|verified|rejected|expired
+    proof_deadline: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    effective_ready: Mapped[str | None] = mapped_column(String(10), nullable=True)  # ripe date the planner uses instead of the guess
 
 
 class Combine(Base):
@@ -90,6 +97,9 @@ class Centre(Base):
     open_time: Mapped[str] = mapped_column(String(5), default="07:00")
     close_time: Mapped[str] = mapped_column(String(5), default="20:00")
     storage_capacity_t: Mapped[float] = mapped_column(Float, default=20000)
+    phone: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    email: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    address: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
 
 class Technician(Base):
@@ -131,6 +141,21 @@ class Event(Base):
     replan_id: Mapped[str | None] = mapped_column(String(20), nullable=True)
 
 
+class Simulation(Base):
+    __tablename__ = "simulations"
+    id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    created_at: Mapped[str] = mapped_column(String(32))
+    scenario_id: Mapped[str] = mapped_column(String(60))
+    policy: Mapped[str] = mapped_column(String(20))
+    seed: Mapped[int] = mapped_column(Integer, default=1)
+    params: Mapped[dict] = mapped_column(JSON, default=dict)
+    status: Mapped[str] = mapped_column(String(20), default="queued")
+    progress: Mapped[float] = mapped_column(Float, default=0.0)
+    kpis: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    frames: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 class Notification(Base):
     __tablename__ = "notifications"
     id: Mapped[str] = mapped_column(String(60), primary_key=True)
@@ -140,6 +165,30 @@ class Notification(Base):
     title: Mapped[str] = mapped_column(String(200))
     body: Mapped[str] = mapped_column(Text)
     read: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class Proof(Base):
+    """Evidence that a field is ready earlier than the guess: a GPS video or photo, a specialist report, or a visit."""
+    __tablename__ = "proofs"
+    id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(20), index=True)
+    field_id: Mapped[str] = mapped_column(String(20))
+    farmer_id: Mapped[str] = mapped_column(String(20), index=True)
+    kind: Mapped[str] = mapped_column(String(10))                 # video | photo | report | visit
+    file_path: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    file_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    content_type: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    size_bytes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    gps_track: Mapped[list] = mapped_column(JSON, default=list)
+    captured_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    submitted_at: Mapped[str] = mapped_column(String(32))
+    checks: Mapped[dict] = mapped_column(JSON, default=dict)
+    status: Mapped[str] = mapped_column(String(12), default="pending", index=True)   # pending | accepted | rejected
+    reason: Mapped[str | None] = mapped_column(String(30), nullable=True)            # claim | spot_check
+    reviewer_id: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    decided_at: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    ripe_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
 
 
 class JobStatus(Base):

@@ -1,21 +1,24 @@
-"""HassadOpt API.   Run:  python -m uvicorn api.main:app --reload    Docs: http://localhost:8000/docs"""
+"""Sanabil API.   Run:  python -m uvicorn api.main:app --reload
+App: http://localhost:8000/    Docs: http://localhost:8000/docs"""
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import db as dbm
 from .core import ApiError, today
-from .routers import admin, auth, driver, farmer
+from .routers import admin, assistant, auth, contacts, driver, farmer, proofs
 
 app = FastAPI(
-    title="HassadOpt API",
+    title="Sanabil API",
     version="0.4.0",
     description="Harvest decision engine for hassad.dz: field readiness, combine allocation (promise, loss, road), "
                 "plans and notifications. Contract: HassadOpt_project_context.md section 7 + contract/CHANGES.md. "
@@ -52,6 +55,12 @@ async def http_error(_: Request, exc: StarletteHTTPException):
 def startup() -> None:
     if dbm.engine is None:
         dbm.init_db()
+    from .seed import apply_climate
+    try:
+        with dbm.SessionLocal() as db:
+            apply_climate(db)
+    except Exception:                    # empty or old database: the start script loads the demo data
+        pass
 
 
 @app.get("/api/health", tags=["meta"])
@@ -59,5 +68,17 @@ def health():
     return {"status": "ok", "today": today().isoformat(), "version": app.version}
 
 
-for r in (auth.router, farmer.router, driver.router, admin.router):
+for r in (auth.router, farmer.router, driver.router, admin.router, contacts.router, proofs.router, assistant.router):
     app.include_router(r)
+
+# the plain web front end (web/), served by the API itself: http://localhost:8000/
+WEB = Path(__file__).resolve().parents[1] / "web"
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/app/")
+
+
+if WEB.is_dir():
+    app.mount("/app", StaticFiles(directory=WEB, html=True), name="web")

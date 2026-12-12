@@ -3,7 +3,7 @@
   "status": 200,
   "body": {
     "id": "pln_0001",
-    "created_at": "2026-06-10T19:20:08+01:00",
+    "created_at": "2026-06-10T05:05:58+01:00",
     "created_by": "usr_0001",
     "mode": "optimized",
     "horizon": {
@@ -27,47 +27,58 @@
       "commit_days": 2,
       "windows": 24,
       "optimal_windows": {
-        "promise": 15,
-        "loss": 7,
-        "road": 4
+        "promise": 12,
+        "loss": 5,
+        "road": 3
       },
       "worst_gap": {
         "promise": 1.0,
-        "loss": 0.2784,
+        "loss": 1.0,
         "road": 1.0
       },
-      "time_s": 91.6,
-      "seconds_per_window": 4.2,
+      "time_s": 66.7,
+      "seconds_per_window": 2.5,
       "warm_start": true,
       "workers": 4,
-      "status": "FEASIBLE"
+      "status": "FEASIBLE",
+      "centre_slots": {
+        "name": "cp-sat per day (bays as resource), lexicographic: truck time, then waiting",
+        "days": 40,
+        "optimal_share": 0.93
+      }
     },
     "published": false,
     "parent_plan_id": null,
+    "reason": null,
+    "diff_summary": null,
     "kpis": {
-      "expected_loss_t": 174.5,
-      "expected_loss_usd": 52340,
-      "loss_share_pct": 2.14,
-      "avg_delay_per_tonne_days": 6.45,
-      "avg_days_late": 8.64,
-      "p95_days_late": 11,
-      "max_wait_small_farm_days": 16,
-      "avg_wait_small_farm_days": 3.37,
+      "expected_loss_t": 226.4,
+      "expected_loss_usd": 67918,
+      "loss_share_pct": 2.77,
+      "avg_delay_per_tonne_days": 8.36,
+      "avg_days_late": 11.39,
+      "p95_days_late": 18,
+      "max_wait_small_farm_days": 23,
+      "avg_wait_small_farm_days": 4.25,
       "fields_scheduled": 201,
       "fields_unscheduled": 0,
       "unharvested_t": 0.0,
       "guarantee_days_small": 5,
       "guarantee_days": 10,
-      "fields_over_guarantee": 24,
-      "small_fields_over_guarantee": 16,
-      "days_over_guarantee_total": 75,
-      "max_days_over_guarantee": 10,
+      "fields_over_guarantee": 56,
+      "small_fields_over_guarantee": 26,
+      "days_over_guarantee_total": 279,
+      "max_days_over_guarantee": 15,
       "late_registrations": 8,
-      "combine_transfers": 265,
-      "combine_transfer_km": 12477,
+      "combine_transfers": 309,
+      "combine_transfer_km": 13864,
       "combine_idle_hours": null,
-      "truck_queue_hours": null,
-      "truck_km": null
+      "truck_queue_hours": 285.4,
+      "truck_km": 25743,
+      "truck_loads": 1175,
+      "avg_wait_at_centre_min": 14.6,
+      "max_wait_at_centre_min": 715,
+      "loads_waiting_over_1h": 24
     },
     "error": null
   }

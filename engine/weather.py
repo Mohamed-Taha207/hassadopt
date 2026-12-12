@@ -33,9 +33,20 @@ def doy365(day: date) -> int:
     return date(2001, day.month, day.day).timetuple().tm_yday
 
 
+_OVERRIDE: dict | None = None
+
+
+def use_normals(normals: dict | None) -> None:
+    """Use another wilaya's climate normals (from its demo dataset); None = back to Setif."""
+    global _OVERRIDE
+    _OVERRIDE = normals
+
+
 def load_normals() -> dict | None:
     """Climate normals computed from 10 years of real Open-Meteo data (see build_normals)."""
     global _NORMALS
+    if _OVERRIDE is not None:
+        return _OVERRIDE
     if _NORMALS is None and NORMALS_FILE.exists():
         _NORMALS = json.loads(NORMALS_FILE.read_text(encoding="utf-8"))
     return _NORMALS

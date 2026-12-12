@@ -62,19 +62,28 @@
     },
     "assignment": {
       "plan_id": "pln_0001",
-      "combine_id": "cmb_003",
-      "combine_label": "Claas Lexion #03",
+      "combine_id": "cmb_002",
+      "combine_label": "John Deere W540 #02",
       "combine_ids": [
-        "cmb_003",
-        "cmb_004",
-        "cmb_012"
+        "cmb_002",
+        "cmb_008",
+        "cmb_009",
+        "cmb_010"
       ],
-      "date": "2026-06-29",
-      "start": "2026-06-29T13:19:40+01:00",
-      "end": "2026-07-03T15:13:15+01:00",
-      "centre_id": null,
-      "centre_name": null
+      "date": "2026-07-01",
+      "start": "2026-07-01T13:03:06+01:00",
+      "end": "2026-07-05T10:57:00+01:00",
+      "centre_id": "ctr_03",
+      "centre_name": "CCLS Ain Oulmene - centre de proximite",
+      "first_unloading": "2026-07-01T15:11:00+01:00",
+      "operator_name": "Amina Messaoudi",
+      "operator_phone": "+213000000153",
+      "centre_phone": "+213 36 00 00 03 (demo)"
     },
+    "claimed_date": null,
+    "proof_status": "none",
+    "proof_deadline": null,
+    "ripe_date_used": "2026-06-25",
     "delivery": null,
     "timeline": [
       {
@@ -87,7 +96,7 @@
       },
       {
         "status": "scheduled",
-        "at": "2026-06-10T19:21:41+01:00",
+        "at": "2026-06-10T05:07:17+01:00",
         "plan_id": "pln_0001"
       }
     ]

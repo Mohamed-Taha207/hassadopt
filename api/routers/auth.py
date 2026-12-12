@@ -63,3 +63,14 @@ def patch_me(body: MePatch, user: User = Depends(current_user), db: Session = De
         setattr(u, k, v)
     db.commit()
     return user_out(u)
+
+
+@router.get("/demo-accounts", tags=["auth"])
+def demo_accounts(db: Session = Depends(get_db)):
+    """Phones of the demo accounts of the loaded dataset (password: HASSAD_DEMO_PASSWORD, default demo1234).
+    Set HASSAD_DEMO_ACCOUNTS=0 to hide them in a real deployment."""
+    import os
+    if os.environ.get("HASSAD_DEMO_ACCOUNTS", "1") != "1":
+        return {}
+    first = lambda roles: db.scalar(select(User.phone).where(User.role.in_(roles)).order_by(User.id).limit(1))
+    return {"admin": first(["admin", "dispatcher"]), "farmer": first(["farmer"]), "driver": first(["combine_operator"])}

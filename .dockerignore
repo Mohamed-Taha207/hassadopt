@@ -8,8 +8,9 @@ data/weather_cache
 data/predictions
 data/plans
 data/osrm
-web
 node_modules
 contract
 tests
 docs
+data/uploads
+data/runtime

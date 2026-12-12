@@ -1,4 +1,4 @@
-# HassadOpt
+# Sanabil
 
 Decision engine for Algeria's cereal harvest: predicts when each field is ready,
 assigns combines, routes trucks, plans collection-centre slots, and flags combines
@@ -8,10 +8,10 @@ that are probably losing grain. Full spec: `HassadOpt_project_context.md`.
 | Folder | Owner | Content |
 |---|---|---|
 | `web/` | Person A | Website (admin + normal user) |
-| `engine/` | Person B | Readiness, allocator, dispatcher, slots, loss hunter, re-planner, KPIs |
+| `engine/` | Person B | Readiness, allocator, dispatcher, slots, re-planner, simulator, KPIs |
 | `sim/` | Person B | Scenario generator, simulator, baseline policy |
 | `api/` | Person B | FastAPI backend implementing the contract |
-| `Dockerfile`, `docker-compose.yml` | Person B | Backend in Docker (API + PostgreSQL) |
+| `Dockerfile`, `docker-compose.yml`, `start-docker.bat` | Person B | Everything in Docker (PostgreSQL + backend + web app) |
 | `tests/` | Person B | pytest |
 | `contract/` | **Shared** | `openapi.yaml`, `fixtures/*.json`, `CHANGES.md` |
 | `data/` | Person B | Generated demo scenarios |
@@ -41,33 +41,48 @@ git add -A; git commit -m "feat: ..."; git push -u origin b/<feature>
 - Merge day: the website is added to Docker Compose; nginx proxies `/api` to the FastAPI server.
 
 ## Roadmap
-Phase 1 - core system + first merge
 1. Setup  <- done
 2. Readiness guesser + demo data (`engine/readiness.py`, `sim/scenario.py`)  <- done
-3. Combine allocator + FCFS baseline + KPIs (`engine/allocator.py`, `engine/baseline.py`, `engine/planning.py`)  <- done
-4. API backend (`api/`)  <- done
-5. Contract for the website (`contract/openapi.yaml`, `contract/fixtures/`)  <- done
-6. Docker setup (`Dockerfile`, `docker-compose.yml`)  <- done
-7. First merge with the website: see `docs/MERGE.md`  <- ready, needs Person A
+3. Combine allocator: promise, then grain, then km (`engine/allocator.py`)  <- done
+4-6. API, contract for the website, Docker  <- done
+7. Plain web front end (`web/`)  <- done
+8. Collection-centre slots: each truckload gets a centre and an unloading time (`engine/slots.py`)  <- done
+8b. Real queue: farmers claim their date; much earlier than the guess -> proof (GPS video/photo, report, visit)  <- done
+    + farmer notifications (first slot, changed, urgent, removed) + contacts page  <- done
+9. Season simulator against a hidden truth (`engine/simulator.py`)  <- done
+10. Re-planner: events re-plan the published plan, few changes, "what changed", overrides  <- done
+11. Front end identity (Sanabil, wheat menu, AR/FR/EN)  <- done
+12. Demo polish  <- next
 
-Phase 2 - depth + demo
-8. Truck dispatcher + centre slots, 9. season simulator, 10. re-planner, 11. loss hunter,
-12. readiness v2 (satellite), 13. demo polish
+Dropped as out of scope: readiness v2 (satellite), loss hunter (mis-set combines + technician tours; kept as future work).
 
-## Run the API
-Without Docker (SQLite file `data/hassadopt.db`):
+## Run everything
+**With Docker (recommended, nothing else to install):** start Docker Desktop, then in this folder
+```powershell
+docker compose up --build        # or double-click start-docker.bat
+```
+It starts PostgreSQL and the backend, loads the demo data the first time and serves the web app.
+Open **http://localhost:8000** (web app) or http://localhost:8000/docs (API). Ctrl+C stops it.
+- `docker compose up -d --build` runs it in the background, `docker compose down` stops it.
+- `docker compose down -v` also deletes the database: the next start reloads the demo data.
+- No configuration needed: a login secret is created once and kept. Optional settings: copy `.env.example` to `.env`.
+
+**Without Docker (SQLite file `data/hassadopt.db`):**
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt     # once (new packages)
-.\.venv\Scripts\python.exe -m api.seed                            # load the demo data (wipes the database)
-.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload       # http://localhost:8000/docs
+.\.venv\Scripts\python.exe -m api.start                           # loads the demo data if needed, serves on :8000
 ```
-With Docker (PostgreSQL):
-```powershell
-copy .env.example .env        # once, then put a long random HASSAD_JWT_SECRET in .env
-docker compose up --build     # http://localhost:8000/docs
-```
-Demo logins (password `demo1234`): dispatcher `+213000000001`, farmer `+213000000002`.
+`python -m api.seed` reloads the demo data at any time (wipes the database).
+
+Demo logins (password `demo1234`): dispatcher `+213000000001`, farmer `+213000000002`, combine operator `+213000000152`.
 Refresh the contract for the website: `python -m api.export_contract` (about 2 min).
+
+What each plan contains: the combine timetable, each field's combine and day, the collection centre and unloading
+time of every truckload (enough trucks assumed), and a scorecard (promise, grain lost, km, centre queue hours).
+A season plan takes 2-3 minutes (6 s per 7-day window; `solver_seconds_per_window` in Settings). Below ~5 s per
+window the plans get clearly worse, so keep it on slow machines. Events (storm, breakdown, repair) start a re-plan
+of the published plan automatically: it keeps tomorrow's jobs, changes as few slots as possible, and the
+dispatcher reviews "What changed" before publishing (farmers then get "changed" / "urgent" notifications).
 
 ## Run the engine alone
 ```powershell

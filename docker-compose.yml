@@ -1,6 +1,8 @@
-# Whole backend in one command:   copy .env.example .env   (once, then edit the secret)
-#                                  docker compose up --build
-# API: http://localhost:8000/api/health    docs: http://localhost:8000/docs
+# Everything in one command (Docker Desktop running):
+#     docker compose up --build        then open http://localhost:8000   (Ctrl+C to stop)
+#     docker compose up -d --build     same, in the background;  docker compose down  to stop
+#     docker compose down -v           stop AND delete the database (next start reloads the demo data)
+# No configuration is needed. Optional settings: copy .env.example to .env and edit it.
 services:
   db:
     image: postgres:16-alpine
@@ -15,20 +17,35 @@ services:
       interval: 3s
       timeout: 3s
       retries: 30
+    restart: unless-stopped
 
-  api:
+  app:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://hassadopt:${POSTGRES_PASSWORD:-hassadopt}@db:5432/hassadopt
-      HASSAD_JWT_SECRET: ${HASSAD_JWT_SECRET:?copy .env.example to .env and set HASSAD_JWT_SECRET}
+      HASSAD_JWT_SECRET: ${HASSAD_JWT_SECRET:-}          # empty = a random secret is created once and kept
+      HASSAD_DATA_DIR: /app/data/runtime
+      HASSAD_UPLOAD_DIR: /app/data/uploads/proofs
       HASSAD_TODAY: ${HASSAD_TODAY:-2026-06-10}
       HASSAD_CORS_ORIGINS: ${HASSAD_CORS_ORIGINS:-http://localhost:5173}
       HASSAD_DEMO_PASSWORD: ${HASSAD_DEMO_PASSWORD:-demo1234}
+      HASSAD_SCENARIO: ${HASSAD_SCENARIO:-setif_2026_demo}  # demo dataset loaded the first time (or switch in Settings)
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}            # chatbot (optional): Claude
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}                  # or any OpenAI-compatible service
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      SANABIL_AI_MODEL: ${SANABIL_AI_MODEL:-}
+      HASSAD_RESET_ON_SCHEMA_CHANGE: "1"                  # an older database is reloaded with the demo data
     ports:
-      - "8000:8000"
+      - "${PORT:-8000}:8000"
+    volumes:
+      - appdata:/app/data/runtime                         # the login secret
+      - uploads:/app/data/uploads                         # proof videos, photos and reports
     depends_on:
       db:
         condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:
+  appdata:
+  uploads:

@@ -63,6 +63,10 @@
           }
         },
         "assignment": null,
+        "claimed_date": null,
+        "proof_status": "none",
+        "proof_deadline": null,
+        "ripe_date_used": "2026-06-24",
         "delivery": null,
         "timeline": [
           {
@@ -135,6 +139,10 @@
           }
         },
         "assignment": null,
+        "claimed_date": null,
+        "proof_status": "none",
+        "proof_deadline": null,
+        "ripe_date_used": "2026-06-18",
         "delivery": null,
         "timeline": [
           {
@@ -207,6 +215,10 @@
           }
         },
         "assignment": null,
+        "claimed_date": null,
+        "proof_status": "none",
+        "proof_deadline": null,
+        "ripe_date_used": "2026-06-20",
         "delivery": null,
         "timeline": [
           {

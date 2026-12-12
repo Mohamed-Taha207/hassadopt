@@ -19,6 +19,7 @@ from .baseline import plan_baseline
 from .config import get_settings
 from .planning import UNIT, Problem, Result, build_problem, combine_schedule, kpis
 from .readiness import load_scenario, predict_all
+from .slots import plan_slots
 
 PLAN_DIR = Path(__file__).resolve().parents[1] / "data" / "plans"
 
@@ -36,7 +37,13 @@ def field_assignments(prob: Problem, res: Result) -> dict:
     return out
 
 
-def to_plan_json(prob: Problem, res: Result, scenario: dict) -> dict:
+def to_plan_json(prob: Problem, res: Result, scenario: dict, workers: int | None = None) -> dict:
+    """The plan in the API contract's shape: combines, then the collection-centre slots for their grain
+    (baseline plans get today's practice for the slots too, so the comparison stays end to end)."""
+    sched = combine_schedule(prob, res)
+    sl = plan_slots(sched, scenario, prob.settings, res.mode, prob.days[0], workers or 4)
+    k = kpis(prob, res)
+    k.update(sl["kpis"])
     return {
         "id": f"pln_{scenario['id']}_{res.mode}",
         "mode": res.mode,
@@ -44,10 +51,13 @@ def to_plan_json(prob: Problem, res: Result, scenario: dict) -> dict:
         "scope": {"wilaya_codes": [scenario["wilaya_code"]]},
         "status": "done",
         "solver": res.solver,
-        "kpis": kpis(prob, res),
-        "combine_schedule": combine_schedule(prob, res),
+        "kpis": k,
+        "combine_schedule": sched,
         "field_assignments": field_assignments(prob, res),
         "combine_locations": {c: {d.isoformat(): k for d, k in v.items()} for c, v in res.location.items()},
+        "centre_slots": sl["slots"],
+        "field_centres": sl["field_centres"],
+        "slot_solver": sl["solver"],
     }
 
 
@@ -87,7 +97,8 @@ def main() -> None:
             "max_days_over_guarantee", "avg_wait_small_farm_days", "max_wait_small_farm_days",
             "expected_loss_t", "expected_loss_usd", "loss_share_pct", "avg_delay_per_tonne_days",  # goal 2
             "avg_days_late", "p95_days_late", "fields_unscheduled", "unharvested_t",
-            "combine_transfers", "combine_transfer_km"]                                           # goal 3
+            "combine_transfers", "combine_transfer_km",                                           # goal 3
+            "truck_loads", "truck_queue_hours", "loads_waiting_over_1h", "truck_km"]              # centre slots
     print(f"{'KPI':<28}" + "".join(f"{m:>14}" for m in plans))
     for k in keys:
         print(f"{k:<28}" + "".join(f"{plans[m]['kpis'][k]:>14,}" for m in plans))

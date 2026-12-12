@@ -18,6 +18,7 @@ from pathlib import Path
 
 ALGIERS_TZ = timezone(timedelta(hours=1))
 WILAYA_CODE = 19
+ADMIN_NAME = "Dispatcher Setif"
 OUT_DIR = Path(__file__).resolve().parents[1] / "data" / "scenarios"
 
 # --- season -------------------------------------------------------------------
@@ -296,16 +297,16 @@ def make_weather(rng: random.Random, start: date, end: date, storms: list[date])
 # --- assembly -----------------------------------------------------------------
 def build_scenario(name: str = "setif_2026_demo", seed: int = 42) -> dict:
     users = _Users(_sub_rng(seed, "users"))
-    users.add("admin", name="Dispatcher Setif")
+    users.add("admin", name=ADMIN_NAME)
     communes = make_communes()
-    fields = make_fields(_sub_rng(seed, "fields"), communes)
+    fields = make_fields(_sub_rng(seed, "fields"), communes, N_FIELDS)
     add_registration_dates(_sub_rng(seed, "registration"), fields)
-    assign_owners(_sub_rng(seed, "owners"), fields, users)
+    assign_owners(_sub_rng(seed, "owners"), fields, users, N_FARMERS)
     requests = make_requests(_sub_rng(seed, "requests"), fields)
     centres = make_centres(_sub_rng(seed, "centres"), communes)
-    combines = make_combines(_sub_rng(seed, "combines"), communes, users)
-    trucks = make_trucks(_sub_rng(seed, "trucks"), centres, users)
-    technicians = make_technicians(_sub_rng(seed, "technicians"), centres, users)
+    combines = make_combines(_sub_rng(seed, "combines"), communes, users, N_COMBINES)
+    trucks = make_trucks(_sub_rng(seed, "trucks"), centres, users, N_TRUCKS)
+    technicians = make_technicians(_sub_rng(seed, "technicians"), centres, users, N_TECHNICIANS)
     weather = make_weather(_sub_rng(seed, "weather"), SEASON_START, SEASON_END, STORM_DATES)
     mis_set = sorted(_sub_rng(seed, "hidden").sample([c["id"] for c in combines], MIS_SET_COMBINES))
     return {
@@ -377,7 +378,7 @@ def summary(sc: dict) -> str:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Generate a synthetic HassadOpt scenario.")
+    p = argparse.ArgumentParser(description="Generate a synthetic Sanabil scenario.")
     p.add_argument("--name", default="setif_2026_demo")
     p.add_argument("--seed", type=int, default=42)
     a = p.parse_args()

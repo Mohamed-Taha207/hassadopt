@@ -2,7 +2,7 @@
   "request": "POST /api/auth/login",
   "status": 200,
   "body": {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDAwMiIsInJvbGUiOiJmYXJtZXIiLCJleHAiOjE3OTc2MTgwMDh9.xQ53d5HT0W_frJuwGN1SerUcCq160pf13x2ff47CdGE",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDAwMiIsInJvbGUiOiJmYXJtZXIiLCJleHAiOjE3OTc2NTMxNTh9.mQwehnRRqE4678FTfOPzL6rXWFqe5CI0oQ0Bi4hd__s",
     "user": {
       "id": "usr_0002",
       "name": "Bilal Saadi",

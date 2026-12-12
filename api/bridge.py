@@ -11,7 +11,7 @@ from engine.config import DEFAULT_SETTINGS, get_settings
 from engine.readiness import predict_field
 
 from .core import point, today
-from .models import Combine, Dataset, Event, Field, HarvestRequest, Setting
+from .models import Centre, Combine, Dataset, Event, Field, HarvestRequest, Setting
 
 ACTIVE_REQUEST = {"submitted", "predicted", "scheduled", "in_progress"}
 
@@ -75,6 +75,23 @@ def prediction_out(p: dict) -> dict:
 
 
 # --- the engine's scenario, built from the database --------------------------------------------
+def ripe_overrides(db: Session) -> dict[str, str]:
+    """Fields whose ripe date is the farmer's own, proven or close enough to the guess (the real queue)."""
+    return {r.field_id: r.effective_ready for r in db.scalars(select(HarvestRequest)).all()
+            if r.status in ACTIVE_REQUEST and r.effective_ready}
+
+
+def apply_overrides(preds: dict, overrides: dict[str, str]) -> dict:
+    out = dict(preds)
+    for fid, ripe in overrides.items():
+        if fid in out:
+            p = dict(out[fid])
+            p["ready_from"] = ripe
+            p["ready_to"] = max(p["ready_to"], ripe)
+            out[fid] = p
+    return out
+
+
 def scenario_from_db(db: Session) -> dict:
     """Same shape as data/scenarios/*.json, limited to fields with an active harvest request."""
     reqs = [r for r in db.scalars(select(HarvestRequest)).all() if r.status in ACTIVE_REQUEST]
@@ -94,7 +111,10 @@ def scenario_from_db(db: Session) -> dict:
     storms = {e["date"] for e in events if e["type"] == "storm_forecast"}
     if storms:                                   # a forecast storm makes its day (and the next) too wet to harvest
         weather["precip"] = [max(p, 25.0) if d in storms else p for d, p in zip(weather["dates"], weather["precip"])]
+    centres = [{"id": c.id, "name": c.name, "lon": c.lon, "lat": c.lat, "bays": c.bays, "unload_minutes": c.unload_minutes,
+                "open_time": c.open_time, "close_time": c.close_time, "storage_capacity_t": c.storage_capacity_t}
+               for c in db.scalars(select(Centre).order_by(Centre.id))]
     meta = dataset(db, "meta") or {}
-    return {"id": meta.get("id", "db"), "wilaya_code": meta.get("wilaya_code", 19), "communes": dataset(db, "communes"),
+    return {"centres": centres, "id": meta.get("id", "db"), "wilaya_code": meta.get("wilaya_code", 19), "communes": dataset(db, "communes"),
             "fields": fields, "requests": [{"field_id": r.field_id, "submitted_at": r.submitted_at} for r in reqs],
             "combines": combines, "events": events, "weather": weather}

@@ -4,22 +4,23 @@
   "body": {
     "items": [
       {
-        "id": "ntf_pln_0001_req_0126",
-        "at": "2026-06-10T19:21:41+01:00",
+        "id": "ntf_pln_0001_req_0201",
+        "at": "2026-06-10T05:07:17+01:00",
         "type": "harvest_scheduled",
         "title": "Harvest scheduled",
-        "body": "Ain Oulmene parcel 126: harvest on 2026-06-29 from 13:19 by Claas Lexion #03.",
+        "body": "Parcelle test: harvest on 2026-07-05 from 15:44 by New Holland TC5 #04; grain to CCLS Setif - centre de proximite (first unloading 15:55).",
         "read": false
       },
       {
-        "id": "ntf_pln_0001_req_0201",
-        "at": "2026-06-10T19:21:41+01:00",
+        "id": "ntf_pln_0001_req_0126",
+        "at": "2026-06-10T05:07:17+01:00",
         "type": "harvest_scheduled",
         "title": "Harvest scheduled",
-        "body": "Parcelle test: harvest on 2026-07-07 from 13:27 by John Deere W540 #12.",
+        "body": "Ain Oulmene parcel 126: harvest on 2026-07-01 from 13:03 by John Deere W540 #02; grain to CCLS Ain Oulmene - centre de proximite (first unloading 15:11).",
         "read": false
       }
     ],
-    "total": 2
+    "total": 2,
+    "unread": 2
   }
 }

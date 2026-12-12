@@ -3,17 +3,10 @@
 The backend is ready for the website. This page is everything Person A needs.
 
 ## 1. Start the backend
-Option A, Docker (nothing else to install):
-```powershell
-copy .env.example .env          # once; put a long random HASSAD_JWT_SECRET in it
-docker compose up --build
-```
-Option B, Python (after `setup.ps1`):
-```powershell
-.\.venv\Scripts\python.exe -m api.seed
-.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload
-```
-Check: http://localhost:8000/api/health   Interactive docs (try every endpoint): http://localhost:8000/docs
+Docker (nothing else to install): start Docker Desktop, then `docker compose up --build` (or double-click
+`start-docker.bat`). It starts PostgreSQL + the backend and loads the demo data the first time; no `.env` needed.
+Without Docker (after `setup.ps1`): `.\.venv\Scripts\python.exe -m api.start`.
+Check: http://localhost:8000/api/health   Web app: http://localhost:8000   API docs: http://localhost:8000/docs
 
 ## 2. Point the website at it
 - Base URL: `http://localhost:8000` (all paths start with `/api`).
@@ -39,7 +32,6 @@ Check: http://localhost:8000/api/health   Interactive docs (try every endpoint):
 | Events, live map | `/api/admin/events`, `/api/admin/live` | ready (automatic re-plan: step 10) |
 | Truck routes, centre slots | `/plans/{id}/truck-routes`, `/centre-slots` | 501 until step 8 |
 | Plan diff, override | `/plans/{id}/diff`, `/override` | 501 until step 10 |
-| Loss alerts, technician tours | `/api/admin/loss-alerts`, `/technician-tours` | 501 until step 11 |
 | Simulation, compare | `/api/admin/simulations*`, `/compare` | 501 until step 9 |
 
 A 501 answer is `{"error": {"code": "NOT_IMPLEMENTED_YET", ..., "details": {"available_in": "step 8 ..."}}}`:

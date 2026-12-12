@@ -3,6 +3,6 @@
   "status": 201,
   "body": {
     "event_id": "evt_0003",
-    "replan_id": null
+    "replan_id": "pln_0002"
   }
 }

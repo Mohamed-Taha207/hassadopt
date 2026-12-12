@@ -7,7 +7,7 @@
     "field_name": "Parcelle test",
     "crop": "durum_wheat",
     "farmer_id": "usr_0002",
-    "submitted_at": "2026-06-10T19:20:08+01:00",
+    "submitted_at": "2026-06-10T05:05:58+01:00",
     "status": "predicted",
     "notes": "Accès par la piste nord",
     "prediction": {
@@ -61,15 +61,19 @@
       }
     },
     "assignment": null,
+    "claimed_date": null,
+    "proof_status": "none",
+    "proof_deadline": null,
+    "ripe_date_used": "2026-07-03",
     "delivery": null,
     "timeline": [
       {
         "status": "submitted",
-        "at": "2026-06-10T19:20:08+01:00"
+        "at": "2026-06-10T05:05:58+01:00"
       },
       {
         "status": "predicted",
-        "at": "2026-06-10T19:20:08+01:00"
+        "at": "2026-06-10T05:05:58+01:00"
       }
     ]
   }

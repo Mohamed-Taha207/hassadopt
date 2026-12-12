@@ -2,7 +2,7 @@
   "request": "POST /api/auth/login",
   "status": 200,
   "body": {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDAwMSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc5NzYxODAwOH0.WrZxVQdSsV8SYalJtn4PF42CO2fwTft5LbidFG3iMwo",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDAwMSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc5NzY1MzE1OH0.K7CMuuQ5kXAR-aYFzHvB5o7pgH2LfssAPUXdfh3DbHo",
     "user": {
       "id": "usr_0001",
       "name": "Dispatcher Setif",

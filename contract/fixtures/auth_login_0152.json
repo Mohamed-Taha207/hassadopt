@@ -2,7 +2,7 @@
   "request": "POST /api/auth/login",
   "status": 200,
   "body": {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDE1MiIsInJvbGUiOiJjb21iaW5lX29wZXJhdG9yIiwiZXhwIjoxNzk3NjE4MTAxfQ.55OTGwVCPws7Z0k3TDagEJgsnoXeXZPrGoetJDo4d2U",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMDE1MiIsInJvbGUiOiJjb21iaW5lX29wZXJhdG9yIiwiZXhwIjoxNzk3NjUzMjM3fQ.TPVKtOB_VgjC4znVWDgeVZ5UlLctfjfXjPgGTr9JBB8",
     "user": {
       "id": "usr_0152",
       "name": "Ahmed Khelifi",

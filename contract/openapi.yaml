@@ -525,6 +525,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/notifications/read-all:
+    post:
+      tags:
+      - farmer
+      summary: Read All
+      operationId: read_all_api_notifications_read_all_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /api/notifications/{notification_id}/read:
     post:
       tags:
@@ -2043,6 +2070,10 @@ paths:
       tags:
       - admin
       summary: Centre Slots
+      description: 'Slot board: per centre, each truckload''s unloading appointment
+        (bay, start, end), its field and wait.
+
+        `date=YYYY-MM-DD` keeps one day.'
       operationId: centre_slots_api_admin_plans__plan_id__centre_slots_get
       parameters:
       - name: plan_id
@@ -2051,6 +2082,14 @@ paths:
         schema:
           type: string
           title: Plan Id
+      - name: date
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Date
       - name: authorization
         in: header
         required: false
@@ -2076,6 +2115,10 @@ paths:
       tags:
       - admin
       summary: Plan Diff
+      description: 'What changed for each field: earlier, later, other combine, other
+        centre, added, removed.
+
+        `against` defaults to the plan this one was re-planned from.'
       operationId: plan_diff_api_admin_plans__plan_id__diff_get
       parameters:
       - name: plan_id
@@ -2086,9 +2129,11 @@ paths:
           title: Plan Id
       - name: against
         in: query
-        required: true
+        required: false
         schema:
-          type: string
+          anyOf:
+          - type: string
+          - type: 'null'
           title: Against
       - name: authorization
         in: header
@@ -2115,6 +2160,8 @@ paths:
       tags:
       - admin
       summary: Plan Override
+      description: Force jobs (this combine works this field that day), then re-solve
+        the rest -> a new plan to review.
       operationId: plan_override_api_admin_plans__plan_id__override_post
       parameters:
       - name: plan_id
@@ -2136,11 +2183,9 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              additionalProperties: true
-              title: Body
+              $ref: '#/components/schemas/OverrideIn'
       responses:
-        '200':
+        '202':
           description: Successful Response
           content:
             application/json:
@@ -2401,6 +2446,10 @@ paths:
       tags:
       - admin
       summary: Create Simulation
+      description: 'Replays the season against a hidden truth (true ripe days differ
+        from the guesses). Optimized takes
+
+        about 3 minutes, baseline seconds. Poll GET /simulations/{id}.'
       operationId: create_simulation_api_admin_simulations_post
       parameters:
       - name: authorization
@@ -2416,9 +2465,47 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              additionalProperties: true
-              title: Body
+              $ref: '#/components/schemas/SimulationIn'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - admin
+      summary: List Simulations
+      operationId: list_simulations_api_admin_simulations_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
       responses:
         '200':
           description: Successful Response
@@ -2469,6 +2556,10 @@ paths:
       tags:
       - admin
       summary: Simulation Timeline
+      description: 'One frame per day: combines (commune, coordinates, status), fields
+        (growing / ripe_waiting / harvesting /
+
+        harvested), centres (loads, waiting minutes), harvested tonnes so far.'
       operationId: simulation_timeline_api_admin_simulations__sim_id__timeline_get
       parameters:
       - name: sim_id
@@ -2502,6 +2593,7 @@ paths:
       tags:
       - admin
       summary: Compare
+      description: 'Side by side: KPIs of two simulations and b - a.'
       operationId: compare_api_admin_compare_get
       parameters:
       - name: sim_a
@@ -2536,6 +2628,284 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/contacts:
+    get:
+      tags:
+      - contacts
+      summary: Contacts
+      description: The harvest office and every collection centre (phone, email, address,
+        opening hours).
+      operationId: contacts_api_contacts_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/admin/contacts:
+    put:
+      tags:
+      - contacts
+      summary: Put Contacts
+      operationId: put_contacts_api_admin_contacts_put
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfficeIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/requests/{request_id}/proofs:
+    post:
+      tags:
+      - proofs
+      summary: Upload Proof
+      description: Send proof for a claimed date. Videos/photos must be taken in the
+        app with GPS on the field, recently.
+      operationId: upload_proof_api_requests__request_id__proofs_post
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Request Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_upload_proof_api_requests__request_id__proofs_post'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - proofs
+      summary: Request Proofs
+      operationId: request_proofs_api_requests__request_id__proofs_get
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Request Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/requests/{request_id}/visit:
+    post:
+      tags:
+      - proofs
+      summary: Ask Visit
+      description: Ask a technician to come and confirm the field is ready.
+      operationId: ask_visit_api_requests__request_id__visit_post
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Request Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/proofs:
+    get:
+      tags:
+      - proofs
+      summary: List Proofs
+      operationId: list_proofs_api_admin_proofs_get
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: pending
+          title: Status
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Page Size
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/proofs/{proof_id}/file:
+    get:
+      tags:
+      - proofs
+      summary: Proof File
+      operationId: proof_file_api_admin_proofs__proof_id__file_get
+      parameters:
+      - name: proof_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Proof Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/admin/proofs/{proof_id}/decision:
+    post:
+      tags:
+      - proofs
+      summary: Decide
+      description: 'Accept: the claimed (or given) date replaces the guess in the
+        next plans. Reject: the guess is kept.'
+      operationId: decide_api_admin_proofs__proof_id__decision_post
+      parameters:
+      - name: proof_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Proof Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
 components:
   schemas:
     Body_import_requests_api_admin_import_requests_post:
@@ -2550,6 +2920,31 @@ components:
       required:
       - file
       title: Body_import_requests_api_admin_import_requests_post
+    Body_upload_proof_api_requests__request_id__proofs_post:
+      properties:
+        kind:
+          type: string
+          title: Kind
+          description: video | photo | report
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+        gps_track:
+          type: string
+          title: Gps Track
+          description: '[{"lat":..,"lon":..,"t":"ISO"}]'
+          default: '[]'
+        captured_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Captured At
+      type: object
+      required:
+      - kind
+      - file
+      title: Body_upload_proof_api_requests__request_id__proofs_post
     BreakdownIn:
       properties:
         expected_repair_hours:
@@ -2608,6 +3003,21 @@ components:
           minimum: 0.0
           title: Storage Capacity T
           default: 20000
+        phone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Phone
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Address
       type: object
       required:
       - name
@@ -2661,6 +3071,21 @@ components:
           - type: number
           - type: 'null'
           title: Storage Capacity T
+        phone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Phone
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Address
       type: object
       title: CentrePatch
     CombineIn:
@@ -2780,6 +3205,27 @@ components:
           title: Operator User Id
       type: object
       title: CombinePatch
+    DecisionIn:
+      properties:
+        decision:
+          type: string
+          pattern: ^(accept|reject)$
+          title: Decision
+        ripe_date:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Ripe Date
+          description: 'the date the field counts as ripe (default: the claimed date)'
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+      type: object
+      required:
+      - decision
+      title: DecisionIn
     EventIn:
       properties:
         type:
@@ -2909,6 +3355,80 @@ components:
           title: Lang
       type: object
       title: MePatch
+    Move:
+      properties:
+        field_id:
+          type: string
+          title: Field Id
+        combine_id:
+          type: string
+          title: Combine Id
+        date:
+          type: string
+          format: date
+          title: Date
+      type: object
+      required:
+      - field_id
+      - combine_id
+      - date
+      title: Move
+    OfficeIn:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        phone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Phone
+        whatsapp:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Whatsapp
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Address
+        hours:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Hours
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+      type: object
+      title: OfficeIn
+    OverrideIn:
+      properties:
+        moves:
+          items:
+            $ref: '#/components/schemas/Move'
+          type: array
+          minItems: 1
+          title: Moves
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+      type: object
+      required:
+      - moves
+      title: OverrideIn
     PlanIn:
       properties:
         date_from:
@@ -2938,11 +3458,22 @@ components:
         time_limit_s:
           anyOf:
           - type: number
-            maximum: 600.0
+            maximum: 1800.0
             exclusiveMinimum: 0.0
           - type: 'null'
           title: Time Limit S
-          description: whole season; default 100
+          description: 'whole season; default: 6 s per 7-day window'
+        replan:
+          type: boolean
+          title: Replan
+          description: re-plan the published plan from its current state (keeps what
+            is done, freezes tomorrow, few changes)
+          default: false
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
       type: object
       title: PlanIn
     PositionIn:
@@ -3007,10 +3538,49 @@ components:
             maxLength: 500
           - type: 'null'
           title: Notes
+        claimed_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Claimed Date
+          description: the day the farmer says the field is ready (optional). Much
+            earlier than the guess -> proof required.
       type: object
       required:
       - field_id
       title: RequestIn
+    SimulationIn:
+      properties:
+        scenario_id:
+          type: string
+          title: Scenario Id
+          default: setif_2026_demo
+        policy:
+          type: string
+          pattern: ^(optimized|baseline)$
+          title: Policy
+          description: baseline = first come first served
+          default: optimized
+        seed:
+          type: integer
+          title: Seed
+          description: draws the hidden truth; use the same seed to compare policies
+          default: 1
+        real_queue:
+          type: boolean
+          title: Real Queue
+          description: farmers' claims, proofs and replies (optimized only)
+          default: true
+        time_limit_s:
+          anyOf:
+          - type: number
+            maximum: 1800.0
+            exclusiveMinimum: 0.0
+          - type: 'null'
+          title: Time Limit S
+      type: object
+      title: SimulationIn
     StopStatusIn:
       properties:
         status:

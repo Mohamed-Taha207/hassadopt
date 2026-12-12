@@ -1,7 +1,7 @@
 """7.2 Farmer: fields, harvest requests, notifications."""
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field as F
@@ -10,11 +10,11 @@ from sqlalchemy.orm import Session
 
 from engine.readiness import validate_field
 
-from ..bridge import ACTIVE_REQUEST, dataset, field_out, nearest_commune, predict, prediction_out
+from ..bridge import ACTIVE_REQUEST, dataset, field_out, nearest_commune, predict, prediction_out, settings
 from ..core import ADMIN_ROLES, ApiError, current_user, next_id, not_found, now_iso, paginate, today
 from ..db import get_db
-from ..models import Field, HarvestRequest, Notification, User
-from ..planner import field_slot, published_plan
+from ..models import Centre, Combine, Field, HarvestRequest, Notification, User
+from ..planner import field_slot, notify, published_plan
 
 router = APIRouter(prefix="/api", tags=["farmer"])
 
@@ -142,6 +142,8 @@ def forecast(field_id: str, user: User = Depends(current_user), db: Session = De
 class RequestIn(BaseModel):
     field_id: str
     notes: str | None = F(default=None, max_length=500)
+    claimed_date: date | None = F(default=None, description="the day the farmer says the field is ready "
+                                  "(optional). Much earlier than the guess -> proof required.")
 
 
 def request_out(db: Session, r: HarvestRequest, plan=None) -> dict:
@@ -149,9 +151,17 @@ def request_out(db: Session, r: HarvestRequest, plan=None) -> dict:
     assignment = None
     if r.status in ("scheduled", "in_progress", "harvested", "delivered") and plan is not None and plan.body:
         assignment = field_slot(plan, r.field_id)
+        if assignment:                                  # who to call: the combine operator and the centre
+            c = db.get(Combine, assignment["combine_id"])
+            op = db.get(User, c.operator_user_id) if c and c.operator_user_id else None
+            ctr = db.get(Centre, assignment["centre_id"]) if assignment.get("centre_id") else None
+            assignment = {**assignment, "operator_name": op.name if op else None, "operator_phone": op.phone if op else None,
+                          "centre_phone": ctr.phone if ctr else None}
     return {"id": r.id, "field_id": r.field_id, "field_name": f.name if f else None, "crop": f.crop if f else None,
             "farmer_id": r.farmer_id, "submitted_at": r.submitted_at, "status": r.status, "notes": r.notes,
             "prediction": prediction_out(predict(db, f)) if f else None, "assignment": assignment,
+            "claimed_date": r.claimed_date, "proof_status": r.proof_status, "proof_deadline": r.proof_deadline,
+            "ripe_date_used": r.effective_ready or ((predict(db, f) or {}).get("ready_from") if f else None),
             "delivery": None, "timeline": r.timeline or []}
 
 
@@ -173,6 +183,22 @@ def create_request(body: RequestIn, user: User = Depends(current_user), db: Sess
     r = HarvestRequest(id=next_id(db, HarvestRequest, "req"), field_id=f.id, farmer_id=f.owner_id, submitted_at=at,
                        status="predicted", notes=body.notes,
                        timeline=[{"status": "submitted", "at": at}, {"status": "predicted", "at": at}])
+    if body.claimed_date:
+        s = settings(db)
+        claimed = body.claimed_date
+        if claimed < today():
+            raise ApiError(422, "CLAIMED_DATE_IN_PAST", "The claimed date cannot be before today")
+        guess = date.fromisoformat(predict(db, f, s)["ready_from"])
+        r.claimed_date = claimed.isoformat()
+        if (guess - claimed).days > s["proof_threshold_days"]:
+            r.proof_status = "required"
+            r.proof_deadline = (today() + timedelta(days=s["proof_deadline_days"])).isoformat()
+            r.timeline.append({"status": "proof_required", "at": at, "guess": guess.isoformat()})
+            notify(db, f.owner_id, "proof_required", "Proof needed for your date",
+                   f"{f.name}: you asked for {claimed.isoformat()}, but we expect the field ripe from {guess.isoformat()}. "
+                   f"Send a GPS video or photo, a specialist report, or ask for a visit before {r.proof_deadline}.", f"req_{r.id}")
+        else:
+            r.proof_status, r.effective_ready = "auto_accepted", claimed.isoformat()
     db.add(r)
     db.commit()
     return request_out(db, r)
@@ -210,9 +236,20 @@ def cancel_request(request_id: str, user: User = Depends(current_user), db: Sess
 # --- notifications --------------------------------------------------------------------------
 @router.get("/notifications")
 def notifications(page: int = 1, page_size: int = 50, user: User = Depends(current_user), db: Session = Depends(get_db)):
-    rows = db.scalars(select(Notification).where(Notification.user_id == user.id).order_by(Notification.at.desc())).all()
-    return paginate([{"id": n.id, "at": n.at, "type": n.type, "title": n.title, "body": n.body, "read": n.read}
-                 for n in rows], page, page_size)
+    rows = db.scalars(select(Notification).where(Notification.user_id == user.id)
+                      .order_by(Notification.at.desc(), Notification.id.desc())).all()
+    out = paginate([{"id": n.id, "at": n.at, "type": n.type, "title": n.title, "body": n.body, "read": n.read}
+                    for n in rows], page, page_size)
+    out["unread"] = sum(1 for n in rows if not n.read)
+    return out
+
+
+@router.post("/notifications/read-all")
+def read_all(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    for n in db.scalars(select(Notification).where(Notification.user_id == user.id, Notification.read.is_(False))).all():
+        n.read = True
+    db.commit()
+    return {"unread": 0}
 
 
 @router.post("/notifications/{notification_id}/read")
