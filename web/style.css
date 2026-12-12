@@ -330,3 +330,31 @@ th { font-weight: 500; letter-spacing: .8px; }
 .realmap { height: min(62vh, 620px); border-radius: 14px; border: 1px solid var(--line); overflow: hidden; margin: 8px 0 18px; z-index: 0; }
 .realmap .leaflet-control-layers { border-radius: 10px; font-family: var(--sans); font-size: 13px; }
 .realmap .leaflet-popup-content { font-family: var(--sans); }
+
+/* plain forms */
+.picker-wrap { flex-basis: 100%; }
+.picker { height: 280px; width: min(620px, 88vw); border-radius: 12px; border: 1px solid var(--line); margin-top: 4px; }
+.editor:not(:empty) { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 20px 16px; margin: 10px 0 18px; }
+main button.primary { background: var(--field); border-color: var(--field); color: var(--paper); }
+.hidden-file { display: none; }
+.dropzone { border: 2px dashed #cdbb8f; border-radius: 16px; background: var(--card); padding: 42px 20px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px; margin: 12px 0 18px; transition: background .2s, border-color .2s; }
+.dropzone strong { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--deep); }
+.dropzone span { color: var(--muted); }
+.dropzone:hover, .dropzone.over { border-color: var(--gold); background: #fbf3dd; }
+.steps { line-height: 1.9; padding-inline-start: 22px; }
+.btnlink { display: inline-block; padding: 7px 14px; border-radius: 8px; border: 1px solid #d6c9a8; background: var(--card); color: var(--ink); text-decoration: none; }
+.btnlink:hover { border-color: var(--gold); background: #fbf3dd; }
+.stats { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 16px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; min-width: 150px; display: flex; flex-direction: column; }
+.stat strong { font-family: var(--serif); font-size: 34px; font-weight: 600; color: var(--deep); line-height: 1.1; }
+.stat span { color: var(--muted); font-size: 13px; }
+.stat.good strong { color: var(--green); } .stat.bad strong { color: var(--red); }
+details.help { margin-top: 18px; } details.help summary { cursor: pointer; color: var(--field); font-weight: 500; }
+form.settings { display: flex; flex-direction: column; gap: 14px; max-width: 760px; }
+fieldset.group { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 8px 20px 14px; }
+fieldset.group legend { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--deep); padding: 0 6px; }
+label.setting { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+label.setting:last-child { border-bottom: 0; }
+label.setting input, label.setting select { width: 120px; }
+.stat strong { font-family: var(--sans); font-weight: 600; }

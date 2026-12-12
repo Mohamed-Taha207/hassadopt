@@ -606,94 +606,206 @@ async function adminRequests() {
 
 // ---------- admin: fleet ----------
 const POINT = { type: 'Point', coordinates: [5.41, 36.19] };
+// ---------- plain forms for a non-technical office ----------
+const num = (v) => (v === '' || v === null || v === undefined ? undefined : Number(v));
+// small map to pick a place: click on the map, the marker moves there
+function placePicker(lonlat, near) {
+  const box = el('div', { class: 'picker', dir: 'ltr', 'data-noi18n': '' });
+  const lon = el('input', { type: 'hidden', name: 'lon', value: lonlat ? lonlat[0] : '' });
+  const lat = el('input', { type: 'hidden', name: 'lat', value: lonlat ? lonlat[1] : '' });
+  const wrap = el('label', { class: 'picker-wrap' }, 'Place (click on the map)', box, lon, lat);
+  setTimeout(() => {
+    if (!window.L) return;
+    const start = lonlat ? [lonlat[1], lonlat[0]] : near || [36.2, 5.4];
+    const m = L.map(box).setView(start, lonlat ? 12 : 9);
+    baseLayers(m);
+    const mk = L.marker(start, { draggable: true }).addTo(m);
+    const set = (ll) => { mk.setLatLng(ll); lon.value = ll.lng.toFixed(5); lat.value = ll.lat.toFixed(5); };
+    if (!lonlat) set(L.latLng(start));
+    m.on('click', (e) => set(e.latlng)); mk.on('dragend', () => set(mk.getLatLng()));
+    setTimeout(() => m.invalidateSize(), 250);
+  }, 0);
+  return wrap;
+}
+const NEW_DEFAULTS = { capacity_ha_per_day: 12, grain_tank_t: 6, capacity_t: 20, bays: 2, unload_minutes: 10, open_time: '07:00', close_time: '20:00', storage_capacity_t: 20000 };
+const OWNERS = [['oaic', 'OAIC'], ['ccls', 'CCLS'], ['agrodrive', 'AgroDrive'], ['private', 'Private owner']];
+const ROLES = [['farmer', 'Farmer'], ['combine_operator', 'Combine operator'], ['dispatcher', 'Dispatcher'], ['admin', 'Administrator'], ['truck_driver', 'Truck driver']];
+const LANGS = [['ar', 'العربية'], ['fr', 'Français'], ['en', 'English']];
+const label = (list, v) => (list.find((x) => x[0] === v) || [v, v])[1];
 const FLEET = {
-  combines: { label: 'Combines', template: { label: 'New combine', owner_type: 'oaic', position: POINT, capacity_ha_per_day: 12, grain_tank_t: 6 } },
-  trucks: { label: 'Trucks', template: { plate: '00000-119-19', owner_type: 'oaic', capacity_t: 20, position: POINT } },
-  centres: { label: 'Centres', template: { name: 'New centre', position: POINT, bays: 2, unload_minutes: 10, open_time: '07:00', close_time: '20:00' } },
-  technicians: { label: 'Technicians', template: { base: POINT, work_start: '07:00', work_end: '18:00' } },
-  users: { label: 'Users', template: { name: 'New user', phone: '+213555000000', password: 'demo1234', role: 'combine_operator' } },
+  combines: { label: 'Combines', new: 'New combine', map: 'position',
+    cols: [['Name', (r) => r.label], ['Owner', (r) => label(OWNERS, r.owner_type)], ['Home commune', (r) => show_(r.home_commune)],
+      ['Hectares per day', (r) => r.capacity_ha_per_day], ['Status', (r) => r.status]],
+    fields: [['label', 'Name', 'text'], ['owner_type', 'Owner', OWNERS], ['home_commune', 'Home commune', 'text'],
+      ['capacity_ha_per_day', 'Hectares per day', 'number'], ['grain_tank_t', 'Grain tank (t)', 'number']] },
+  trucks: { label: 'Trucks', new: 'New truck', map: 'position',
+    cols: [['Plate', (r) => r.plate], ['Owner', (r) => label(OWNERS, r.owner_type)], ['Capacity (t)', (r) => r.capacity_t], ['Status', (r) => r.status]],
+    fields: [['plate', 'Plate', 'text'], ['owner_type', 'Owner', OWNERS], ['capacity_t', 'Capacity (t)', 'number']] },
+  centres: { label: 'Centres', new: 'New centre', map: 'position',
+    cols: [['Name', (r) => r.name], ['Commune', (r) => show_(r.commune)], ['Unloading bays', (r) => r.bays], ['Hours', (r) => `${r.open_time}–${r.close_time}`], ['Phone', (r) => show_(r.phone)]],
+    fields: [['name', 'Name', 'text'], ['commune', 'Commune', 'text'], ['bays', 'Unloading bays', 'number'], ['unload_minutes', 'Minutes to unload a truck', 'number'],
+      ['open_time', 'Opens at', 'time'], ['close_time', 'Closes at', 'time'], ['storage_capacity_t', 'Storage capacity (t)', 'number'],
+      ['phone', 'Phone', 'text'], ['email', 'Email', 'text'], ['address', 'Address', 'text']] },
+  users: { label: 'Users', new: 'New user',
+    cols: [['Name', (r) => r.name], ['Phone', (r) => r.phone], ['Role', (r) => label(ROLES, r.role)], ['Language', (r) => label(LANGS, r.lang)]],
+    fields: [['name', 'Name', 'text'], ['phone', 'Phone', 'text'], ['role', 'Role', ROLES], ['lang', 'Language', LANGS], ['password', 'Password (6+ characters)', 'password']] },
 };
+function fleetForm(res, item, near) {
+  const spec = FLEET[res];
+  const fields = spec.fields.filter(([k]) => !(item && k === 'password')).map(([k, l, t]) => (Array.isArray(t)
+    ? { name: k, label: l, type: 'select', options: t, value: item ? item[k] : t[0][0] }
+    : { name: k, label: l, type: t, value: item ? item[k] ?? '' : (NEW_DEFAULTS[k] ?? ''), step: t === 'number' ? 'any' : undefined }));
+  const f = form(fields, item ? 'Save' : 'Add', async (d) => {
+    const body = {};
+    for (const [k, , t] of spec.fields) {
+      if (!(k in d) || (item && d[k] === String(item[k] ?? ''))) continue;
+      if (d[k] === '' && item) continue;
+      body[k] = t === 'number' ? num(d[k]) : d[k];
+    }
+    if (spec.map && d.lon && d.lat) {
+      const p = { type: 'Point', coordinates: [Number(d.lon), Number(d.lat)] };
+      const old = item && item[spec.map];
+      if (!old || old.coordinates[0] !== p.coordinates[0] || old.coordinates[1] !== p.coordinates[1]) body[spec.map] = p;
+    }
+    if (item) { await api('PATCH', `/api/admin/${res}/${item.id}`, body); msg(I18N.tr('Saved')); }
+    else { const r = await api('POST', `/api/admin/${res}`, body); msg(`${I18N.tr('Added')}: ${r.id}`); }
+    await show(S.screen);
+  });
+  if (spec.map) f.insertBefore(placePicker(item && item[spec.map] ? item[spec.map].coordinates : null, near), f.lastChild);
+  return f;
+}
 async function adminFleet() {
-  const res = S.fleet, data = await api('GET', `/api/admin/${res}?page_size=500`);
-  const editor = el('div');
-  const flat = (v) => (v && v.type === 'Point' ? `${v.coordinates[0]}, ${v.coordinates[1]}` : show_(v));
-  const keys = data.items.length ? Object.keys(data.items[0]) : [];
-  const edit = (item) => {
-    const copy = { ...item }; delete copy.id;
-    editor.replaceChildren(el('h3', {}, `Edit ${item.id}`),
-      form([{ name: 'body', label: 'Fields to change (JSON)', type: 'textarea', value: JSON.stringify(copy, null, 2), rows: 12 }], 'Save', async (d) => {
-        await api('PATCH', `/api/admin/${res}/${item.id}`, json(d.body)); await show(S.screen); msg(`${item.id} saved`);
-      }));
-  };
+  if (!FLEET[S.fleet]) S.fleet = 'combines';
+  const res = S.fleet, spec = FLEET[res];
+  const data = await api('GET', `/api/admin/${res}?page_size=500`);
+  const pts = data.items.map((r) => r[spec.map]).filter(Boolean).map((p) => p.coordinates);
+  const near = pts.length ? [pts.reduce((a, p) => a + p[1], 0) / pts.length, pts.reduce((a, p) => a + p[0], 0) / pts.length] : null;
+  const editor = el('div', { class: 'editor' });
+  const open = (item) => { editor.replaceChildren(el('h3', {}, item ? `${I18N.tr('Edit')}: ${item.label || item.name || item.plate}` : spec.new), fleetForm(res, item, near),
+    btn('Cancel', () => editor.replaceChildren())); editor.scrollIntoView({ behavior: 'smooth' }); };
   return [
     el('div', { class: 'bar' }, Object.entries(FLEET).map(([k, v]) => btn(v.label, () => { S.fleet = k; show(S.screen); }, k === res ? 'active' : null))),
-    el('h2', {}, `${FLEET[res].label} (${data.total})`),
+    el('h2', {}, `${I18N.tr(spec.label)} (${data.total})`),
+    el('div', { class: 'bar' }, btn(`+ ${I18N.tr(spec.new)}`, () => open(null), 'primary')),
     editor,
-    table(data.items, [...keys.map((k) => [k, (r) => flat(r[k])]), ['', (r) => el('span', {},
-      btn('Edit', () => edit(r)), ' ',
-      btn('Delete', () => run(async () => { if (!confirm(`Delete ${r.id}?`)) return; await api('DELETE', `/api/admin/${res}/${r.id}`); await show(S.screen); msg(`${r.id} deleted`); })))]]),
-    el('h2', {}, `Add to ${FLEET[res].label.toLowerCase()}`),
-    form([{ name: 'body', label: 'New item (JSON)', type: 'textarea', value: JSON.stringify(FLEET[res].template, null, 2), rows: 10 }], 'Add', async (d) => {
-      const r = await api('POST', `/api/admin/${res}`, json(d.body)); await show(S.screen); msg(`${r.id} added`);
-    }),
+    table(data.items, [...spec.cols, ['', (r) => el('span', {}, btn('Edit', () => open(r)), ' ',
+      btn('Delete', () => run(async () => {
+        if (!confirm(`${I18N.tr('Delete')} ${r.label || r.name || r.plate}?`)) return;
+        await api('DELETE', `/api/admin/${res}/${r.id}`); await show(S.screen); msg(I18N.tr('Deleted'));
+      })))]]),
   ];
 }
 
-// ---------- admin: CSV import ----------
+// ---------- admin: import (guided) ----------
 const CSV_EXAMPLE = 'farmer_phone,farmer_name,field_name,lon,lat,area_ha,crop,variety,sowing_date,irrigated,submitted_at\n'
   + '+213777000001,Imported Farmer One,Parcel A,5.41,36.19,4.0,durum_wheat,Vitron,2025-12-10,no,\n'
-  + '+213777000002,Imported Farmer Two,Parcel B,5.30,36.10,8.5,barley,,,no,\n';
+  + '+213777000002,Imported Farmer Two,Parcel B,5.30,36.10,8.5,barley,Saida 183,2025-12-20,no,\n';
+const COLUMN_HELP = [['farmer_phone', "Farmer's phone (+213…)"], ['farmer_name', "Farmer's name"], ['field_name', 'Name of the field'],
+  ['lon / lat', 'Position of the field (longitude, latitude)'], ['area_ha', 'Area in hectares'],
+  ['crop', 'durum_wheat, soft_wheat, barley, triticale or oats'], ['variety', 'Variety (can be empty)'],
+  ['sowing_date', 'Sowing date, year-month-day (2025-12-10)'], ['irrigated', 'yes or no'], ['submitted_at', 'Date of the request (can be empty)']];
+const IMPORT_PROBLEMS = { SOWING_DATE_REQUIRED: 'The sowing date is missing.', SOWING_DATE_IN_FUTURE: 'The sowing date is in the future.',
+  SOWING_DATE_OUT_OF_SEASON: 'Cereals are sown between September and March.', SOWING_DATE_INVALID: 'The sowing date must look like 2025-12-10.',
+  CROP_INVALID: 'The crop is not one of: durum_wheat, soft_wheat, barley, triticale, oats.', AREA_INVALID: 'The area must be between 0 and 5000 ha.',
+  LOCATION_INVALID: 'The position is not in Algeria.', IRRIGATED_REQUIRED: 'Irrigated must be yes or no.',
+  VALIDATION_ERROR: 'A number is missing or wrong (position or area).' };
 async function adminImport() {
   const out = el('div');
-  const f = el('form', { class: 'form' }, el('label', {}, 'hassad.dz export (CSV)', el('input', { type: 'file', name: 'file', accept: '.csv' })), btn('Upload'));
-  f.addEventListener('submit', (ev) => { ev.preventDefault(); run(async () => {
-    const fd = new FormData(f);
-    if (!fd.get('file') || !fd.get('file').name) throw new Error('NO_FILE: choose a CSV file first');
+  const file = el('input', { type: 'file', accept: '.csv,text/csv', class: 'hidden-file' });
+  const upload = (fl) => run(async () => {
+    if (!fl) return;
+    const fd = new FormData(); fd.append('file', fl);
+    out.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
     const r = await api('POST', '/api/admin/import/requests', fd);
-    out.replaceChildren(el('h3', {}, 'Created'), kv(r.created), el('h3', {}, `Rejected rows (${r.rejected.length})`),
-      table(r.rejected, [['Row', (x) => x.row], ['Errors', (x) => x.errors.join(' | ')]]));
-    msg(`Import done: ${r.created.requests} requests created, ${r.rejected.length} rows rejected`);
-  }); });
-  const example = el('a', { href: URL.createObjectURL(new Blob([CSV_EXAMPLE], { type: 'text/csv' })), download: 'hassad_export_example.csv' }, 'Download an example CSV');
-  return [el('h2', {}, 'Import harvest requests'), el('p', {}, 'Columns: ', el('code', {}, CSV_EXAMPLE.split('\n')[0]), ' · ', example), f, out];
+    const big = (n, t, cls) => el('div', { class: `stat ${cls || ''}` }, el('strong', {}, String(n)), el('span', {}, t));
+    out.replaceChildren(el('div', { class: 'stats' }, big(r.created.requests, 'Requests added', 'good'), big(r.created.users, 'New farmers'),
+      big(r.created.fields, 'New fields'), big(r.rejected.length, 'Rows to fix', r.rejected.length ? 'bad' : '')),
+    ...(r.rejected.length ? [el('h3', {}, 'Rows to fix in your file'),
+      table(r.rejected, [['Row', (x) => x.row], ['Problem', (x) => x.errors.map((e) => I18N.tr(IMPORT_PROBLEMS[e.split(':')[0]] || e)).join(' ')]])] : []));
+  });
+  file.addEventListener('change', () => upload(file.files[0]));
+  const drop = el('div', { class: 'dropzone', onclick: () => file.click() },
+    el('strong', {}, 'Drop the file here or click to choose it'), el('span', {}, 'A .csv file exported from hassad.dz or saved from Excel'));
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); upload(e.dataTransfer.files[0]); });
+  const example = el('a', { class: 'btnlink', href: URL.createObjectURL(new Blob(['﻿' + CSV_EXAMPLE], { type: 'text/csv' })), download: 'sanabil_import_template.csv' }, 'Download the template');
+  return [el('h2', {}, 'Import harvest requests'),
+    el('p', { class: 'muted' }, 'Add many requests at once from the list exported by hassad.dz. Each row is one field. Farmers and fields that do not exist yet are created.'),
+    el('ol', { class: 'steps' }, el('li', {}, 'Export the list from hassad.dz, or fill the template in Excel.'),
+      el('li', {}, 'In Excel: File → Save as → CSV UTF-8.'), el('li', {}, 'Drop the file below.')),
+    el('div', { class: 'bar' }, example), drop, file, out,
+    el('details', { class: 'help' }, el('summary', {}, 'What each column means'),
+      table(COLUMN_HELP, [['Column', (x) => el('code', {}, x[0])], ['Meaning', (x) => x[1]]]))];
 }
 
-// ---------- admin: events ----------
-const EVENT_EXAMPLES = {
-  storm_forecast: { wilaya_codes: [19], date: '2026-06-25', severity: 'high' },
-  combine_breakdown: { combine_id: 'cmb_001', repair_days: 2 },
-  combine_repaired: { combine_id: 'cmb_001' },
-  centre_closed: { centre_id: 'ctr_01', date: '2026-06-25' },
-  truck_unavailable: { truck_id: 'trk_001' },
-  new_request: {},
-};
+// ---------- admin: events (plain form) ----------
+const EVENT_KINDS = [['storm_forecast', 'Storm or heavy rain'], ['combine_breakdown', 'A combine broke down'], ['combine_repaired', 'A combine is repaired'], ['centre_closed', 'A collection centre is closed']];
+const SEVERITY = [['high', 'Strong (no harvest that day)'], ['medium', 'Medium'], ['low', 'Light']];
 async function adminEvents() {
-  const list = await api('GET', '/api/admin/events?page_size=200');
-  const payload = el('textarea', { name: 'payload', rows: 6 });
-  payload.value = JSON.stringify(EVENT_EXAMPLES.storm_forecast, null, 2);
-  const type = el('select', { name: 'type', onchange: (e) => { payload.value = JSON.stringify(EVENT_EXAMPLES[e.target.value], null, 2); } },
-    Object.keys(EVENT_EXAMPLES).map((k) => el('option', { value: k }, k)));
-  const f = el('form', { class: 'form' }, el('label', {}, 'Type', type), el('label', {}, 'Details (JSON)', payload), btn('Record event'));
-  f.addEventListener('submit', (ev) => { ev.preventDefault(); run(async () => {
-    const r = await api('POST', '/api/admin/events', { type: type.value, payload: json(payload.value) });
-    await show(S.screen); msg(r.replan_id ? `Event ${r.event_id} recorded. Re-plan ${r.replan_id} started: see Plans (review "What changed", then publish).`
-      : `Event ${r.event_id} recorded. Publish a plan first: re-plans start from the published plan.`);
-  }); });
+  const [list, combines, centres, sets] = await Promise.all([api('GET', '/api/admin/events?page_size=200'), api('GET', '/api/admin/combines?page_size=500'),
+    api('GET', '/api/admin/centres?page_size=100'), api('GET', '/api/admin/scenarios').catch(() => [])]);
+  const wilaya = ((sets.find((x) => x.current) || {}).params || {}).wilaya_code || S.me.wilaya_code || 19;
+  const cName = Object.fromEntries(combines.items.map((c) => [c.id, c.label])), ctrName = Object.fromEntries(centres.items.map((c) => [c.id, c.name]));
+  const day = S.today || new Date().toISOString().slice(0, 10);
+  const fieldsFor = (t) => ({
+    storm_forecast: [{ name: 'date', label: 'Day of the storm', type: 'date', value: day }, { name: 'severity', label: 'Strength', type: 'select', options: SEVERITY }],
+    combine_breakdown: [{ name: 'combine_id', label: 'Which combine', type: 'select', options: combines.items.map((c) => [c.id, c.label]) },
+      { name: 'date', label: 'From', type: 'date', value: day }, { name: 'repair_days', label: 'Days to repair', type: 'number', value: '2' }],
+    combine_repaired: [{ name: 'combine_id', label: 'Which combine', type: 'select', options: combines.items.map((c) => [c.id, c.label]) }],
+    centre_closed: [{ name: 'centre_id', label: 'Which centre', type: 'select', options: centres.items.map((c) => [c.id, c.name]) },
+      { name: 'date', label: 'Day', type: 'date', value: day }],
+  }[t]);
+  const box = el('div');
+  const kind = el('select', { onchange: () => draw() }, EVENT_KINDS.map(([v, l]) => el('option', { value: v }, l)));
+  const draw = () => box.replaceChildren(form(fieldsFor(kind.value), 'Record event', async (d) => {
+    const payload = { ...d };
+    if (payload.repair_days) payload.repair_days = Number(payload.repair_days);
+    if (kind.value === 'storm_forecast') payload.wilaya_codes = [wilaya];
+    const r = await api('POST', '/api/admin/events', { type: kind.value, payload });
+    await show(S.screen);
+    msg(I18N.tr(r.replan_id ? 'Event recorded. A new plan is being prepared: open Plans, check "What changed", then publish it.'
+      : 'Event recorded. It will be used by the next plan (publish a plan first to get automatic re-plans).'));
+  }));
+  draw();
+  const what = (e) => {
+    const p = e.payload || {};
+    if (e.type === 'storm_forecast') return `${I18N.tr('Storm')} · ${p.date} · ${I18N.tr(label(SEVERITY, p.severity || 'high'))}`;
+    if (e.type === 'combine_breakdown') return `${cName[p.combine_id] || p.combine_id} · ${I18N.tr('from')} ${p.date} · ${p.repair_days} ${I18N.tr('days')}`;
+    if (e.type === 'combine_repaired') return cName[p.combine_id] || p.combine_id;
+    if (e.type === 'centre_closed') return `${ctrName[p.centre_id] || p.centre_id} · ${p.date}`;
+    return '';
+  };
   return [el('h2', {}, 'Record an event'),
     el('p', { class: 'muted' }, 'A storm makes its day too wet to harvest; a breakdown removes the combine for its repair days. Each event re-plans the published plan automatically.'),
-    f, el('h2', {}, `Events (${list.total})`),
-    table(list.items, [['Event', (e) => e.id], ['Type', (e) => e.type], ['At', (e) => e.at.slice(0, 16).replace('T', ' ')], ['Details', (e) => JSON.stringify(e.payload)],
-      ['By', (e) => show_(e.created_by)], ['Re-plan', (e) => show_(e.replan_id)]])];
+    el('div', { class: 'form' }, el('label', {}, 'What happened?', kind)), box,
+    el('h2', {}, `Events (${list.total})`),
+    table(list.items, [['When', (e) => e.at.slice(0, 16).replace('T', ' ')], ['What happened', (e) => label(EVENT_KINDS, e.type)], ['Details', what],
+      ['New plan', (e) => show_(e.replan_id)]])];
 }
 
 // ---------- admin: live map ----------
 // real map (Leaflet + OpenStreetMap/CARTO tiles; markers still show without internet)
 const KIND = { combine: ['#d9480f', 'Combines', 8], truck: ['#1c7ed6', 'Trucks', 4], centre: ['#2f7a4a', 'Centres', 11], field: ['#d9a441', 'Fields', 4] };
+// background maps: street map first; if its tiles fail (blocked network or browser), switch to the next one
+function baseLayers(map) {
+  const mk = (url, attribution, extra) => L.tileLayer(url, { maxZoom: 18, attribution, ...extra });
+  const bases = {
+    [I18N.tr('Map')]: mk('https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap contributors'),
+    [I18N.tr('Satellite')]: mk('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Imagery &copy; Esri'),
+    [I18N.tr('Light map')]: mk('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', '&copy; OpenStreetMap contributors &copy; CARTO', { subdomains: 'abcd' }),
+  };
+  const order = Object.values(bases);
+  let i = 0, fails = 0;
+  const use = (k) => { order[k].addTo(map); order[k].on('tileerror', () => {
+    if (++fails >= 4 && i < order.length - 1 && map.hasLayer(order[i])) { map.removeLayer(order[i]); fails = 0; use(++i); } }); };
+  use(0);
+  return bases;
+}
 function realMap(box, groups) {
   if (!window.L) { box.textContent = 'Map library not loaded'; return; }
   const map = L.map(box, { zoomControl: true, scrollWheelZoom: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 18, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+  const bases = baseLayers(map);
   const overlays = {}, all = [];
   for (const [kind, items] of Object.entries(groups)) {
     const [color, label, r] = KIND[kind];
@@ -705,7 +817,7 @@ function realMap(box, groups) {
     if (kind !== 'truck') layer.addTo(map);
     overlays[`<span style="color:${color}">●</span> ${I18N.tr(label)} (${items.length})`] = layer;
   }
-  L.control.layers(null, overlays, { collapsed: false }).addTo(map);
+  L.control.layers(bases, overlays, { collapsed: false }).addTo(map);
   if (all.length) map.fitBounds(all, { padding: [30, 30] }); else map.setView([36.2, 5.4], 9);
   setTimeout(() => map.invalidateSize(), 300);
 }
@@ -894,14 +1006,35 @@ async function datasets() {
       ['Area (ha)', (x) => x.params.area_ha], ['Combines', (x) => x.params.combines], ['Centres', (x) => x.params.centres],
       ['', (x) => (x.current ? el('span', { class: 'badge' }, 'Loaded') : btn('Load', () => load(x)))]])];
 }
+const SETTING_GROUPS = [
+  ['Harvest promise', [['small_farm_ha', 'A small farm is up to (ha)'], ['guarantee_days_small', 'Small farms are harvested within (days after ripe)'],
+    ['guarantee_days', 'Other farms are harvested within (days after ripe)']]],
+  ['Working day', [['work_hours_per_day', 'Combine working hours per day'], ['day_start_hour', 'Work starts at (hour)'], ['truck_load_t', 'Grain per truckload (t)']]],
+  ['Proofs from farmers', [['proof_threshold_days', 'Ask for a proof when the farmer’s date is earlier than our estimate by more than (days)'],
+    ['proof_deadline_days', 'Days the farmer has to send the proof'], ['proof_max_age_hours', 'A video or photo must be recent (hours)'],
+    ['visit_after_rejections', 'After this many rejected proofs, only a visit is accepted']]],
+  ['Re-planning', [['replan_on_events', 'Re-plan automatically after an event', 'bool'], ['replan_freeze_days', 'Days kept fixed when re-planning']]],
+  ['Grain value and planning time', [['price_usd_per_t', 'Price of grain (USD per tonne)'], ['solver_seconds_per_window', 'Planning time per week of season (seconds)']]],
+];
 async function adminSettings() {
   const s = await api('GET', '/api/admin/settings');
-  const example = { guarantee_days_small: 5, guarantee_days: 10, price_usd_per_t: 300 };
-  return [...await datasets(), el('h2', {}, 'Change settings'),
-    el('p', { class: 'muted' }, 'Only the keys you list change; unknown keys are refused. They apply to predictions and the next plans.'),
-    form([{ name: 'body', label: 'Changes (JSON)', type: 'textarea', value: JSON.stringify(Object.keys(s.changed).length ? s.changed : example, null, 2), rows: 8 }],
-      'Save changes', async (d) => { await api('PUT', '/api/admin/settings', json(d.body)); await show(S.screen); msg('Settings saved'); }),
-    el('h2', {}, 'Current settings'), kv(s.settings)];
+  const cur = s.settings;
+  const groups = SETTING_GROUPS.map(([title, items]) => el('fieldset', { class: 'group' }, el('legend', {}, title),
+    ...items.map(([k, l, t]) => el('label', { class: 'setting' }, el('span', {}, l), t === 'bool'
+      ? el('select', { name: k }, [['true', 'yes'], ['false', 'no']].map(([v, x]) => { const o = el('option', { value: v }, x); if (String(cur[k]) === v) o.selected = true; return o; }))
+      : el('input', { name: k, type: 'number', step: 'any', value: cur[k] })))));
+  const f = el('form', { class: 'settings' }, ...groups, el('div', { class: 'bar' }, btn('Save changes')));
+  f.addEventListener('submit', (ev) => { ev.preventDefault(); run(async () => {
+    const d = Object.fromEntries(new FormData(f).entries()), changes = {};
+    for (const [k, v] of Object.entries(d)) {
+      const val = v === 'true' ? true : v === 'false' ? false : Number(v);
+      if (val !== cur[k]) changes[k] = val;
+    }
+    if (!Object.keys(changes).length) { msg(I18N.tr('Nothing changed')); return; }
+    await api('PUT', '/api/admin/settings', changes); await show(S.screen); msg(I18N.tr('Settings saved'));
+  }); });
+  return [...await datasets(), el('h2', {}, 'Settings'),
+    el('p', { class: 'muted' }, 'These rules apply to the estimates and to the next plans.'), f];
 }
 
 // ---------- start ----------
